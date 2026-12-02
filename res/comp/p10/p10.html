@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 10. Программное обеспечение компьютера — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 10. Программное обеспечение компьютера</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 10. Программное обеспечение компьютера</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Системное · Прикладное · Инструментальное ПО</span>
+      <span class="meta-item">Лицензии ПО · Кроссплатформенность</span>
+      <span class="meta-item">Стр. 76–78 и 116 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и схемы классификации ПО</a></li>
+      <li><a href="#examples">Примеры из книги (разбор видов и лицензий ПО)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Понять механизм реализации <strong>принципа программного управления</strong> в памяти ПК и классифицировать <strong>программное обеспечение (ПО)</strong> по трём главным критериям учебника: <strong>по назначению</strong> (системное, прикладное, инструментальное), <strong>по способу распространения и лицензированию</strong> (коммерческое, условно-бесплатное, бесплатное, свободное Open Source и проприетарное) и <strong>по степени переносимости</strong> (кроссплатформенное и платформозависимое).</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <p>Компьютер представляет собой неразрывное единство двух составляющих: аппаратных средств (<em>Hardware</em>) и <strong>программного обеспечения</strong> (<em>Software</em>) — всей совокупности программ, хранящихся в долговременной памяти компьютера.</p>
+
+    <h4 class="sub-h">10.1. Принцип программного управления</h4>
+    <p>Программа состоит из последовательности машинных команд, загружаемых в ячейки оперативной памяти. Специальный регистр процессора — <strong>счётчик команд</strong> — хранит адрес очередной выполняемой команды и автоматически увеличивается после каждого шага (либо получает новый адрес при выполнении команды условного/безусловного перехода).</p>
+
+    <h4 class="sub-h">10.2. Три классификации программного обеспечения</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Критерий классификации</th>
+            <th>Основные группы и примеры программ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. По назначению</strong><br><em>(см. полное дерево в Приложении, стр. 116)</em></td>
+            <td>
+              • <strong>Системное ПО:</strong> операционные системы (Windows, Linux, macOS, Android, iOS), <em>драйверы</em> устройств, сервисные программы — <em>утилиты</em> (архиваторы 7-Zip/WinRAR, антивирусы, проверка и дефрагментация диска).<br>
+              • <strong>Прикладное ПО:</strong> программы для задач пользователя — общего назначения (текстовые и графические редакторы, электронные таблицы, СУБД, браузеры) и специального назначения (САПР AutoCAD/КОМПАС, бухгалтерские 1С, ГИС, медицинские и обучающие пакеты).<br>
+              • <strong>Инструментальное ПО (системы программирования):</strong> трансляторы, среды разработки (PascalABC.NET, Visual Studio, PyCharm, Lazarus), отладчики.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. По способу распространения и лицензии</strong></td>
+            <td>
+              • <strong>Commercial (коммерческое)</strong> — платное ПО.<br>
+              • <strong>Shareware (условно-бесплатное)</strong> — бесплатный пробный период (например, 30 дней) или урезанный функционал до покупки.<br>
+              • <strong>Freeware (бесплатное)</strong> — распространяется бесплатно, но исходный код может быть закрыт.<br>
+              • <strong>Свободное ПО (Free / Open Source Software, например лицензия GNU GPL)</strong> — даёт 4 свободы: использовать в любых целях, изучать исходный код, распространять копии и публиковать улучшенные версии! Противоположность — <strong>проприетарное (закрытое) ПО</strong>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. По степени переносимости</strong></td>
+            <td>
+              • <strong>Кроссплатформенное (мультиплатформенное) ПО</strong> — работает на нескольких разных ОС и аппаратных платформах (LibreOffice, Firefox, GIMP, VLC, Python).<br>
+              • <strong>Платформозависимое ПО</strong> — написано строго под одну ОС/платформу.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Схемы из учебника, Приложения (стр. 116) и таблица терминов</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/app_po_tree.jpg">
+        <img src="img/app_po_tree.jpg" alt="Дерево классификации ПО по назначению (Приложение, стр. 116)" class="js-lightbox">
+        <span>Приложение (стр. 116): полное дерево классификации ПО</span>
+      </a>
+      <a class="showcase-item" href="../12/img/2.png">
+        <img src="../12/img/2.png" alt="Основные определения: ПО, ОС, драйвер, утилита, лицензия" class="js-lightbox">
+        <span>Шпаргалка определений: ОС, драйверы, утилиты, лицензия</span>
+      </a>
+      <a class="showcase-item" href="img/stored_program.jpg">
+        <img src="img/stored_program.jpg" alt="Пример 10.1: принцип программного управления (стр. 76)" class="js-lightbox">
+        <span>Учебник (стр. 76): Пример 10.1 — выполнение команд</span>
+      </a>
+      <a class="showcase-item" href="img/po_classes.jpg">
+        <img src="img/po_classes.jpg" alt="Пример 10.2: системное, прикладное и инструментальное ПО (стр. 77)" class="js-lightbox">
+        <span>Учебник (стр. 77): системное, прикладное и инструментальное ПО</span>
+      </a>
+      <a class="showcase-item" href="img/po_licenses.jpg">
+        <img src="img/po_licenses.jpg" alt="Пример 10.3: виды лицензий и кроссплатформенность (стр. 78)" class="js-lightbox">
+        <span>Учебник (стр. 78): лицензии ПО и переносимость</span>
+      </a>
+    </div>
+
+    <div class="actions-row">
+      <a class="task-action" href="../12/Teor.docx" download>Скачать опорный конспект «Программное обеспечение» (.docx)</a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 10.2 (стр. 77)</span>
+        <span class="example-title">Чем драйвер отличается от утилиты, а Freeware — от свободного ПО (FOSS)?</span>
+      </div>
+      <p><strong>Драйвер</strong> (от англ. <em>driver</em> — водитель) переводит общие команды операционной системы на язык конкретного физического устройства (принтера, видеокарты, сканера). <strong>Утилита</strong> обслуживает сам компьютер: архивирует файлы со сжатием без потерь, проверяет диски на сбои, защищает от вредоносных программ.</p>
+      <p>А путать <strong>Freeware</strong> и <strong>свободное ПО (Open Source)</strong> нельзя! Бесплатная программа <em>Freeware</em> не требует оплаты, но её исходный код закрыт и менять её запрещено лицензией. <em>Свободное ПО</em> (например, Linux, LibreOffice, 7-Zip, Blender, Inkscape) поставляется с открытым исходным кодом и правом изучения и модификации.</p>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Распределение ПО по таблице (упр. 1, стр. 78 + карточка А–Б–В)</span>
+      <p><strong>Заполните классификационную таблицу из трёх колонок</strong> (<strong>А</strong> — <em>Системное ПО</em>, <strong>Б</strong> — <em>Прикладное ПО</em>, <strong>В</strong> — <em>Системы программирования</em>):</p>
+      <figure class="task-figure">
+        <img src="../12/img/3.png" alt="Шаблон таблицы классификации ПО" class="js-lightbox">
+      </figure>
+      <p>Распределите по столбцам А, Б, В следующие 15 программных продуктов (а для столбца А и Б дополнительно подпишите подгруппу по дереву на стр. 116): <em>1) Windows 11, 2) PascalABC.NET, 3) архиватор 7-Zip, 4) браузер Firefox, 5) драйвер видеокарты NVIDIA, 6) LibreOffice Writer, 7) антивирус Kaspersky, 8) PyCharm, 9) САПР КОМПАС-3D, 10) ОС Linux Ubuntu, 11) СУБД Microsoft Access, 12) редактор GIMP, 13) компилятор GCC, 14) 1С:Бухгалтерия, 15) утилита проверки диска CHKDSK</em>.</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Анализ лицензий реальных программ (упр. 2–3, стр. 78)</span>
+      <p><strong>Юридический и технический аудит ПО:</strong> Для каждой из пяти программ — <code>PascalABC.NET</code>, <code>7-Zip</code>, <code>WinRAR</code>, <code>LibreOffice</code>, <code>Microsoft Office</code> — определите и занесите в таблицу:</p>
+      <ul class="task-list">
+        <li>класс по назначению;</li>
+        <li>тип лицензии / способ распространения (<em>Commercial / Shareware / Freeware / Свободное ПО GNU GPL / LGPL</em>);</li>
+        <li>является ли программа <strong>кроссплатформенной</strong> (на каких ОС работает).</li>
+      </ul>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Подбор легального пакета свободного и бесплатного ПО (упр. 4, стр. 78)</span>
+      <p><strong>Кейс «Компьютерный класс без затрат на лицензии»:</strong> Новый школьный кружок оснастили 10 компьютерами. Подберите полный легальный набор <strong>свободного / бесплатного кроссплатформенного ПО</strong> вместо платных аналогов для следующих 6 задач: 1) операционная система; 2) офисный пакет (тексты, таблицы, презентации); 3) растровый фоторедактор; 4) векторный редактор; 5) архиватор; 6) среда программирования.</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Практикум по системным утилитам (архивация файлов)</span>
+      <p><strong>Эксперимент со степенью сжатия разных типов файлов:</strong> Создайте на рабочем столе тестовую папку с тремя файлами: 1) текстовым документом <code>.txt</code> или <code>.docx</code> с повторяющимся текстом; 2) точечным рисунком <code>.bmp</code>; 3) уже сжатой фотографией <code>.jpg</code> или видеороликом <code>.mp4</code>. Упакуйте каждый файл отдельно архиватором (7-Zip / ZIP) и вычислите коэффициент сжатия в процентах. Письменно объясните, почему текстовый и <code>.bmp</code> файлы сжались в несколько раз, а <code>.jpg</code>/<code>.mp4</code> почти не уменьшились в объёме!</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Ревизия установленного ПО</span>
+      <p>Прочитайте § 10 учебника (стр. 76–78) и изучите схему Приложения на стр. 116. Откройте список установленных программ на домашнем компьютере (или список приложений смартфона), выпишите по <strong>3 примера</strong> системного и прикладного ПО и укажите тип лицензии каждого из них.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Правовая грамотность</span>
+      <p>Найдите в лицензионном соглашении любой бесплатной или свободной программы (например, <code>LibreOffice</code>, <code>7-Zip</code> или <code>Inkscape</code>) условия её использования и кратко запишите 3 ключевых отличия лицензии <strong>GNU GPL</strong> от проприетарной коммерческой лицензии.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>В чём суть принципа программного управления работой компьютера?</li>
+      <li>По каким трём критериям классифицируют программное обеспечение в учебнике?</li>
+      <li>Какие подгруппы входят в состав системного ПО и чем операционная система отличается от утилит и драйверов?</li>
+      <li>В чём разница между бесплатным ПО (<em>Freeware</em>), условно-бесплатным (<em>Shareware</em>) и свободным ПО (<em>Open Source</em>)?</li>
+      <li>Какое программное обеспечение называют кроссплатформенным?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F+%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Классификация программного обеспечения ПК (10 класс)</strong>
+        <span>Системное, прикладное и инструментальное ПО с примерами</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=Open+Source+%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5+%D0%B8+%D0%BF%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D0%B5%D1%82%D0%B0%D1%80%D0%BD%D0%BE%D0%B5+%D0%9F%D0%9E+%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Лицензии</span>
+        <strong>Что такое Open Source, Freeware, Shareware и проприетарное ПО</strong>
+        <span>Разбор видов лицензий и правовых аспектов использования программ</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p9/p9.html" class="nav-btn">← § 9. Внешние устройства и сети</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p11/p11.html" class="nav-btn">§ 11. Представление данных →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

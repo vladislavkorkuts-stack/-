@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 11. Представление данных — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 11. Представление данных</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 11. Представление данных. Оцифровка сигналов</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Данные и информация · Пирамида DIKW</span>
+      <span class="meta-item">Аналоговый и цифровой сигнал · АЦП и ЦАП</span>
+      <span class="meta-item">Стр. 79–83 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и графики из учебника</a></li>
+      <li><a href="#examples">Примеры из книги (разбор понятий)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Научиться строго разграничивать понятия <strong>сигнал</strong>, <strong>данные</strong> и <strong>информация</strong>, изучить информационную иерархию <strong>DIKW</strong> Рассела Акоффа, основные информационные процессы, отличие <strong>аналогового (непрерывного)</strong> сигнала от <strong>дискретного</strong> и <strong>цифрового</strong>, а также этапы <strong>оцифровки</strong> (дискретизация, квантование, кодирование) и роль преобразователей <strong>АЦП</strong> и <strong>ЦАП</strong>.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">11.1. Сигнал, данные, информация и пирамида DIKW</h4>
+    <ul class="task-list">
+      <li><strong>Сигнал</strong> — изменение физической величины во времени (звуковая волна, свет, напряжение в проводе), переносящее данные в пространстве.</li>
+      <li><strong>Данные</strong> — зарегистрированные на каком-либо материальном носителе сигналы (знаки, числа, пиксели, байты). Сами по себе данные ещё не несут смысла без метода их интерпретации!</li>
+      <li><strong>Информация</strong> — результат осмысленной интерпретации данных человеком с помощью известных ему понятий и правил (то, что уменьшает неопределённость знаний). Иначе говоря: <code>Информация = Данные + Метод интерпретации</code>.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Пирамида DIKW (Рассел Акофф, 1989 г.):</strong> Четыре ступени от сырья к действию: <strong>Data (Данные)</strong> — знаки и сигналы → <strong>Information (Информация)</strong> — данные в контексте (отвечает на вопросы <em>«кто? что? где? когда?»</em>) → <strong>Knowledge (Знания)</strong> — закономерности и инструкции (<em>«как?»</em>) → <strong>Wisdom (Мудрость)</strong> — понимание целей и последствий (<em>«зачем?»</em>).
+    </div>
+
+    <p>Действия с информацией называют <strong>информационными процессами</strong>: <em>сбор, хранение, обработка, защита, поиск и передача (распространение)</em> информации.</p>
+
+    <h4 class="sub-h">11.2–11.3. Аналоговый и цифровой сигналы. Оцифровка (АЦП и ЦАП)</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Вид представления / этап</th>
+            <th>Суть процесса</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Аналоговый сигнал</strong></td>
+            <td>Непрерывен во времени и может принимать <em>любые</em> значения из некоторого интервала (живой голос, ртутный термометр, живописное полотно).</td>
+          </tr>
+          <tr>
+            <td><strong>Дискретизация (по времени / пространству)</strong></td>
+            <td>Замер величины непрерывного сигнала через равные малые промежутки времени (<strong>частота дискретизации</strong> — число замеров в секунду, Гц).</td>
+          </tr>
+          <tr>
+            <td><strong>Квантование (по уровню) и кодирование</strong></td>
+            <td>Округление каждого замеренного значения до ближайшего разрешённого уровня шкалы и запись номера уровня в двоичном коде — получается <strong>цифровой сигнал</strong>!</td>
+          </tr>
+          <tr>
+            <td><strong>АЦП и ЦАП</strong></td>
+            <td><strong>АЦП</strong> (аналого-цифровой преобразователь — в микрофоне/звуковой карте, сканере, матрице фотокамеры) выполняет <strong>оцифровку</strong>.<br><strong>ЦАП</strong> (цифро-аналоговый преобразователь — выход на наушники/колонки, монитор) восстанавливает аналоговый сигнал для органов чувств человека.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Схемы и иллюстрации из учебника (стр. 80–83)</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/dikw_pyramid.jpg">
+        <img src="img/dikw_pyramid.jpg" alt="Пирамида DIKW Рассела Акоффа (стр. 80)" class="js-lightbox">
+        <span>Учебник (стр. 80): иерархическая пирамида DIKW</span>
+      </a>
+      <a class="showcase-item" href="img/analog_discrete_digital.jpg">
+        <img src="img/analog_discrete_digital.jpg" alt="Графики аналогового, дискретного и цифрового сигналов (стр. 81)" class="js-lightbox">
+        <span>Учебник (стр. 81): аналоговый, дискретный и цифровой сигналы</span>
+      </a>
+      <a class="showcase-item" href="img/adc_scanners.jpg">
+        <img src="img/adc_scanners.jpg" alt="Виды сканеров и схема работы оптического сканера (стр. 82)" class="js-lightbox">
+        <span>Учебник (стр. 82): виды сканеров и устройство оцифровки</span>
+      </a>
+      <a class="showcase-item" href="img/sound_digitize.jpg">
+        <img src="img/sound_digitize.jpg" alt="Цепочка преобразования звука: Микрофон — АЦП — ПК — ЦАП — Колонки (стр. 83)" class="js-lightbox">
+        <span>Учебник (стр. 83): преобразование звука в АЦП и ЦАП</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 11.2 и 11.4 (стр. 79–80)</span>
+        <span class="example-title">Почему надписи долины Инда и иероглифы до Розеттского камня были «данными», но не «информацией»?</span>
+      </div>
+      <p>Египетские иероглифы тысячи лет были высечены на камне — то есть <strong>данные</strong> прекрасно сохранились! Но пока французский учёный Жан-Франсуа Шампольон в 1822 году не нашёл ключ дешифровки с помощью Розеттского камня, люди не владели методом интерпретации этих знаков и не могли извлечь из них <strong>информацию</strong>. А письменность цивилизации долины Инда остаётся нерасшифрованными данными до сих пор!</p>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 11.9 (стр. 83)</span>
+        <span class="example-title">Двойное преобразование звука в компьютерной звуковой карте</span>
+      </div>
+      <p>Когда вы говорите в микрофон во время видеозвонка: звуковая волна (механические колебания воздуха) превращается микрофоном в непрерывный электрический сигнал → <strong>АЦП</strong> звуковой карты оцифровывает его в поток двоичных чисел → пакеты передаются по Интернету собеседнику → <strong>ЦАП</strong> его смартфона превращает двоичные коды обратно в аналоговый ток → динамик колеблет мембрану и создаёт звуковую волну!</p>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Анализ понятий и пирамида DIKW</span>
+      <p><strong>От сырых данных к мудрости:</strong> Дана строка символов в памяти метеостанции: <code>15122026;-18;92;741</code>.</p>
+      <ol class="task-list">
+        <li>Объясните, почему без описания формата это только <strong>данные</strong>. Предложите разумный метод интерпретации каждого из четырёх чисел.</li>
+        <li>Постройте для этого примера все 4 ступени пирамиды <strong>DIKW</strong>: <em>Данные → Информация → Знание → Мудрость</em> (какое практическое решение примет человек перед выходом из дома?).</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Ручная дискретизация и квантование по графику (по стр. 81 учебника)</span>
+      <p><strong>Смоделируйте работу АЦП в тетради:</strong> На клетчатой бумаге начертите плавную кривую изменения температуры за 8 часов (ось <code>t</code> от <code>0</code> до <code>8</code> ч с шагом дискретизации <code>1 час</code>, ось уровня от <code>0</code> до <code>7</code> условных единиц — всего 8 уровней квантования <code>0..7</code>).</p>
+      <p>Снимите значения сигнала в узлах сетки <code>t = 0, 1, …, 8</code>, округлите каждое до целого числа от <code>0</code> до <code>7</code> и запишите полученную <strong>цифровую последовательность</strong> в трёхразрядном двоичном коде (<code>000..111</code>). Почему при увеличении частоты дискретизации точность оцифровки возрастает?</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Практический кейс из учебника (упр. 1, стр. 83)</span>
+      <p><strong>Старинная картина, открытка и музыкальная шкатулка:</strong> Костя и Настя нашли на чердаке у дедушки старинную бумажную фотографию, рукописное письмо и виниловую пластинку. Составьте пошаговый план <strong>оцифровки</strong> каждого из трёх объектов: какое устройство (и какой преобразователь — АЦП или ЦАП) понадобится на этапе ввода в ПК и какие преимущества даст цифровая копия по сравнению с аналоговым оригиналом?</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Исследование помехоустойчивости цифрового сигнала (упр. 2.1, стр. 83)</span>
+      <p><strong>Почему при 100-кратном перезаписывании аналоговой аудиокассеты звук превращается в шум, а цифровой файл остаётся идентичным оригиналу бит в бит?</strong> Нарисуйте два небольших графика с наложенной слабой помехой (шумом амплитудой ±0,2 В): 1) для аналоговой волны и 2) для цифровых прямоугольных импульсов с уровнями <code>0 В</code> («0») и <code>5 В</code> («1»). Покажите, как пороговый приёмник полностью отсекает помеху при регенерации цифрового сигнала!</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Аналоговые и цифровые приборы вокруг нас</span>
+      <p>Прочитайте § 11 учебника (стр. 79–83). Приведите в тетради <strong>5 пар приборов</strong> одного назначения — аналоговый и цифровой (например: <em>стрелочные механические часы — электронные часы</em>, <em>спиртовой термометр — цифровой датчик</em> и т.д.) и укажите, в каком случае удобнее аналоговая шкала, а в каком — цифровая.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Упражнение 2.3 (стр. 83 учебника)</span>
+      <p>Подготовьте краткую схему или заметку (6–8 предложений) на тему <strong>«Технология 3D-сканирования и оцифровки объёмных объектов»</strong>: где сегодня применяются 3D-сканеры (медицина, музеи, архитектура, киноиндустрия, машиностроение) и что является результатом их работы в памяти ПК?</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Чем отличаются понятия «сигнал», «данные» и «информация»? Приведите пример.</li>
+      <li>Перечислите основные информационные процессы.</li>
+      <li>Чем аналоговый сигнал отличается от дискретного и цифрового?</li>
+      <li>Что понимают под оцифровкой сигнала и какие устройства (АЦП, ЦАП) выполняют прямое и обратное преобразование?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%B0%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9+%D0%B8+%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B9+%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB+%D0%B4%D0%B8%D1%81%D0%BA%D1%80%D0%B5%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F+%D0%90%D0%A6%D0%9F+%D0%A6%D0%90%D0%9F" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Аналоговый и цифровой сигнал. Дискретизация, АЦП и ЦАП</strong>
+        <span>Наглядная визуализация оцифровки непрерывных сигналов</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BF%D0%B8%D1%80%D0%B0%D0%BC%D0%B8%D0%B4%D0%B0+DIKW+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F+%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D1%8F+%D0%BC%D1%83%D0%B4%D1%80%D0%BE%D1%81%D1%82%D1%8C" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Теория</span>
+        <strong>Данные, информация, знания и мудрость (модель DIKW)</strong>
+        <span>Почему данные без интерпретации не являются информацией</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p10/p10.html" class="nav-btn">← § 10. Программное обеспечение</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p12/p12.html" class="nav-btn">§ 12. Кодирование числовых данных →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

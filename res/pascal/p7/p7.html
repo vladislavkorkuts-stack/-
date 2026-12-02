@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 7. Преобразование элементов массива — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Глава 1 · Алгоритмы обработки массивов</h1>
+      </div>
+    </a>
+    <a href="../../../Pascal.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../Pascal.html">Введение и Алгоритмы (Pascal)</a>
+    <span>/</span>
+    <span class="current">§ 7. Преобразование элементов массива</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 7. Преобразование элементов массива</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 1 · 10 класс</span>
+      <span class="meta-item">Замена по условию · Обмен (buf / swap)</span>
+      <span class="meta-item">Удаление · Вставка · Сдвиг</span>
+      <span class="meta-item">Стр. 54–58 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и шпаргалки</a></li>
+      <li><a href="#examples">Примеры из книги (разбор программ)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить основные виды преобразования одномерного массива: изменение значений элементов по формуле или условию, <strong>обмен элементов местами</strong> с использованием буферной переменной <code>buf</code> и стандартной процедуры <code>swap</code>, реверс массива и обмен его половин, а также алгоритмы <strong>удаления</strong> элемента со сдвигом влево и <strong>вставки</strong> элемента со сдвигом вправо.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">7.1–7.3. Изменение значений и обмен двух элементов местами</h4>
+    <p>Чтобы изменить элементы массива «на месте» (без создания второго массива), им присваивают новые значения в цикле: например, <code>if a[i] &lt; 0 then a[i] := 0;</code> или <code>a[i] := a[i] * 2;</code>.</p>
+    <p>Для <strong>обмена местами</strong> двух элементов <code>a[i]</code> и <code>a[j]</code> нельзя просто написать <code>a[i] := a[j]; a[j] := a[i];</code> — старое значение <code>a[i]</code> затрётся! Используют вспомогательную переменную-буфер («правило трёх стаканов») или встроенную в PascalABC.NET процедуру <code>swap(a[i], a[j])</code>:</p>
+    <pre class="code-block"><code>buf := a[i];
+a[i] := a[j];
+a[j] := buf;
+// В PascalABC.NET то же самое делает команда: swap(a[i], a[j]);</code></pre>
+
+    <h4 class="sub-h">7.4*–7.5*. Удаление и вставка элемента в массиве</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Операция</th>
+            <th>Направление сдвига и шаблон кода</th>
+            <th>Почему именно так?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Удаление <code>k</code>-го элемента</strong><br><em>(Пример 7.3*)</em></td>
+            <td>Сдвиг «хвоста» <strong>влево</strong> + уменьшение <code>n</code>:<br><code>for var i := k to n - 1 do a[i] := a[i + 1];</code><br><code>n := n - 1;</code></td>
+            <td>При удалении ВСЕХ элементов по условию цикл должен быть <code>while</code>: если удалили <code>a[i]</code>, на место <code>i</code> пришёл новый элемент и счётчик <code>i</code> увеличивать нельзя!</td>
+          </tr>
+          <tr>
+            <td><strong>Вставка числа <code>x</code> на <code>k</code>-е место</strong><br><em>(Пример 7.4*)</em></td>
+            <td>Сдвиг «хвоста» <strong>вправо</strong> (<code>downto</code>!) + запись <code>x</code>:<br><code>for var i := n downto k do a[i + 1] := a[i];</code><br><code>a[k] := x; n := n + 1;</code></td>
+            <td>Если двигать слева направо (<code>to</code>), то <code>a[k]</code> размножится до самого конца массива! Поэтому сдвигаем строго с конца (<code>downto</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Шпаргалки, чек-лист по всей Главе 1 и скриншоты учебника</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="../../cards/arrays/card_09.jpg">
+        <img src="../../cards/arrays/card_09.jpg" alt="9. Преобразование элементов массива" class="js-lightbox">
+        <span>Справочник: 9. Преобразование элементов</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_10.jpg">
+        <img src="../../cards/arrays/card_10.jpg" alt="10. Обмен элементов местами" class="js-lightbox">
+        <span>Справочник: 10. Обмен элементов (buf)</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_11.jpg">
+        <img src="../../cards/arrays/card_11.jpg" alt="11. Удаление и вставка в массиве" class="js-lightbox">
+        <span>Справочник: 11. Удаление и вставка</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_13.jpg">
+        <img src="../../cards/arrays/card_13.jpg" alt="Итоговый мини-чек-лист по теме Массивы" class="js-lightbox">
+        <span>Итоговый мини-чек-лист по всей Главе 1!</span>
+      </a>
+      <a class="showcase-item" href="img/ex_7_2_swap.jpg">
+        <img src="img/ex_7_2_swap.jpg" alt="Пример 7.2: обмен максимального и минимального элементов (стр. 55)" class="js-lightbox">
+        <span>Учебник (стр. 55): Пример 7.2 — обмен max и min</span>
+      </a>
+      <a class="showcase-item" href="img/ex_7_4_insert.jpg">
+        <img src="img/ex_7_4_insert.jpg" alt="Пример 7.4*: вставка элемента в массив со сдвигом вправо (стр. 57)" class="js-lightbox">
+        <span>Учебник (стр. 57): Пример 7.4* — вставка элемента</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор программ)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 7.1 (стр. 54–55)</span>
+        <span class="example-title">Преобразование элементов по условию: чётные по значению увеличить на 2</span>
+      </div>
+      <p>Обратите внимание на разницу формулировок: <em>«чётный элемент»</em> означает проверку значения <code>a[i] mod 2 = 0</code>, а <em>«элемент на чётном месте»</em> — проверку индекса <code>i mod 2 = 0</code>!</p>
+      <pre class="code-block"><code>program Primer7_1;
+var
+  a: array[1..20] of integer;
+  n: integer;
+begin
+  write('n = '); readln(n);
+  writeln('Исходный массив:');
+  for var i := 1 to n do
+  begin
+    a[i] := random(-15, 25);
+    write(a[i]:4);
+    if (a[i] &gt; 0) and (a[i] mod 2 = 0) then
+      a[i] := a[i] + 2;
+  end;
+  writeln;
+  writeln('Преобразованный массив:');
+  for var i := 1 to n do write(a[i]:4);
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 7.2 (стр. 55)</span>
+        <span class="example-title">Поменять местами первый максимальный и последний минимальный элементы</span>
+      </div>
+      <pre class="code-block"><code>program Primer7_2;
+var
+  a: array[1..50] of integer;
+  n, n_max, n_min, buf: integer;
+begin
+  write('n = '); readln(n);
+  for var i := 1 to n do
+  begin
+    a[i] := random(1, 20);
+    write(a[i]:4);
+  end;
+  writeln;
+
+  n_max := 1; n_min := 1;
+  for var i := 2 to n do
+  begin
+    if a[i] &gt; a[n_max] then n_max := i;  // первый максимум (строго >)
+    if a[i] &lt;= a[n_min] then n_min := i; // последний минимум (<=)
+  end;
+
+  buf := a[n_max];
+  a[n_max] := a[n_min];
+  a[n_min] := buf;
+
+  writeln('После обмена a[', n_max, '] и a[', n_min, ']:');
+  for var i := 1 to n do write(a[i]:4);
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 7.3* и 7.4* (стр. 56–57)</span>
+        <span class="example-title">Процедура удаления элемента и вставка нового числа на k-ю позицию</span>
+      </div>
+      <pre class="code-block"><code>// Удаление всех чётных элементов с помощью процедуры и цикла while:
+procedure del_mas(k: integer; var n: integer);
+begin
+  for var j := k to n - 1 do
+    a[j] := a[j + 1];
+  n := n - 1;
+end;
+
+// В основной программе:
+i := 1;
+while i &lt;= n do
+  if a[i] mod 2 = 0 then
+    del_mas(i, n)   // не увеличиваем i, т.к. на место i сдвинулся сосед!
+  else
+    i := i + 1;</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Переписать и изменить Пример 7.1 (упр. 1–2, стр. 58)</span>
+      <p><strong>Замена элементов по двум правилам:</strong> Сформируйте массив из <code>n = 14</code> случайных целых чисел на отрезке <code>[-25; 25]</code> и выведите его. Преобразуйте массив так, чтобы все <strong>отрицательные элементы</strong> заменились их модулями (<code>abs(a[i])</code>), а все элементы, стоящие на <strong>чётных позициях</strong>, увеличились вдвое. Выведите полученный массив.</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Обмен элементов: реверс и обмен половин (упр. 5–6, стр. 58)</span>
+      <p><strong>Перестановка элементов без второго массива:</strong> Дан массив из чётного числа элементов <code>n = 10</code> (например, <code>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</code>).</p>
+      <ol class="task-list">
+        <li>Поменяйте местами каждую пару соседних элементов: 1-й со 2-м, 3-й с 4-м и т.д. (получится <code>2, 1, 4, 3, …</code>).</li>
+        <li>Восстановите массив (или создайте новый) и поменяйте местами его <strong>первую и вторую половины</strong> (чтобы получилось <code>6, 7, 8, 9, 10, 1, 2, 3, 4, 5</code>).</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Переписать и протестировать Пример 7.2 + поиск ошибки</span>
+      <p><strong>1) Найдите ошибку:</strong> Почему если попытаться развернуть массив задом наперёд циклом <code>for var i := 1 to n do swap(a[i], a[n - i + 1]);</code>, массив в итоге останется неизменным?! Какой должна быть верхняя граница цикла (<code>n div 2</code>)?</p>
+      <p><strong>2) Практика:</strong> Исправьте этот код для разворота массива «на месте» (реверса), а затем поменяйте местами первый минимальный элемент с последним элементом массива <code>a[n]</code>.</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Циклический сдвиг + вставка (упр. 8* и Пример 7.4*, стр. 57–58)</span>
+      <p><strong>Циклический сдвиг массива вправо на 1 позицию:</strong> Напишите программу, которая сдвигает все элементы массива <code>a[1..n]</code> по кругу на 1 шаг вправо: <code>a[1]</code> переходит на место <code>a[2]</code>, …, <code>a[n - 1]</code> — на место <code>a[n]</code>, а бывший последний элемент <code>a[n]</code> становится на первое место <code>a[1]</code>! <em>Усложнение:</em> после сдвига вставьте число <code>0</code> сразу после максимального элемента массива.</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Подготовка к обобщению Главы 1 (чек-лист + упр. 4, стр. 58)</span>
+      <p>Повторите § 3–7 учебника и карточку «Мини-чек-лист по всей Главе 1». Напишите программу: в вещественном массиве из <code>12</code> чисел заменить все элементы, меньшие среднего арифметического массива, этим средним арифметическим (сначала в первом цикле найдите <code>Sr</code>, а во втором выполните замену!).</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Удаление из массива (по образцу Примера 7.3*, стр. 56)</span>
+      <p>Дан целочисленный массив из <code>n = 15</code> случайных чисел отрезка <code>[-10; 10]</code>. Удалите из массива все <strong>отрицательные элементы</strong> со сдвигом оставшихся элементов влево (не создавая второй массив!) и выведите обновлённый массив и его новую длину <code>n</code>.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Какие основные виды задач преобразования массивов вы изучили?</li>
+      <li>Зачем при обмене значений двух элементов массива нужна третья (буферная) переменная <code>buf</code>?</li>
+      <li>Почему при удалении элемента сдвиг выполняется слева направо (<code>to</code>), а при вставке — строго справа налево (<code>downto</code>)?</li>
+      <li>Почему для удаления из массива сразу нескольких элементов подряд опасно использовать цикл <code>for</code> и нужно применять <code>while</code>?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0+%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD+%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2+PascalABC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Преобразование массивов, обмен элементов и реверс в PascalABC.NET</strong>
+        <span>Наглядный разбор буферной переменной, реверса и циклического сдвига</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B8+%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0+%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0+%D0%B2+%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2+PascalABC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Разбор*</span>
+        <strong>Удаление и вставка элементов в массиве со сдвигом</strong>
+        <span>Анимация сдвига индексов и разбор цикла while при удалении</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p6/p6.html" class="nav-btn">← § 6. Максимум и минимум</a>
+    <a href="../../../Pascal.html" class="nav-btn nav-btn--center">К списку тем Главы 1</a>
+    <a href="../../comp/p8/p8.html" class="nav-btn">Глава 2: § 8. Аппаратные средства ПК →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

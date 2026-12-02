@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 13. Кодирование текстовых данных — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 13. Кодирование текстовых данных</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 13. Кодирование текстовых данных (ASCII, Unicode, UTF-8)</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Таблицы ASCII и Windows-1251</span>
+      <span class="meta-item">Unicode и UTF-8 · Расчёт объёма текста</span>
+      <span class="meta-item">Стр. 91–98 и 117–119 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и кодовые таблицы Приложения</a></li>
+      <li><a href="#examples">Примеры из книги (расчёт информационного объёма текста)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить принципы двоичного кодирования символов в памяти компьютера, структуру однобайтовых кодовых таблиц (<strong>ASCII</strong>, <strong>Windows-1251</strong>, <strong>KOI8-R</strong>, <strong>CP866</strong>) и универсальных стандартов <strong>Unicode</strong> и <strong>UTF-8</strong>, научиться кодировать и декодировать сообщения по таблице ASCII и решать задачи на вычисление информационного объёма текстовых документов.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">13.1. Однобайтовые кодировки: ASCII и национальные таблицы</h4>
+    <p>При нажатии клавиши на клавиатуре в память компьютера поступает двоичный код символа, а при выводе на экран по этому коду из таблицы выбирается изображение (глиф) символа.</p>
+    <p>Международным базовым стандартом стала таблица <strong>ASCII</strong> (<em>American Standard Code for Information Interchange</em>). В однобайтовом расширенном варианте (<code>1 байт = 8 бит</code>) можно закодировать ровно <code>2⁸ = 256</code> символов (коды от <code>0</code> до <code>255</code>):</p>
+    <ul class="task-list">
+      <li><strong>Базовая часть (коды <code>0..127</code>, 7 бит)</strong> — одинакова во всём мире: управляющие коды (<code>0..31</code>), пробел (код <code>32</code>), знаки препинания, арабские цифры <code>'0'..'9'</code> (коды <code>48..57</code>), прописные латинские буквы <code>'A'..'Z'</code> (<code>65..90</code>) и строчные <code>'a'..'z'</code> (<code>97..122</code>).</li>
+      <li><strong>Расширенная (национальная) часть (коды <code>128..255</code>)</strong> — использовалась для букв национальных алфавитов (русского, белорусского и др.). Из-за наличия нескольких разных таблиц кириллицы (<code>Windows-1251</code>, <code>CP866</code>, <code>KOI8-R</code>, <code>ISO 8859-5</code>) при открытии текста в чужой кодировке возникали нечитаемые «кракозябры»!</li>
+    </ul>
+
+    <h4 class="sub-h">13.2. Универсальный стандарт Unicode и кодировка UTF-8</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Кодировка</th>
+            <th>Информационный вес символа</th>
+            <th>Особенности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ASCII / Windows-1251 / KOI8-R</strong></td>
+            <td><strong>1 байт (8 бит)</strong> на любой символ</td>
+            <td>Всего 256 символов; невозможно смешать в одном файле более двух алфавитов.</td>
+          </tr>
+          <tr>
+            <td><strong>Unicode (UTF-16 / UCS-2)</strong></td>
+            <td><strong>2 байта (16 бит)</strong> на символ в базовой плоскости</td>
+            <td><code>2¹⁶ = 65 536</code> кодовых позиций — хватает для всех современных алфавитов и спецсимволов!</td>
+          </tr>
+          <tr>
+            <td><strong>UTF-8</strong><br><em>(основной стандарт Web!)</em></td>
+            <td>От <strong>1 до 4 байт</strong> (переменная длина!)</td>
+            <td>Латиница, цифры, пробел и знаки препинания (<code>ASCII 0..127</code>) занимают <strong>1 байт</strong>; буквы кириллицы (русские, белорусские) — <strong>2 байта</strong>; редкие символы и эмодзи — 3–4 байта.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Формула информационного объёма текста:</strong> <code>V = K · i</code>, где <code>K</code> — общее количество символов в тексте (<strong>включая все пробелы, знаки препинания и переводы строк!</strong>), а <code>i</code> — информационный вес одного символа в выбранной кодировке. Если в книге <code>S</code> страниц по <code>L</code> строк и <code>C</code> символов в строке, то <code>K = S · L · C</code>.
+    </div>
+
+    <h4 class="sub-h">Кодовые таблицы ASCII, UTF-8 и задания из учебника</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/ascii_0_127.jpg">
+        <img src="img/ascii_0_127.jpg" alt="Кодовая таблица символов стандарта ASCII 0..127 (Приложение, стр. 118)" class="js-lightbox">
+        <span>Приложение (стр. 118): стандартная таблица ASCII (0–127)</span>
+      </a>
+      <a class="showcase-item" href="img/ascii_128_255.jpg">
+        <img src="img/ascii_128_255.jpg" alt="Альтернативная таблица кириллицы 128..255 (Приложение, стр. 119)" class="js-lightbox">
+        <span>Приложение (стр. 119): расширенная таблица (128–255)</span>
+      </a>
+      <a class="showcase-item" href="img/utf8_structure.jpg">
+        <img src="img/utf8_structure.jpg" alt="Структура кода в кодировке UTF-8 (Приложение, стр. 117)" class="js-lightbox">
+        <span>Приложение (стр. 117): шаблон байтов кодировки UTF-8</span>
+      </a>
+      <a class="showcase-item" href="img/code_tables_intro.jpg">
+        <img src="img/code_tables_intro.jpg" alt="Примеры однобайтовых кодировок кириллицы (стр. 92)" class="js-lightbox">
+        <span>Учебник (стр. 92): сравнение Windows-1251, KOI8-R и CP866</span>
+      </a>
+      <a class="showcase-item" href="img/charmap_unicode.jpg">
+        <img src="img/charmap_unicode.jpg" alt="Программа Таблица символов Windows и Unicode (стр. 94)" class="js-lightbox">
+        <span>Учебник (стр. 94): программа «Таблица символов» и Unicode</span>
+      </a>
+      <a class="showcase-item" href="img/xor_exercises.jpg">
+        <img src="img/xor_exercises.jpg" alt="Упражнения § 13 и побитовое шифрование XOR (стр. 98)" class="js-lightbox">
+        <span>Учебник (стр. 98): задачи на объём текста и шифрование XOR</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор задач)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 13.12 и 13.16 (стр. 95–96)</span>
+        <span class="example-title">Почему в UTF-8 смешанный текст весит меньше, чем в 16-битном Unicode?</span>
+      </div>
+      <p>Рассмотрим строку: <code>Информатика - 10 класс!</code> (посчитаем символы внимательно: 11 букв в слове «Информатика» + пробел + дефис + пробел + 2 цифры <code>10</code> + пробел + 5 букв в слове «класс» + знак <code>!</code> = всего <strong>23 символа</strong>, из них <strong>16 русских букв</strong> и <strong>7 символов из базовой таблицы ASCII</strong>):</p>
+      <pre class="code-block"><code>1) В кодировке Windows-1251 (1 байт на символ): V = 23 · 1 = 23 байта (184 бита).
+2) В кодировке Unicode UTF-16 (2 байта на символ): V = 23 · 2 = 46 байт (368 бит).
+3) В кодировке UTF-8 (кириллица — 2 байта, ASCII — 1 байт):
+   V = 16 · 2 + 7 · 1 = 32 + 7 = 39 байт!</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 13.17 (стр. 96–97)</span>
+        <span class="example-title">Изменение объёма предложения при вычёркивании одного слова</span>
+      </div>
+      <p>В двухбайтовой кодировке Unicode (<code>16 бит = 2 байта</code> на символ) ученик написал список городов через запятую и пробел: <code>Минск, Гомель, Брест, Витебск, Гродно, Могилёв</code>. Затем он удалил название одного города, а также ставшие лишними одну запятую и один пробел, после чего размер текста уменьшился на <strong>16 байт</strong>. Какой город удалили?</p>
+      <p><strong>Решение:</strong> Так как 1 символ занимает 2 байта, всего удалено <code>16 : 2 = 8</code> символов. Вычитаем 2 служебных символа (запятую и пробел): <code>8 - 2 = 6</code> букв в названии города. В списке ровно два города из 6 букв — <strong>Гомель</strong> и <strong>Гродно</strong>!</p>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Работа с таблицей ASCII (Приложение, стр. 118–119)</span>
+      <p><strong>Кодирование и декодирование по таблице символов:</strong> Откройте карточки таблиц ASCII (стр. 118–119) и выполните:</p>
+      <ol class="task-list">
+        <li>Запишите десятичные, шестнадцатеричные и 8-битные двоичные коды символов слова <code>Pascal_10</code>.</li>
+        <li>Декодируйте слово, записанное десятичными кодами ASCII: <code>71 111 109 101 108</code>. Как изменится регистр первой буквы, если к её коду прибавить число <code>32</code>? Проверьте это свойство на любой другой латинской букве!</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Эксперимент в Блокноте + расчёт объёма (упр. 8–9, стр. 97–98)</span>
+      <p><strong>1) Практическая проверка на ПК:</strong> Откройте программу <code>Блокнот</code>, наберите ровно одну фразу: <code>Школа №67 г. Гомеля</code> (без нажатия Enter в конце!) и сохраните её в два файла: <code>text_ansi.txt</code> (кодировка ANSI / Windows-1251) и <code>text_utf8.txt</code> (кодировка UTF-8 без BOM). Откройте «Свойства» обоих файлов и сравните их точный размер в байтах со своим ручным расчётом!</p>
+      <p><strong>2) Задача (упр. 9, стр. 98):</strong> Реферат по географии содержит <code>16</code> страниц, на каждой странице <code>32</code> строки по <code>64</code> символа. Найдите информационный объём текста реферата в <strong>Кбайтах</strong> в кодировке Windows-1251 и в двухбайтовой кодировке Unicode.</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Задача формата ЦЭ на удаление слова</span>
+      <p><strong>Какое слово вычеркнули?</strong> В кодировке UTF-8 каждая русская буква кодируется <strong>2 байтами</strong>, а пробел и знаки препинания — <strong>1 байтом</strong>. Из предложения:<br>
+      <code>Клавиатура, мышь, монитор, сканер, плоттер, микрофон — внешние устройства ПК.</code><br>
+      ученик вычеркнул название одного устройства, а также ставшие лишними одну запятую и один пробел. Размер предложения уменьшился на <strong>16 байт</strong>. Определите вычеркнутое слово и покажите расчёт!</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Криптография: побитовое шифрование XOR (упр. 11*, стр. 98)</span>
+      <p><strong>Гаммирование (шифр Вернама / XOR) из учебника:</strong> Изучите условие упражнения 11 на скриншоте стр. 98 (карточка <em>«шифрование XOR»</em> выше). В режиме «Программист» Калькулятора Windows (или вручную поразрядно по правилу: <code>0 xor 0 = 0</code>, <code>1 xor 1 = 0</code>, <code>0 xor 1 = 1</code>, <code>1 xor 0 = 1</code>) выполните операцию <code>XOR</code> над кодом символа и ключом и расшифруйте скрытое сообщение! Почему повторное применение <code>XOR</code> с тем же ключом возвращает исходный текст?</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Сравнение кодировок UTF-8, UTF-16 и Windows-1251</span>
+      <p>Изучите § 13 учебника (стр. 91–98). Вычислите информационный объём (в байтах и в битах) строки <code>PascalABC.NET — 10 класс!</code> в трёх кодировках: 1) однобайтовой <code>Windows-1251</code>; 2) двухбайтовой <code>UTF-16</code>; 3) переменной кодировке <code>UTF-8</code> (учтите, что длинное тире <code>—</code> в UTF-8 занимает 3 байта, а обычный дефис <code>-</code> — 1 байт; рассмотрите вариант с обычным дефисом).</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Упражнение 13 (стр. 98 учебника) — SMS-сообщения</span>
+      <p>Проверьте утверждение из упражнения 13 учебника: почему в классическом стандарте сотовой связи одно одиночное SMS-сообщение вмещает до <strong>160 символов латиницей</strong> (7-битная кодировка), но только до <strong>70 символов кириллицей</strong> (16-битная кодировка UCS-2)? Вычислите максимальный информационный объём одного SMS в битах и байтах в обоих случаях!</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Сколько символов можно закодировать в однобайтовой кодовой таблице и как разделены коды <code>0..127</code> и <code>128..255</code>?</li>
+      <li>По какой причине текст на русском языке иногда отображается в виде нечитаемых символов («кракозябр»)?</li>
+      <li>В чём главное преимущество стандартов Unicode и UTF-8 перед однобайтовыми кодовыми таблицами?</li>
+      <li>Сколько байт занимает латинская буква, цифра, пробел и русская буква в кодировке UTF-8?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B9+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8+ASCII+Unicode+UTF-8+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Кодирование текстовых данных: ASCII, Windows-1251, Unicode и UTF-8</strong>
+        <span>Разбор теории и решение задач на информационный объём текста</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%B0%D0%BA+%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD+UTF-8+%D0%B8+Unicode+%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%8B%D0%BC%D0%B8+%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Разбор</span>
+        <strong>Гениальное устройство кодировки UTF-8</strong>
+        <span>Почему весь современный Интернет перешёл именно на UTF-8</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p12/p12.html" class="nav-btn">← § 12. Кодирование чисел</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p14/p14.html" class="nav-btn">§ 14. Кодирование графики, звука и видео →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

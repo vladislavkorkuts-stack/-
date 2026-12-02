@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 12. Кодирование числовых данных. Системы счисления — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 12. Кодирование числовых данных</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 12. Кодирование числовых данных. Системы счисления</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Двоичная · Восьмеричная · Шестнадцатеричная СС</span>
+      <span class="meta-item">Триады и тетрады · Калькулятор «Программист»</span>
+      <span class="meta-item">Стр. 84–91 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и таблицы систем счисления</a></li>
+      <li><a href="#examples">Примеры из книги (пошаговый перевод чисел)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Систематизировать знания о <strong>позиционных и непозиционных системах счисления</strong>, освоить развёрнутую форму записи чисел и алгоритмы перевода целых и дробных чисел из любой системы счисления в десятичную и обратно, быстрый перевод между двоичной, четверичной, восьмеричной и шестнадцатеричной системами через <strong>диады, триады и тетрады</strong>, а также проверку вычислений в <strong>Калькуляторе Windows (режим «Программист»)</strong> и табличном процессоре Excel.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">12.1. Позиционные и непозиционные системы счисления</h4>
+    <p><strong>Система счисления (СС)</strong> — знаковая система записи чисел по определённым правилам с помощью символов алфавита (цифр):</p>
+    <ul class="task-list">
+      <li><strong>Непозиционные СС</strong> (например, <em>римская</em>: <code>I, V, X, L, C, D, M</code>) — вес цифры не зависит от позиции, на которой она стоит.</li>
+      <li><strong>Позиционные СС</strong> — количественное значение цифры зависит от её места (разряда) в записи числа. Количество различных цифр алфавита называется <strong>основанием</strong> системы <code>p</code> (цифры от <code>0</code> до <code>p - 1</code>).</li>
+    </ul>
+
+    <p>В информатике наряду с десятичной (<code>p = 10</code>) применяются: <strong>двоичная</strong> (<code>0, 1</code>), <strong>восьмеричная</strong> (<code>0..7</code>) и <strong>шестнадцатеричная</strong> (<code>0..9, A=10, B=11, C=12, D=13, E=14, F=15</code>).</p>
+
+    <h4 class="sub-h">12.2. Правила перевода чисел между системами счисления</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Направление перевода</th>
+            <th>Алгоритм выполнения</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Из <code>p</code>-ичной в 10-ную</strong><br>(<code>Z<sub>p</sub> → Z<sub>10</sub></code>)</td>
+            <td>Пронумеровать разряды целой части справа налево начиная с <code>0</code> (дробной — слева направо: <code>-1, -2, …</code>), записать <strong>развёрнутую форму числа</strong> через степени основания <code>p</code> и вычислить сумму.</td>
+          </tr>
+          <tr>
+            <td><strong>Целое число из 10-ной в <code>p</code>-ичную</strong><br>(<code>Z<sub>10</sub> → Z<sub>p</sub></code>)</td>
+            <td>Последовательно делить число (и получаемые целые частные) на основание <code>p</code> с остатком до получения частного <code>0</code>. Записать полученные остатки <strong>в обратном порядке</strong> (от последнего к первому).</td>
+          </tr>
+          <tr>
+            <td><strong>Быстрый переход <code>2 ↔ 8 ↔ 16</code></strong></td>
+            <td>Так как <code>8 = 2³</code> и <code>16 = 2⁴</code>, каждая восьмеричная цифра заменяется группой из <strong>3 двоичных разрядов (триадой)</strong>, а каждая шестнадцатеричная — группой из <strong>4 разрядов (тетрадой)</strong> (разбивка идёт от запятой!).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Таблицы и алгоритмы из учебника (стр. 84–89)</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/history_numerals.jpg">
+        <img src="img/history_numerals.jpg" alt="История записи чисел и непозиционные системы (стр. 84)" class="js-lightbox">
+        <span>Учебник (стр. 84): древние и непозиционные способы счёта</span>
+      </a>
+      <a class="showcase-item" href="img/table_systems.jpg">
+        <img src="img/table_systems.jpg" alt="Таблица соответствия чисел в 10-, 16- и 2-ной СС (стр. 86)" class="js-lightbox">
+        <span>Учебник (стр. 86): сравнение записи чисел в 10, 16 и 2 СС</span>
+      </a>
+      <a class="showcase-item" href="img/division_ladder.jpg">
+        <img src="img/division_ladder.jpg" alt="Пример 12.8: перевод делением уголком (стр. 87)" class="js-lightbox">
+        <span>Учебник (стр. 87): схема перевода делением с остатком</span>
+      </a>
+      <a class="showcase-item" href="img/tetrads_triads.jpg">
+        <img src="img/tetrads_triads.jpg" alt="Таблица тетрад и триад 2-8-16 (стр. 88)" class="js-lightbox">
+        <span>Учебник (стр. 88): таблица триад и тетрад (0..F)</span>
+      </a>
+      <a class="showcase-item" href="img/win_calc_prog.jpg">
+        <img src="img/win_calc_prog.jpg" alt="Перевод чисел в Калькуляторе Программист (стр. 89)" class="js-lightbox">
+        <span>Учебник (стр. 89): Калькулятор Windows «Программист»</span>
+      </a>
+    </div>
+
+    <div class="actions-row">
+      <a class="task-action" href="../11/Teor.docx" download>Скачать конспект «Системы счисления» (.docx)</a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (пошаговый разбор)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 12.4 и 12.9 (стр. 85, 88)</span>
+        <span class="example-title">Перевод в десятичную систему через развёрнутую форму</span>
+      </div>
+      <pre class="code-block"><code>1) 1A5,8₁₆ = 1·16² + 10·16¹ + 5·16⁰ + 8·16⁻¹ = 256 + 160 + 5 + 0,5 = 421,5₁₀
+2) 110101,25? -> Внимание! Цифр 2 и 5 в двоичной СС НЕТ! (проверяйте алфавит СС!)
+3) 101101,101₂ = 1·2⁵ + 0·2⁴ + 1·2³ + 1·2² + 0·2¹ + 1·2⁰ + 1·2⁻¹ + 0·2⁻² + 1·2⁻³
+               = 32 + 8 + 4 + 1 + 0,5 + 0,125 = 45,625₁₀</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 12.8 и 12.11–12.14 (стр. 87–89)</span>
+        <span class="example-title">Перевод делением и мгновенный переход через триады и тетрады</span>
+      </div>
+      <pre class="code-block"><code>// Перевод 49₁₀ в двоичную СС:
+49 : 2 = 24 (ост. 1)
+24 : 2 = 12 (ост. 0)
+12 : 2 =  6 (ост. 0)
+ 6 : 2 =  3 (ост. 0)
+ 3 : 2 =  1 (ост. 1)
+ 1 : 2 =  0 (ост. 1)   --> читаем снизу вверх: 49₁₀ = 110001₂
+
+// Быстрый перевод через тетрады (по 4 бита справа налево) и триады (по 3 бита):
+1101111010₂ = 0011 0111 1010₂ = 37A₁₆
+1101111010₂ = 001 101 111 010₂ = 1572₈</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Расшифровка стихотворения-загадки</span>
+      <p><strong>«Необыкновенная девчонка» (А. Н. Стариков):</strong> Прочитайте стихотворение на карточке ниже, догадайтесь, в какой системе счисления записаны все числительные (<code>1100</code>, <code>101</code>, <code>100</code>, <code>10</code>, <code>100</code>), и переведите каждое из них в привычную десятичную систему!</p>
+      <figure class="task-figure">
+        <img src="../11/img/1.png" alt="Стихотворение А. Н. Старикова «Необыкновенная девчонка»" class="js-lightbox">
+        <figcaption>Сколько на самом деле лет девочке, в какой класс она ходила и сколько лап у щенка?</figcaption>
+      </figure>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Письменный расчёт + проверка в Калькуляторе «Программист» (упр. 1–4, стр. 90)</span>
+      <p>Выполните переводы вручную в тетради (с записью промежуточных шагов), а затем проверьте свои ответы на компьютере в стандартной программе <strong>Калькулятор</strong> (режим <code>Программист</code>: переключатели <code>HEX / DEC / OCT / BIN</code>):</p>
+      <ol class="task-list">
+        <li>Переведите в десятичную СС: <code>1011101₂</code>, <code>347₈</code>, <code>2F4₁₆</code>.</li>
+        <li>Переведите число <code>2026₁₀</code> в двоичную, восьмеричную и шестнадцатеричную системы счисления.</li>
+        <li>Без перехода в десятичную систему (через триады и тетрады!) переведите <code>5B9₁₆ → X₂ → X₈</code>.</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Сравнение чисел и функции Excel (упр. 3 и 5–6, стр. 90)</span>
+      <p><strong>1) Сравните числа и расположите их в порядке возрастания</strong>, переведя к единому основанию: <code>111001₂</code>, <code>72₈</code>, <code>3B₁₆</code>, <code>58₁₀</code>.</p>
+      <p><strong>2) Мини-таблица в Excel / Calc (по стр. 90 учебника):</strong> Создайте таблицу автоматического перевода целых чисел с помощью встроенных функций <code>=ОСНОВАНИЕ(число; основание)</code> и <code>=ДЕСЯТИЧ(текст; основание)</code> (или <code>ДЕС.В.ДВОИЧ</code>, <code>ДЕС.В.ШЕСТН</code>) и проверьте все примеры из Задания 2!</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Связь с программированием + задачи ЦЭ (упр. 7–10, стр. 90)</span>
+      <p><strong>1) Уравнение с неизвестным основанием СС:</strong> В какой системе счисления с основанием <code>p</code> справедливо равенство <code>34<sub>p</sub> + 23<sub>p</sub> = 101<sub>p</sub></code>? Найдите <code>p</code>.</p>
+      <p><strong>2) Бонус для программистов:</strong> Напишите короткую программу на <strong>PascalABC.NET</strong>, которая вводит натуральное число <code>N</code> и основание <code>p</code> (<code>2 ≤ p ≤ 9</code>) и с помощью цикла <code>while N &gt; 0</code> строит строковую запись числа <code>N</code> в системе счисления с основанием <code>p</code>!</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Упражнения 2 и 4 (стр. 90 учебника)</span>
+      <p>Изучите § 12 учебника (стр. 84–91). Выполните в тетради: 1) переведите дробное число <code>25,375₁₀</code> в двоичную систему счисления; 2) переведите с помощью диад, триад и тетрад число <code>101110110010₂</code> в четверичную (<code>Z₄</code>), восьмеричную (<code>Z₈</code>) и шестнадцатеричную (<code>Z₁₆</code>) системы счисления.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Упражнения 7–9 (стр. 90 учебника)</span>
+      <p>Запишите наименьшее и наибольшее <strong>четырёхзначное</strong> число в троичной, восьмеричной и шестнадцатеричной системах счисления и переведите каждое из них в десятичную систему. Запишите числа, непосредственно предшествующие числам <code>1000₂</code>, <code>100₈</code> и <code>200₁₆</code>.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Чем позиционная система счисления отличается от непозиционной?</li>
+      <li>Что называют основанием позиционной системы счисления и какие цифры входят в алфавит шестнадцатеричной СС?</li>
+      <li>Сформулируйте правила перевода целого числа из десятичной системы в <code>p</code>-ичную и обратно.</li>
+      <li>Почему переход между системами счисления с основаниями <code>2</code>, <code>4</code>, <code>8</code> и <code>16</code> можно выполнять без деления уголком?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B+%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4+%D1%87%D0%B8%D1%81%D0%B5%D0%BB+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Позиционные системы счисления: все способы перевода чисел</strong>
+        <span>Пошаговый разбор двоичной, восьмеричной и шестнадцатеричной СС</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%82%D1%80%D0%B8%D0%B0%D0%B4%D1%8B+%D0%B8+%D1%82%D0%B5%D1%82%D1%80%D0%B0%D0%B4%D1%8B+%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4+2+8+16" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Лайфхак</span>
+        <strong>Быстрый перевод между 2, 8 и 16 СС через триады и тетрады</strong>
+        <span>Как переводить большие числа за 15 секунд без ошибок</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p11/p11.html" class="nav-btn">← § 11. Представление данных</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p13/p13.html" class="nav-btn">§ 13. Кодирование текста →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

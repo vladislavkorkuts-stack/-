@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 1. Алгоритм и его свойства — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Введение · Алгоритмы и Pascal</h1>
+      </div>
+    </a>
+    <a href="../../../Pascal.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../Pascal.html">Введение и Алгоритмы (Pascal)</a>
+    <span>/</span>
+    <span class="current">§ 1. Алгоритм и его свойства</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 1. Алгоритм и его свойства</h2>
+    <div class="task-meta">
+      <span class="meta-item">Введение · 10 класс</span>
+      <span class="meta-item">Теория алгоритмов</span>
+      <span class="meta-item">Исполнитель и СКИ</span>
+      <span class="meta-item">Стр. 8–11 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и схемы из учебника</a></li>
+      <li><a href="#examples">Примеры из книги (разбор)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Повторить и систематизировать фундаментальное понятие информатики — <strong>алгоритм</strong>, изучить шесть основных свойств алгоритмов (дискретность, детерминированность, понятность, результативность, конечность, массовость), познакомиться с классическим алгоритмом «Решето Эратосфена», историей формализации понятия алгоритма (машина Тьюринга, машина Поста, нормальные алгоритмы Маркова) и научиться анализировать и составлять алгоритмы для конкретных исполнителей.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <p>Происхождение термина <strong>«алгоритм»</strong> связано с именем среднеазиатского учёного IX века <strong>Мухаммеда ибн Мусы аль-Хорезми</strong>, чей трактат о правилах выполнения арифметических действий в десятичной системе счисления в средневековой Европе начинался словами <em>«Dixit Algorizmi…»</em> («Сказал Алгоризми…»).</p>
+
+    <div class="note">
+      <strong>Определение (учебник, § 1):</strong> <strong>Алгоритм</strong> — точно определённая система понятных исполнителю предписаний, формальное выполнение которых позволяет получить решение задачи для любого допустимого набора исходных данных за конечное число шагов.
+    </div>
+
+    <p>Уточнить математическое определение алгоритма в XX веке удалось благодаря работам выдающихся математиков — <strong>Алана Тьюринга</strong> (1936 г., абстрактная вычислительная <em>машина Тьюринга</em>), <strong>Эмиля Поста</strong> (1936 г., <em>машина Поста</em>) и <strong>Андрея Андреевича Маркова</strong> (<em>нормальные алгоритмы Маркова</em>).</p>
+
+    <h4 class="sub-h">Шесть свойств алгоритма</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Свойство</th>
+            <th>В чём заключается суть свойства</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Дискретность</strong></td>
+            <td>Алгоритм разбивается на отдельные законченные шаги (действия). Каждое следующее действие начинается только после полного завершения предыдущего.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Детерминированность (определённость)</strong></td>
+            <td>Каждая команда понимается однозначно. При применении алгоритма к одним и тем же исходным данным всегда получаются одинаковые промежуточные и конечные результаты.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Понятность</strong></td>
+            <td>Алгоритм составляется только из команд, входящих в <strong>систему команд исполнителя (СКИ)</strong>; у исполнителя не возникает необходимости принимать самостоятельные решения.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Результативность</strong></td>
+            <td>Выполнение алгоритма должно приводить к получению конкретного результата (ответа либо аргументированного сообщения о том, что задача решения не имеет).</td>
+          </tr>
+          <tr>
+            <td><strong>5. Конечность</strong></td>
+            <td>Алгоритм обязан завершиться за <strong>конечное число шагов</strong> (отсутствие бесконечного зацикливания).</td>
+          </tr>
+          <tr>
+            <td><strong>6. Массовость</strong></td>
+            <td>Алгоритм пригоден для решения целого класса однотипных задач для любого допустимого набора исходных данных из области применимости (например, решение <em>любого</em> квадратного уравнения <code>ax² + bx + c = 0</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Способы записи и базовые алгоритмические конструкции</h4>
+    <p>Независимо от формы записи (словесно-пошаговое описание, графическая блок-схема, псевдокод или программа на языке программирования), любой алгоритм строится из трёх базовых конструкций (теорема Бёма — Якопини):</p>
+    <ul class="task-list">
+      <li><strong>Следование</strong> — последовательное выполнение команд одна за другой.</li>
+      <li><strong>Ветвление</strong> — выбор одного из путей выполнения в зависимости от истинности условия.</li>
+      <li><strong>Повторение (цикл)</strong> — многократное выполнение серии команд, пока выполняется (или пока не выполнится) некоторое условие.</li>
+    </ul>
+
+    <h4 class="sub-h">Иллюстрации из учебника и презентации к уроку</h4>
+    <p>Нажмите на любую карточку, чтобы увеличить изображение на весь экран:</p>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/eratosthenes.jpg">
+        <img src="img/eratosthenes.jpg" alt="Решето Эратосфена (стр. 8 учебника)" class="js-lightbox">
+        <span>Пример 1.1. Алгоритм «Решето Эратосфена» (стр. 8)</span>
+      </a>
+      <a class="showcase-item" href="img/turing_post_markov.jpg">
+        <img src="img/turing_post_markov.jpg" alt="Тьюринг, Пост и Марков (стр. 9 учебника)" class="js-lightbox">
+        <span>Формализация понятия алгоритма: Тьюринг и Пост (стр. 9)</span>
+      </a>
+      <a class="showcase-item" href="img/examples_1_2_4.jpg">
+        <img src="img/examples_1_2_4.jpg" alt="Примеры 1.2–1.4 свойств алгоритмов (стр. 10)" class="js-lightbox">
+        <span>Примеры 1.2–1.4: свойства и сложность алгоритмов (стр. 10)</span>
+      </a>
+    </div>
+
+    <div class="actions-row">
+      <a class="task-action" href="../2/p/pg1.pps" download>Скачать презентацию «Понятие алгоритма» (.pps)</a>
+      <a class="task-action task-action--secondary" href="../2/p/p2.ppt" download>Скачать презентацию «Алгоритмические структуры» (.ppt)</a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 1.1 (стр. 8)</span>
+        <span class="example-title">Алгоритм «Решето Эратосфена» для поиска простых чисел от 2 до N</span>
+      </div>
+      <p>Древнегреческий математик Эратосфен предложил элегантный алгоритм отсеивания составных чисел (как сквозь решето):</p>
+      <ol class="task-list">
+        <li>Выписать подряд все натуральные числа от <code>2</code> до <code>N</code> (в учебнике рассмотрен пример для <code>N = 30</code>).</li>
+        <li>Взять первое число <code>2</code> и вычеркнуть каждое второе число, начиная со следующего за двойкой (<code>4, 6, 8, …, 30</code>).</li>
+        <li>Взять следующее незачёркнутое число (<code>3</code>) и вычеркнуть каждое третье число (считая и ранее зачёркнутые), начиная со следующего за тройкой (<code>6, 9, 12, …, 30</code>).</li>
+        <li>Продолжать процесс для очередного незачёркнутого простого числа <code>p</code>, пока <code>p² ≤ N</code>. Все оставшиеся незачёркнутыми числа являются простыми: <code>2, 3, 5, 7, 11, 13, 17, 19, 23, 29</code>.</li>
+      </ol>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 1.2 и 1.3 (стр. 10)</span>
+        <span class="example-title">Нарушение детерминированности и результативности</span>
+      </div>
+      <p><strong>Пример 1.2 (детерминированность):</strong> Если в предписании сказано: <em>«Возьмите два числа X и Y, прибавьте к X несколько единиц, а из Y вычтите пару единиц»</em> — это <strong>не алгоритм</strong>, так как слова «несколько» и «пару» не определены однозначно.</p>
+      <p><strong>Пример 1.3 (результативность и анализ граничных случаев):</strong> При составлении алгоритма решения уравнения <code>ax = b</code> нельзя просто записать команду <code>x := b / a</code>! Если <code>a = 0</code> и <code>b = 0</code>, корнем является любое число; если <code>a = 0</code> и <code>b ≠ 0</code>, корней нет. Результативный алгоритм обязан корректно обрабатывать все допустимые входные данные.</p>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 1.4 (стр. 10)</span>
+        <span class="example-title">Сравнение эффективности двух алгоритмов</span>
+      </div>
+      <p>Пусть нужно проверить, является ли число <code>N = 1 000 000</code> простым, или посчитать количество его делителей. Прямой перебор всех чисел от <code>1</code> до <code>N</code> потребует <code>1 000 000</code> делений, тогда как проверка делителей только до <code>√N = 1000</code> потребует всего <code>1000</code> шагов — <strong>в 1000 раз быстрее</strong>! Именно выбором наиболее эффективного алгоритма занимается теория алгоритмов.</p>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Применение алгоритма из учебника</span>
+      <p><strong>Модифицируем Пример 1.1 («Решето Эратосфена»):</strong> Запишите в тетради (или в текстовом редакторе) ряд чисел от <code>2</code> до <code>50</code> и выполните по шагам алгоритм Эратосфена.</p>
+      <ul class="task-list">
+        <li>Выпишите отдельно числа, которые были вычеркнуты <em>впервые</em> на шаге числа <code>2</code>, на шаге числа <code>3</code>, на шаге числа <code>5</code> и на шаге числа <code>7</code>.</li>
+        <li>Объясните письменно (одним-двумя предложениями), почему для <code>N = 50</code> после шага с числом <code>7</code> алгоритм можно сразу остановить (почему на шаге <code>11</code> не вычеркнется ни одно новое число?).</li>
+      </ul>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Анализ ошибок и переписывание алгоритма</span>
+      <p><strong>Исправьте ошибки в нестрогом предписании:</strong> Ученик составил следующий «алгоритм» поиска корней линейного уравнения <code>a·x + b = 0</code>:</p>
+      <pre class="code-block"><code>1. Ввести числа a и b.
+2. Разделить -b на a и запомнить ответ в x.
+3. Вывести x.</code></pre>
+      <p>1) Укажите, какие <strong>свойства алгоритма</strong> нарушаются при <code>a = 0, b = 5</code> и при <code>a = 0, b = 0</code>.<br>
+      2) <strong>Перепишите</strong> этот алгоритм в виде корректного словесно-пошагового описания или блок-схемы с использованием конструкции <em>ветвления</em>, чтобы он работал для <strong>любых</strong> вещественных чисел <code>a</code> и <code>b</code>.</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Задача из учебника (упр. 2, стр. 11)</span>
+      <p><strong>Классическая задача о переправе:</strong> Крестьянину нужно перевезти через реку <strong>волка, козу и капусту</strong>. В лодке кроме самого крестьянина помещается только один объект (либо волк, либо коза, либо капуста). На берегу без присмотра крестьянина нельзя оставлять волка с козой, а козу — с капустой.</p>
+      <p>Запишите точный пошаговый алгоритм переправы в системе команд исполнителя «Крестьянин» (команды вида: <em>Перевезти(объект на правый берег)</em>, <em>Вернуться пустым</em>, <em>Перевезти(объект на левый берег)</em>). Сколько всего рейсов через реку потребуется? Существует ли второй вариант решения (проверьте свойство детерминированности вашего алгоритма)?</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Повышенный уровень (упр. 3, стр. 11)</span>
+      <p><strong>Песочные часы на 3 и 8 минут:</strong> Имеются двое песочных часов — на <strong>3 минуты</strong> и на <strong>8 минут</strong>. Требуется отмерить ровно <strong>7 минут</strong> для проведения химического опыта.</p>
+      <p>Составьте чёткий дискретный и детерминированный алгоритм отсчёта 7 минут (укажите, в какой момент начинается отсчёт нужного 7-минутного интервала и какие часы когда переворачиваются). Проверьте конечность и однозначность каждого шага с помощью таблицы времени по минутам.</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Упражнение 1 (стр. 11 учебника)</span>
+      <p>Прочитайте § 1 учебника (стр. 8–11). Запишите пошаговый алгоритм <strong>сложения двух многозначных натуральных чисел «в столбик»</strong> так, чтобы его мог формально выполнить исполнитель, умеющий складывать только однозначные цифры и запоминать перенос единицы в следующий разряд. Проверьте свой алгоритм на примере <code>487 + 659</code>.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Модификация задачи с песочными часами</span>
+      <p><strong>Измените условие дополнительной задачи урока:</strong> пусть у вас есть песочные часы на <strong>4 минуты</strong> и на <strong>7 минут</strong>. Составьте пошаговый алгоритм, позволяющий отмерить ровно <strong>9 минут</strong>, и оформите трассировочную таблицу состояния обоих часов на каждом шаге.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Что такое алгоритм и с именем какого учёного связано происхождение этого термина?</li>
+      <li>Какими шестью основными свойствами обладает алгоритм? Приведите пример нарушения каждого из свойств.</li>
+      <li>Какие три базовые алгоритмические конструкции используются при построении любого алгоритма?</li>
+      <li>Почему для одной и той же задачи важно уметь сравнивать несколько алгоритмов по числу шагов?</li>
+    </ol>
+
+    <h4 class="sub-h">Дополнительные карточки вопросов для самопроверки</h4>
+    <div class="task-gallery">
+      <a class="gallery-item" href="../2/img/2.png">
+        <img src="../2/img/2.png" alt="Карточка вопросов 1" class="js-lightbox">
+        <span>Карточка вопросов 1</span>
+      </a>
+      <a class="gallery-item" href="../2/img/3.png">
+        <img src="../2/img/3.png" alt="Карточка вопросов 2" class="js-lightbox">
+        <span>Карточка вопросов 2</span>
+      </a>
+    </div>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%B0%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC+%D0%B8+%D0%B5%D0%B3%D0%BE+%D1%81%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Алгоритм и его свойства (дискретность, детерминированность, массовость)</strong>
+        <span>Подборка наглядных школьных видеоуроков по § 1</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%80%D0%B5%D1%88%D0%B5%D1%82%D0%BE+%D1%8D%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%84%D0%B5%D0%BD%D0%B0+%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%8B%D0%B5+%D1%87%D0%B8%D1%81%D0%BB%D0%B0+%D0%B0%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Разбор</span>
+        <strong>Как работает «Решето Эратосфена» — визуализация алгоритма</strong>
+        <span>Анимация поиска простых чисел и оценка эффективности</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0+%D1%82%D1%8C%D1%8E%D1%80%D0%B8%D0%BD%D0%B3%D0%B0+%D0%B8+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0+%D0%BF%D0%BE%D1%81%D1%82%D0%B0+%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%8B%D0%BC%D0%B8+%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Научпоп</span>
+        <strong>Машина Тьюринга и машина Поста простыми словами</strong>
+        <span>Как математики формализовали понятие алгоритма в 1936 году</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../../../Pascal.html" class="nav-btn">← К списку тем</a>
+    <a href="../../../Pascal.html" class="nav-btn nav-btn--center">Все параграфы раздела</a>
+    <a href="../p2/p2.html" class="nav-btn">§ 2. Языки программирования →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

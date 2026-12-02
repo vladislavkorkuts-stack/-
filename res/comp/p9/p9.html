@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 9. Внешние устройства и сетевое оборудование — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="header-logo">
+      <div class="brand-text">
+        <span class="school-type">ГУО «Средняя школа №67 г. Гомеля»</span>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 9. Внешние устройства</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 9. Внешние устройства. Сетевое оборудование и связь</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Периферия ПК · Модель OSI (7 уровней)</span>
+      <span class="meta-item">Проводная и беспроводная связь · ЭВМ «Сетунь»</span>
+      <span class="meta-item">Стр. 68–75 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и схемы из учебника</a></li>
+      <li><a href="#examples">Примеры из книги (сетевые технологии и сигналы)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить классификацию внешних (периферийных) устройств компьютера, назначение сетевого оборудования и <strong>7-уровневой эталонной модели OSI</strong>, сравнить проводные (ADSL, выделенная линия, оптоволокно) и беспроводные (WPAN/Bluetooth, WLAN/Wi-Fi, WMAN, WWAN/3G/4G/5G, спутниковая связь) технологии подключения к Интернету, а также понять физические принципы работы двоичных элементов аппаратуры.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">9.1. Классификация внешних (периферийных) устройств</h4>
+    <p>Внешние устройства подключаются к системному блоку через контроллеры и универсальные порты (прежде всего <strong>USB</strong>, HDMI, DisplayPort, аудиоразъёмы, Bluetooth) и делятся по функциональному назначению на четыре группы:</p>
+    <ul class="task-list">
+      <li><strong>Устройства ввода:</strong> клавиатура, графические манипуляторы (мышь, трекбол, тачпад, джойстик), графический планшет (дигитайзер), сканер (планшетный, ручной, 3D-сканер), микрофон, веб-камера, датчики.</li>
+      <li><strong>Устройства вывода:</strong> монитор, принтеры (матричные, струйные, лазерные, сублимационные, 3D-принтеры), плоттер (графопостроитель), акустические колонки и наушники, мультимедийный проектор.</li>
+      <li><strong>Комбинированные устройства ввода-вывода:</strong> сенсорный экран (тачскрин), МФУ (многофункциональное устройство: принтер + сканер + копир), интерактивная доска, гарнитура.</li>
+      <li><strong>Устройства хранения и коммуникации (сетевые):</strong> внешние HDD/SSD, флеш-накопители, модемы, сетевые адаптеры, маршрутизаторы.</li>
+    </ul>
+
+    <h4 class="sub-h">9.2. Сетевое оборудование, модель OSI и виды связи</h4>
+    <p>Для согласованного взаимодействия разных устройств в сетях Международная организация по стандартизации разработала <strong>семиуровневую сетевую модель OSI</strong> (снизу вверх): <em>1) Физический (биты) → 2) Канальный (кадры) → 3) Сетевой (пакеты, маршрутизация IP) → 4) Транспортный (сегменты) → 5) Сеансовый → 6) Представительский → 7) Прикладной (данные пользователя: HTTP, почта)</em>.</p>
+
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Технология доступа</th>
+            <th>Принцип передачи и особенности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Проводные технологии</strong></td>
+            <td><strong>ADSL</strong> (через телефонную линию со сплиттером), <strong>выделенная линия Ethernet</strong> (витая пара), <strong>кабельные сети</strong> и <strong>оптоволокно (PON / xPON)</strong> — передача светового луча по стеклянному волокну на скорости сотен Мбит/с и Гбит/с без электромагнитных помех!</td>
+          </tr>
+          <tr>
+            <td><strong>Беспроводные сети по радиусу действия</strong></td>
+            <td><strong>WPAN</strong> (персональные до 10 м — Bluetooth), <strong>WLAN</strong> (локальные до 100 м — Wi-Fi), <strong>WMAN</strong> (городские — WiMAX), <strong>WWAN</strong> (глобальные мобильные сети 3G / 4G LTE / 5G) и <strong>спутниковый Интернет</strong> (для удалённых экспедиций и труднодоступных районов).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">9.3. Физические принципы двоичного представления</h4>
+    <p>Аппаратные элементы компьютера строятся на двух устойчивых физических состояниях: есть напряжение / нет напряжения, намагничен участок / размагничен, отражает свет / рассеивает свет (<code>1</code> — бит «единица», <code>0</code> — бит «ноль»). При этом в истории информатики был уникальный успешный проект <strong>троичного компьютера «Сетунь»</strong> (разработан в 1958 г. в МГУ под руководством <strong>Н. П. Брусенцова</strong>), работавшего в троичной системе счисления (<code>-1, 0, +1</code>)!</p>
+
+    <h4 class="sub-h">Схемы и иллюстрации из учебника и Приложения</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/app_devices_scheme.jpg">
+        <img src="img/app_devices_scheme.jpg" alt="Основные устройства компьютера (Приложение, стр. 115)" class="js-lightbox">
+        <span>Приложение (стр. 115): полная классификация устройств ПК</span>
+      </a>
+      <a class="showcase-item" href="img/peripherals_scheme.jpg">
+        <img src="img/peripherals_scheme.jpg" alt="Классификация внешних устройств (стр. 68)" class="js-lightbox">
+        <span>Учебник (стр. 68): схема внешних устройств</span>
+      </a>
+      <a class="showcase-item" href="img/input_devices.jpg">
+        <img src="img/input_devices.jpg" alt="Устройства ввода информации (стр. 69)" class="js-lightbox">
+        <span>Учебник (стр. 69): устройства ввода и манипуляторы</span>
+      </a>
+      <a class="showcase-item" href="img/net_devices_osi.jpg">
+        <img src="img/net_devices_osi.jpg" alt="Сетевое оборудование и 7 уровней модели OSI (стр. 71)" class="js-lightbox">
+        <span>Учебник (стр. 71): сетевые устройства и таблица уровней OSI</span>
+      </a>
+      <a class="showcase-item" href="img/satellite_setun.jpg">
+        <img src="img/satellite_setun.jpg" alt="Спутниковая связь и троичная ЭВМ Сетунь (стр. 74)" class="js-lightbox">
+        <span>Учебник (стр. 74): спутниковый доступ и ЭВМ «Сетунь»</span>
+      </a>
+      <a class="showcase-item" href="img/speedtest_lab.jpg">
+        <img src="img/speedtest_lab.jpg" alt="Измерение скорости интернет-соединения (стр. 75)" class="js-lightbox">
+        <span>Учебник (стр. 75): тестирование скорости подключения</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 9.4–9.6 (стр. 71–72)</span>
+        <span class="example-title">Роль сетевой карты, коммутатора (свитча) и маршрутизатора (роутера)</span>
+      </div>
+      <ul class="task-list">
+        <li><strong>Сетевая карта (адаптер)</strong> преобразует данные компьютера в сигналы для передачи по сетевому кабелю или радиоканалу Wi-Fi.</li>
+        <li><strong>Коммутатор (switch)</strong> объединяет несколько компьютеров внутри одной локальной сети (например, компьютеры школьного кабинета).</li>
+        <li><strong>Маршрутизатор (router)</strong> работает на сетевом уровне модели OSI: он объединяет разные сети (например, домашнюю сеть и сеть интернет-провайдера) и выбирает оптимальный маршрут доставки IP-пакетов.</li>
+      </ul>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 9.7 (стр. 72)</span>
+        <span class="example-title">Какая скорость Интернета нужна для разных задач?</span>
+      </div>
+      <p>Внимание к единицам измерения! Скорость интернет-канала провайдеры указывают в <strong>мегабитах в секунду (Мбит/с)</strong>, а размер файлов ОС показывает в <strong>мегабайтах (Мбайт)</strong>. Поскольку <code>1 байт = 8 бит</code>, тариф <code>100 Мбит/с</code> позволяет скачивать файлы с максимальной скоростью около <code>100 / 8 = 12,5 Мбайт/с</code>! Для чтения почты и сайтов достаточно 2–5 Мбит/с, для комфортного потокового видео Full HD / 4K и облачных сервисов — от 25–100 Мбит/с.</p>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Анализ и классификация по схеме Приложения (стр. 115)</span>
+      <p><strong>Ревизия периферии кабинета информатики:</strong> Откройте схему из Приложения учебника (стр. 115) и распределите по 4 столбцам таблицы (<em>Ввод</em> | <em>Вывод</em> | <em>Ввод-вывод</em> | <em>Сетевые устройства</em>) следующие 12 устройств: <em>плоттер, дигитайзер, маршрутизатор, тачскрин смартфона, лазерный принтер, 3D-сканер, МФУ, коммутатор, веб-камера, проектор, трекбол, оптический терминал PON</em>. Для каждого укажите интерфейс подключения.</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Инженерный кейс: выбор технологии связи</span>
+      <p><strong>Подберите оптимальный способ подключения к Интернету и список оборудования</strong> для четырёх реальных ситуаций и обоснуйте выбор (скорость, надёжность, мобильность):</p>
+      <ol class="task-list">
+        <li>Многоквартирный городской дом в Гомеле (семья из 4 человек: ПК, 2 ноутбука, смартфоны, Smart TV);</li>
+        <li>Дачный посёлок в 20 км от города, где нет проводных телефонных и оптических линий, но есть вышка сотового оператора;</li>
+        <li>Геологоразведочная экспедиция в тайге или научно-исследовательское судно в океане;</li>
+        <li>Беспроводное подключение беспроводных наушников и фитнес-браслета к смартфону на расстоянии 1–2 метров.</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Расчёт времени передачи файла по сети (упр. 3, стр. 75)</span>
+      <p><strong>Скорость канала в Мбит/с и объём файла в Мбайт:</strong> По результатам замера на стр. 75 учебника (см. скриншот <em>«тестирование скорости подключения»</em>) входящая скорость на первом тесте составила <code>6,16 Мбит/с</code>, а на втором (оптоволокно) — <code>89,47 Мбит/с</code> (округлим до <code>8 Мбит/с</code> и <code>80 Мбит/с</code>). Рассчитайте, сколько секунд потребуется в первом и во втором случаях для скачивания видеоурока объёмом <strong>250 Мбайт</strong>!</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Модель OSI + троичная ЭВМ «Сетунь» (упр. 1, стр. 75)</span>
+      <p><strong>Путешествие пакета по 7 уровням модели OSI:</strong> Представьте, что вы открываете школьный сайт в браузере. Опишите в правильном порядке (от 7-го прикладного до 1-го физического уровня при отправке запроса и обратно от 1-го к 7-му при получении страницы), как преобразуется сообщение (<em>Данные → Сегмент → Пакет → Кадр → Биты</em>) и на каких уровнях работают браузер, маршрутизатор и оптоволоконный кабель.</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Практическое исследование домашней сети (упр. 3, стр. 75)</span>
+      <p>Изучите § 9 учебника (стр. 68–75). Определите технологию подключения к Интернету у вас дома (PON/оптоволокно, Ethernet, ADSL или 4G), измерьте входящую и исходящую скорость соединения (в Мбит/с), переведите её в Мбайт/с и нарисуйте в тетради небольшую схему вашей домашней сети (от кабеля провайдера и роутера до всех домашних устройств).</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Мини-сообщение по выбору (упр. 1, стр. 75)</span>
+      <p>Подготовьте краткую памятку (5–7 тезисов или 4–5 слайдов презентации) на одну из тем учебника: <strong>«Как работают 3D-принтер и 3D-сканер»</strong> или <strong>«Уникальная советская троичная ЭВМ „Сетунь“ и её преимущества»</strong>.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>На какие основные группы делятся внешние устройства компьютера в зависимости от выполняемых функций?</li>
+      <li>Для чего нужна семиуровневая эталонная модель OSI и как называются её уровни?</li>
+      <li>Чем коммутатор отличается от маршрутизатора?</li>
+      <li>В чём главное преимущество оптоволоконных линий связи перед медными телефонными и сетевыми кабелями?</li>
+      <li>Почему в современной цифровой технике повсеместно используются именно двоичные физические элементы?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C+OSI+%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%8B%D0%BC%D0%B8+%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D0%BC%D0%B8+7+%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B5%D0%B9" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Сети</span>
+        <strong>7 уровней модели OSI простыми словами</strong>
+        <span>Наглядная анимация передачи данных в компьютерных сетях</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%B0%D0%BA+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82+%D0%BE%D0%BF%D1%82%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE+%D0%B8+Wi-Fi" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Технологии</span>
+        <strong>Как работают оптоволоконный Интернет, Wi-Fi и мобильная связь</strong>
+        <span>Сравнение проводных и беспроводных каналов связи</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%82%D1%80%D0%BE%D0%B8%D1%87%D0%BD%D1%8B%D0%B9+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80+%D0%A1%D0%B5%D1%82%D1%83%D0%BD%D1%8C+%D0%91%D1%80%D1%83%D1%81%D0%B5%D0%BD%D1%86%D0%BE%D0%B2" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · История ЭВМ</span>
+        <strong>Троичный компьютер «Сетунь» — опередивший время</strong>
+        <span>История единственной серийной троичной ЭВМ</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p8/p8.html" class="nav-btn">← § 8. Аппаратные средства ПК</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p10/p10.html" class="nav-btn">§ 10. Программное обеспечение →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../../../!Index/images/1.png" alt="Герб школы" class="footer-logo">
+      <div>
+        <div class="footer-school">ГУО «Средняя школа №67 г. Гомеля»</div>
+        <div class="footer-copy">© Информатика, 10 класс · Учебные материалы</div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>
