@@ -485,3 +485,247 @@ h1, h2, h3, .header-title, .section-title {
   .code-block { font-size: .82rem; padding: 14px 16px; }
   .task-toc { padding: 16px 18px; }
 }
+
+/* ================= СТРАНИЦА ЗАДАНИЯ ================= */
+.task-page {
+  max-width: 900px;            /* уже, чем 1280 — удобнее читать */
+}
+
+/* хлебные крошки */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.breadcrumbs a {
+  color: var(--brand);
+  text-decoration: none;
+}
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs .current { color: var(--muted); }
+
+/* заголовок задания */
+.task-head {
+  margin-bottom: 32px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--line);
+}
+.task-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.meta-item {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  background: var(--sky-1);
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+/* секции */
+.task-section {
+  margin-bottom: 40px;
+  scroll-margin-top: 24px;
+}
+.section-h {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--brand);
+  line-height: 1.3;
+}
+.task-section p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* кнопка-действие (презентация, видео) */
+.task-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: var(--brand);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+  transition: .2s ease;
+}
+.task-action:hover {
+  background: var(--brand-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* картинка-образец */
+.task-figure {
+  margin: 0 0 18px;
+  text-align: center;
+}
+.task-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+/* галерея миниатюр (теория / вопросы) */
+.task-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  transition: .2s ease;
+}
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+.gallery-item img {
+  max-width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.gallery-item span {
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--brand-dark);
+  text-align: center;
+}
+
+/* возврат */
+.task-back {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.task-back .header-back {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.task-back .header-back:hover {
+  background: var(--brand-dark);
+}
+
+/* адаптив */
+@media (max-width: 720px) {
+  .task-page { padding-left: 18px; padding-right: 18px; }
+  .task-title { font-size: 1.4rem; }
+  .section-h { font-size: 1.2rem; }
+}
+
+/* ================= МОДАЛЬНОЕ ОКНО ДЛЯ ФОТО ================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 38, 58, .55) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  background: #fff;
+  transform: scale(.96);
+  transition: transform .25s ease;
+}
+.lightbox.is-open .lightbox-img {
+  transform: scale(1);
+}
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  color: #12263a;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.2);
+  transition: .2s ease;
+}
+.lightbox-close:hover {
+  background: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* курсор-лупа на кликабельных картинках */
+.js-lightbox { cursor: zoom-in; }
+
+/* запрет прокрутки, когда модалка открыта */
+body.lightbox-open { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .lightbox { padding: 12px; }
+  .lightbox-close { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 22px; }
+  .lightbox-img { max-width: 96vw; max-height: 84vh; }
+}
