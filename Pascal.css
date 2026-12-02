@@ -19,7 +19,7 @@
 
 * { box-sizing: border-box; }
 
-html, body.u-body {
+html, body, body.u-body {
   margin: 0;
   padding: 0;
   background: var(--bg);
@@ -31,7 +31,7 @@ html, body.u-body {
 }
 
 /* прижимаем футер к низу */
-body.u-body {
+body, body.u-body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -144,12 +144,15 @@ h1, h2, h3, .header-title, .section-title {
 
 .lesson-card {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   min-height: 320px;
   border-radius: var(--radius);
   overflow: hidden;
   text-decoration: none;
   color: #fff;
+  background: #12263a;
   box-shadow: var(--shadow);
   border: 1px solid var(--line);
   transition: transform .25s ease, box-shadow .25s ease;
@@ -171,7 +174,7 @@ h1, h2, h3, .header-title, .section-title {
 .lesson-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 117, 188, .25) 0%, rgba(18, 38, 58, .85) 100%);
+  background: linear-gradient(180deg, rgba(18, 52, 88, .22) 0%, rgba(14, 34, 56, .84) 55%, rgba(10, 24, 42, .96) 100%);
 }
 
 .lesson-body {
@@ -743,12 +746,13 @@ body.lightbox-open { overflow: hidden; }
   font-size: .98rem;
 }
 .lesson-card-title {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-family: 'Unbounded', sans-serif;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--ink);
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .28);
 }
 
 /* Разновидности бейджей заданий */
