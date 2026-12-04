@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 6. Максимальный и минимальный элементы массива — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Глава 1 · Алгоритмы обработки массивов</h1>
+      </div>
+    </a>
+    <a href="../../../Pascal.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../Pascal.html">Введение и Алгоритмы (Pascal)</a>
+    <span>/</span>
+    <span class="current">§ 6. Максимальный и минимальный элементы массива</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 6. Максимальный и минимальный элементы массива</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 1 · 10 класс</span>
+      <span class="meta-item">Поиск max и min · Индексы экстремумов</span>
+      <span class="meta-item">Гистограмма (столбчатая диаграмма) в GraphABC</span>
+      <span class="meta-item">Стр. 48–54 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и шпаргалки</a></li>
+      <li><a href="#examples">Примеры из книги (разбор программ)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить классический алгоритм поиска <strong>максимального и минимального элементов массива</strong> и их порядковых номеров (первого или последнего), научиться находить количество экстремальных элементов, самое длинное и самое короткое слово в строковом массиве (с помощью функции <code>length</code>), а также масштабировать и строить <strong>гистограмму (столбчатую диаграмму)</strong> в модуле <code>GraphABC</code>.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">6.1–6.2. Классический алгоритм поиска максимума и его индекса</h4>
+    <p>Главное правило поиска максимума или минимума: <strong>за начальный эталон всегда берут первый элемент массива</strong> (<code>max := a[1]; n_max := 1;</code>), а затем в цикле <code>for var i := 2 to n do</code> поочерёдно сравнивают с ним остальные элементы:</p>
+    <pre class="code-block"><code>max := a[1];
+n_max := 1;
+for var i := 2 to n do
+  if a[i] &gt; max then
+  begin
+    max := a[i];
+    n_max := i;
+  end;</code></pre>
+
+    <div class="note">
+      <strong>Типичная ошибка и важный нюанс:</strong><br>
+      1) <strong>Нельзя</strong> писать до цикла <code>max := 0;</code>! Если все числа в массиве отрицательные (например, зимние температуры <code>-12, -5, -9</code>), программа выдаст неверный ответ <code>0</code> вместо <code>-5</code>.<br>
+      2) При строгом знаке <code>if a[i] &gt; max</code> в <code>n_max</code> останется номер <strong>первого</strong> максимума; при нестрогом знаке <code>if a[i] &gt;= max</code> — номер <strong>последнего</strong> максимума! Кстати, можно вообще не заводить переменную <code>max</code>, а сравнивать напрямую через индекс: <code>if a[i] &gt; a[n_max] then n_max := i;</code> (Пример 6.4 учебника).
+    </div>
+
+    <h4 class="sub-h">6.3. Масштабирование гистограммы в GraphABC</h4>
+    <p>При построении столбчатой диаграммы (гистограммы) для положительных чисел <code>a[1..n]</code> самый высокий столбик соответствует элементу <code>max</code>. Чтобы диаграмма красиво поместилась в графическое окно при любых числах (хоть до <code>10</code>, хоть до <code>10 000</code>), находят <code>max</code> и вычисляют масштабный коэффициент (например, если максимальная высота столбика <code>250</code> пикселей, то высота <code>i</code>-го столбика равна <code>round(a[i] * 250 / max)</code>). Учтите, что ось <code>OY</code> в <code>GraphABC</code> направлена <strong>сверху вниз</strong>!</p>
+
+    <h4 class="sub-h">Шпаргалки и иллюстрации из учебника</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="../../cards/arrays/card_08.jpg">
+        <img src="../../cards/arrays/card_08.jpg" alt="8. Максимум и минимум в массиве" class="js-lightbox">
+        <span>Справочник: 8. Максимум и минимум</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_12.jpg">
+        <img src="../../cards/arrays/card_12.jpg" alt="12. Массивы и графика (столбики)" class="js-lightbox">
+        <span>Справочник: 12. Столбчатые диаграммы</span>
+      </a>
+      <a class="showcase-item" href="img/ex_6_6_7_words.jpg">
+        <img src="img/ex_6_6_7_words.jpg" alt="Примеры 6.6–6.7: количество минимумов и самое короткое слово" class="js-lightbox">
+        <span>Учебник (стр. 51): количество минимумов и самое короткое слово</span>
+      </a>
+      <a class="showcase-item" href="img/ex_6_8_hist_code.jpg">
+        <img src="img/ex_6_8_hist_code.jpg" alt="Пример 6.8: программа построения гистограммы (стр. 52)" class="js-lightbox">
+        <span>Учебник (стр. 52): Пример 6.8 — гистограмма в GraphABC</span>
+      </a>
+      <a class="showcase-item" href="img/ex_6_8_hist_excel.jpg">
+        <img src="img/ex_6_8_hist_excel.jpg" alt="Расчёт координат столбиков и сравнение с диаграммой Excel (стр. 53)" class="js-lightbox">
+        <span>Учебник (стр. 53): расчёт высоты столбиков и сравнение с Excel</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор программ)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 6.5 (стр. 50)</span>
+        <span class="example-title">Лыжные гонки: почему у победителя ищем МИНИМУМ, а не максимум?</span>
+      </div>
+      <p>В массиве <code>t[1..n]</code> записано время прохождения дистанции каждым лыжником (в секундах). Победитель тратит <strong>меньше всего времени</strong>, поэтому номер чемпиона — это индекс <strong>минимального</strong> элемента <code>n_min</code>!</p>
+      <pre class="code-block"><code>program Primer6_5;
+var
+  t: array[1..50] of real;
+  n, n_min: integer;
+begin
+  write('Количество лыжников n = '); readln(n);
+  for var i := 1 to n do
+  begin
+    write('Время участника №', i, ' (сек) -> ');
+    readln(t[i]);
+  end;
+  n_min := 1;
+  for var i := 2 to n do
+    if t[i] &lt; t[n_min] then
+      n_min := i;
+  writeln('Победил участник под номером ', n_min, ' с результатом ', t[n_min]:0:1, ' с');
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 6.7 (стр. 51)</span>
+        <span class="example-title">Поиск самого короткого слова в массиве слов</span>
+      </div>
+      <pre class="code-block"><code>program Primer6_7;
+var
+  s: array[1..50] of string;
+  n, k_min: integer;
+begin
+  write('Количество слов n = '); readln(n);
+  writeln('Введите слова (по одному в строке):');
+  for var i := 1 to n do readln(s[i]);
+
+  k_min := 1;
+  for var i := 2 to n do
+    if length(s[i]) &lt; length(s[k_min]) then
+      k_min := i;
+
+  writeln('Самое короткое слово: "', s[k_min], '" (длина = ', length(s[k_min]), ')');
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 6.8 (стр. 52–53)</span>
+        <span class="example-title">Гистограмма с автоматическим масштабированием по максимуму в GraphABC</span>
+      </div>
+      <pre class="code-block"><code>uses GraphABC;
+var
+  a: array[1..20] of integer;
+  n, max, h, x, y1, y2: integer;
+  m: real;
+begin
+  SetWindowSize(560, 360);
+  write('Количество элементов n (до 15) = '); readln(n);
+  for var i := 1 to n do read(a[i]);
+
+  max := a[1];
+  for var i := 2 to n do
+    if a[i] &gt; max then max := a[i];
+
+  m := 240 / max; // масштабный коэффициент высоты
+  y2 := 320;      // нижняя линия основания всех столбиков
+  x := 30;
+  for var i := 1 to n do
+  begin
+    h := round(a[i] * m);
+    y1 := y2 - h;
+    SetBrushColor(RGB(random(60, 220), random(80, 220), random(120, 240)));
+    Rectangle(x, y1, x + 26, y2);
+    SetBrushStyle(bsClear);
+    TextOut(x + 3, y1 - 20, IntToStr(a[i]));
+    x := x + 34;
+  end;
+end.</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Переписать и изменить Пример 6.5 (упр. 2, стр. 53)</span>
+      <p><strong>Пьедестал почёта на соревнованиях:</strong> Перепишите программу из <strong>Примера 6.5</strong> и модифицируйте её так, чтобы:</p>
+      <ul class="task-list">
+        <li>результаты <code>n = 12</code> спортсменов генерировались случайно или вводились с клавиатуры;</li>
+        <li>программа находила не только чемпиона (<code>n_min</code>), но и спортсмена, пришедшего к финишу <strong>последним</strong> (<code>n_max</code>), и выводила разницу во времени между победителем и последним участником!</li>
+      </ul>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Подсчёт количества максимумов + строки (упр. 5 и 8, стр. 53)</span>
+      <p><strong>Два мини-исследования:</strong></p>
+      <ol class="task-list">
+        <li>Сгенерируйте массив из <code>20</code> оценок за тест (случайные целые числа от <code>1</code> до <code>10</code>). Найдите <strong>максимальную полученную отметку</strong> и подсчитайте, <strong>сколько человек</strong> получили эту максимальную отметку (см. алгоритм Примера 6.6).</li>
+        <li>В массиве из <code>6</code> слов найдите <strong>самое длинное слово</strong>; если таких слов несколько, выведите <em>последнее</em> из них.</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Модификация гистограммы Примера 6.8 в GraphABC</span>
+      <p><strong>Гистограмма с выделением максимума и минимума цветом:</strong> Наберите программу построения гистограммы из <strong>Примера 6.8</strong>. Измените раскраску столбиков так, чтобы:</p>
+      <ul class="task-list">
+        <li>все обычные столбики рисовались спокойным голубым цветом (<code>clSkyBlue</code>),</li>
+        <li>столбик(и) <strong>максимального</strong> элемента выделялись ярко-красным цветом (<code>clRed</code>),</li>
+        <li>столбик(и) <strong>минимального</strong> элемента выделялись ярко-зелёным цветом (<code>clLimeGreen</code>).</li>
+      </ul>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Условный экстремум (упр. 6*, стр. 53)</span>
+      <p><strong>Максимальный среди чётных элементов массива:</strong> Дан массив из <code>n = 15</code> случайных целых чисел на отрезке <code>[-50; 50]</code>. Найдите <strong>наибольший среди чётных элементов</strong> этого массива. <em>Внимание на ловушку!</em> Первый элемент <code>a[1]</code> может оказаться нечётным, а в массиве вообще может не оказаться ни одного чётного числа — программа должна корректно обработать оба случая!</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Упражнение 4 (стр. 53 учебника)</span>
+      <p>Изучите § 6 учебника (стр. 48–54). Известны цены (в рублях) и названия <code>n</code> моделей смартфонов (два массива: строковый и вещественный). Напишите программу, которая находит название и порядковый номер <strong>самой дорогой</strong> и <strong>самой доступной</strong> модели, а если максимальная цена встречается у нескольких моделей — выводит первую из них.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Спортивное судейство</span>
+      <p>В фигурном катании или прыжках в воду выступление спортсмена оценивают <code>7</code> судей (массив из 7 вещественных оценок от <code>0.0</code> до <code>10.0</code>). По правилам одна самая высокая и одна самая низкая оценки отбрасываются, а итоговый балл равен среднему арифметическому оставшихся <code>5</code> оценок. Напишите программу расчёта итогового балла спортсмена! <em>Подсказка:</em> не обязательно удалять элементы — достаточно вычесть <code>max</code> и <code>min</code> из общей суммы всех 7 оценок: <code>(S - max - min) / 5</code>!</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Почему перед поиском максимума переменной <code>max</code> присваивают значение <code>a[1]</code>, а цикл начинают с индекса <code>2</code>?</li>
+      <li>Чем отличается работа условий <code>if a[i] &gt; max</code> и <code>if a[i] &gt;= max</code> при поиске индекса максимального элемента?</li>
+      <li>Как найти самый короткий или самый длинный элемент в массиве строк? А что сравнивает операция <code>s[1] &lt; s[2]</code> без функции <code>length</code>?</li>
+      <li>Зачем при рисовании гистограммы предварительно ищут максимальный элемент массива?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BF%D0%BE%D0%B8%D1%81%D0%BA+%D0%BC%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE+%D0%B8+%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE+%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0+%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0+PascalABC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Поиск максимума, минимума и их индексов в PascalABC.NET</strong>
+        <span>Разбор всех тонкостей и частых ошибок школьников</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%B3%D0%B8%D1%81%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0+%D1%81%D1%82%D0%BE%D0%BB%D0%B1%D1%87%D0%B0%D1%82%D0%B0%D1%8F+%D0%B4%D0%B8%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0+GraphABC+PascalABC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · GraphABC</span>
+        <strong>Столбчатая диаграмма (гистограмма) в модуле GraphABC</strong>
+        <span>Масштабирование высоты столбиков и подписи данных</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p5/p5.html" class="nav-btn">← § 5. Поиск элементов</a>
+    <a href="../../../Pascal.html" class="nav-btn nav-btn--center">К списку тем</a>
+    <a href="../p7/p7.html" class="nav-btn">§ 7. Преобразование массива →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

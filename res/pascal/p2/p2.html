@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 2. Языки программирования (PascalABC.NET) — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Введение · Алгоритмы и Pascal</h1>
+      </div>
+    </a>
+    <a href="../../../Pascal.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../Pascal.html">Введение и Алгоритмы (Pascal)</a>
+    <span>/</span>
+    <span class="current">§ 2. Языки программирования</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 2. Языки программирования. Повторение основ PascalABC.NET</h2>
+    <div class="task-meta">
+      <span class="meta-item">Введение · 10 класс</span>
+      <span class="meta-item">PascalABC.NET</span>
+      <span class="meta-item">Ветвления · Циклы · Подпрограммы · GraphABC</span>
+      <span class="meta-item">Стр. 11–22 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения: трансляторы, парадигмы и синтаксис PascalABC.NET</a></li>
+      <li><a href="#cards">Карманный справочник PascalABC.NET (шпаргалки в картинках)</a></li>
+      <li><a href="#examples">Примеры из книги и методички (разбор кода)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить назначение языков программирования высокого уровня, отличие <strong>компилятора</strong> от <strong>интерпретатора</strong> и основные парадигмы программирования; повторить и закрепить все базовые конструкции <strong>PascalABC.NET</strong> перед переходом к массивам: структуру программы, типы данных, ввод и вывод, целочисленное деление <code>div</code>/<code>mod</code>, условные операторы <code>if..then..else</code> и <code>case</code>, циклы <code>for</code>, <code>while</code>, <code>repeat</code>, процедуры и функции, а также основы графики <code>GraphABC</code>.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">2.1. Языки низкого и высокого уровня. Трансляторы</h4>
+    <p>Процессор компьютера напрямую понимает только <strong>машинный код</strong> — последовательности двоичных нулей и единиц. Для символической записи машинных команд был создан язык низкого уровня <strong>Assembler</strong> (привязанный к конкретной архитектуре процессора). Чтобы программы были наглядными и переносимыми между разными компьютерами, были созданы <strong>языки программирования высокого уровня</strong> (Fortran, Pascal, C, C++, Python, Java, C# и др.).</p>
+    <p>В 1952 году американский учёный <strong>Грейс Хоппер</strong> создала первый в мире компилятор (A-0) и ввела сам термин «компиляция». Перевод исходного кода программы на машинный язык выполняют специальные программы — <strong>трансляторы</strong> двух видов:</p>
+    <ul class="task-list">
+      <li><strong>Компилятор</strong> (PascalABC.NET, C++, Delphi, Go) — целиком проверяет весь исходный текст программы на синтаксические ошибки и переводит его в готовый исполняемый файл (например, <code>.exe</code>), который затем быстро выполняется без участия среды разработки.</li>
+      <li><strong>Интерпретатор</strong> (классический BASIC, Python в интерактивном режиме, JavaScript) — переводит и сразу же выполняет программу строка за строкой (команда за командой).</li>
+    </ul>
+
+    <div class="note">
+      <strong>Виды ошибок в программе:</strong> <strong>Синтаксические ошибки</strong> (пропущена <code>;</code>, опечатка в служебном слове, несовпадение типов) обнаруживает сам компилятор до запуска. <strong>Семантические (логические) ошибки</strong> (например, <code>+</code> вместо <code>*</code> или неверное условие выхода из цикла) компилятор не видит — их выявляют при тестировании программы на контрольных примерах!
+    </div>
+
+    <h4 class="sub-h">2.2. Парадигмы программирования</h4>
+    <ul class="task-list">
+      <li><strong>Структурное программирование</strong> (проектирование «сверху вниз») — разбиение крупной задачи на подзадачи с использованием только трёх структур: следование, ветвление и цикл (без беспорядочных переходов <code>goto</code>).</li>
+      <li><strong>Процедурное программирование</strong> («снизу вверх») — оформление повторяющихся подзадач в виде вспомогательных алгоритмов: <strong>процедур</strong> (выполняют действия) и <strong>функций</strong> (возвращают вычисленное значение). Лауреат премии Тьюринга <strong>Никлаус Вирт</strong> сформулировал классическую формулу: <em>«Алгоритмы + Структуры данных = Программы»</em>.</li>
+      <li><strong>Объектно-ориентированное (ООП)</strong> и <strong>функциональное</strong> программирование; современные языки (PascalABC.NET, C++, Python, C#) являются <strong>мультипарадигменными</strong>.</li>
+    </ul>
+
+    <h4 class="sub-h">2.3. Сводка основных конструкций языка PascalABC.NET</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Элемент языка</th>
+            <th>Синтаксис в PascalABC.NET</th>
+            <th>Назначение и важные правила</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Простые типы данных</strong></td>
+            <td><code>integer</code>, <code>int64</code>, <code>real</code>, <code>boolean</code>, <code>char</code>, <code>string</code></td>
+            <td>Целые, дробные (точка, не запятая: <code>2.5</code>), логические (<code>true</code>/<code>false</code>), символ и строка.</td>
+          </tr>
+          <tr>
+            <td><strong>Присваивание и Ввод/Вывод</strong></td>
+            <td><code>x := a + b;</code><br><code>read(a, b); readln(x);</code><br><code>write(x:6:2); writeln('Ответ = ', s);</code></td>
+            <td><code>:=</code> — присвоить значение; <code>=</code> — сравнить! Формат <code>x:6:2</code> отводит 6 позиций, из них 2 знака после точки.</td>
+          </tr>
+          <tr>
+            <td><strong>Целочисленная арифметика</strong></td>
+            <td><code>17 div 5</code> → <code>3</code><br><code>17 mod 5</code> → <code>2</code></td>
+            <td><code>div</code> — целая часть от деления; <code>mod</code> — остаток. Последняя цифра числа <code>n</code>: <code>n mod 10</code>; отбросить последнюю цифру: <code>n div 10</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Условный оператор</strong></td>
+            <td><code>if (x &gt; 0) and (x &lt; 10) then ... else ...;</code><br><code>case d of 1..5: ...; 6,7: ... end;</code></td>
+            <td>Перед <code>else</code> точка с запятой <strong>не ставится</strong>! При сложных условиях с <code>and</code>, <code>or</code>, <code>not</code> простые сравнения берут в скобки!</td>
+          </tr>
+          <tr>
+            <td><strong>Циклы</strong></td>
+            <td><code>for var i := 1 to n do ...</code><br><code>for var i := n downto 1 do ...</code><br><code>while условие do ...</code><br><code>repeat ... until условие;</code></td>
+            <td><code>for</code> — когда число повторений известно заранее; <code>while</code> — цикл с предусловием (может выполниться 0 раз); <code>repeat..until</code> — с постусловием (минимум 1 раз).</td>
+          </tr>
+          <tr>
+            <td><strong>Подпрограммы</strong></td>
+            <td><code>procedure DrawBox(x, y: integer);</code><br><code>function NOD(a, b: integer): integer;</code></td>
+            <td>Внутри функции результат записывается в переменную <code>Result</code> (или имя функции).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Иллюстрации из учебника (стр. 12–20) и таблица типов</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/compilers_pabc.jpg">
+        <img src="img/compilers_pabc.jpg" alt="Компилятор, интерпретатор и настройки PascalABC.NET" class="js-lightbox">
+        <span>Компилятор vs интерпретатор, настройки PascalABC.NET (стр. 12)</span>
+      </a>
+      <a class="showcase-item" href="img/errors_pabc.jpg">
+        <img src="img/errors_pabc.jpg" alt="Синтаксические и семантические ошибки в PascalABC.NET" class="js-lightbox">
+        <span>Примеры 2.2–2.3: ошибки компиляции и логики (стр. 13)</span>
+      </a>
+      <a class="showcase-item" href="img/keywords_paradigm.jpg">
+        <img src="img/keywords_paradigm.jpg" alt="Служебные слова в Pascal, Python, C++" class="js-lightbox">
+        <span>Сравнение служебных слов Pascal, Python и C++ (стр. 17)</span>
+      </a>
+      <a class="showcase-item" href="img/operators_types_tree.jpg">
+        <img src="img/operators_types_tree.jpg" alt="Циклы на разных языках и дерево типов данных Pascal" class="js-lightbox">
+        <span>Дерево типов данных языка Pascal (стр. 18)</span>
+      </a>
+      <a class="showcase-item" href="img/std_functions.jpg">
+        <img src="img/std_functions.jpg" alt="Стандартные функции PascalABC.NET" class="js-lightbox">
+        <span>Стандартные математические функции PascalABC (стр. 20)</span>
+      </a>
+      <a class="showcase-item" href="../2/img/1.png">
+        <img src="../2/img/1.png" alt="Сводная таблица типов данных и операций" class="js-lightbox">
+        <span>Сводная таблица типов и операций</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. КАРТОЧКИ СПРАВОЧНИКА -->
+  <section id="cards" class="task-section">
+    <h3 class="section-h">3. Карманный справочник PascalABC.NET (шпаргалки)</h3>
+    <p>Сохраните или откройте нужную карточку кликом — эти шпаргалки пригодятся вам на всех уроках 10 класса:</p>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="../../cards/pabc/card_01.jpg">
+        <img src="../../cards/pabc/card_01.jpg" alt="1. База: каркас и переменные" class="js-lightbox">
+        <span>1. Каркас программы и переменные</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_02.jpg">
+        <img src="../../cards/pabc/card_02.jpg" alt="2. Ввод, вывод и присваивание" class="js-lightbox">
+        <span>2. Ввод, вывод и присваивание</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_03.jpg">
+        <img src="../../cards/pabc/card_03.jpg" alt="3. Развилки if..then..else" class="js-lightbox">
+        <span>3. Развилки if..then..else</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_04.jpg">
+        <img src="../../cards/pabc/card_04.jpg" alt="4. Сложные условия и case" class="js-lightbox">
+        <span>4. Операции and, or, not и case</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_05.jpg">
+        <img src="../../cards/pabc/card_05.jpg" alt="5. Циклы for и while" class="js-lightbox">
+        <span>5. Циклы for и while</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_06.jpg">
+        <img src="../../cards/pabc/card_06.jpg" alt="6. Repeat, break и continue" class="js-lightbox">
+        <span>6. Repeat, break и continue</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_09.jpg">
+        <img src="../../cards/pabc/card_09.jpg" alt="9. Процедуры" class="js-lightbox">
+        <span>9. Процедуры (свои команды)</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_10.jpg">
+        <img src="../../cards/pabc/card_10.jpg" alt="10. Функции" class="js-lightbox">
+        <span>10. Функции (возврат Result)</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_11.jpg">
+        <img src="../../cards/pabc/card_11.jpg" alt="11. Математика div, mod, sqr, sqrt, random" class="js-lightbox">
+        <span>11. Математика: div, mod, random</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_12.jpg">
+        <img src="../../cards/pabc/card_12.jpg" alt="12. Модуль GraphABC и горячие клавиши" class="js-lightbox">
+        <span>12. Модуль GraphABC и клавиши</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. ПРИМЕРЫ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">4. Примеры из книги и практикума (разбор кода)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 1 (Ветвление · Методичка № 8)</span>
+        <span class="example-title">Сопротивление электрической цепи (последовательное и параллельное соединение)</span>
+      </div>
+      <p>Два резистора сопротивлением <code>R1</code> и <code>R2</code> могут соединяться последовательно (<code>R = R1 + R2</code>) или параллельно (<code>R = R1 * R2 / (R1 + R2)</code>). Выбор формулы выполняет условный оператор:</p>
+      <pre class="code-block"><code>program CircuitResistance;
+var
+  r1, r2, r: real;
+  tip: integer;
+begin
+  writeln('Вычисление сопротивления электрической цепи');
+  write('Величина первого сопротивления R1 (Ом) -> ');
+  readln(r1);
+  write('Величина второго сопротивления R2 (Ом) -> ');
+  readln(r2);
+  write('Тип соединения (1 - последовательное, 2 - параллельное) -> ');
+  readln(tip);
+  if tip = 1 then
+    r := r1 + r2
+  else
+    r := (r1 * r2) / (r1 + r2);
+  writeln('Сопротивление цепи: ', r:0:2, ' Ом');
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 2 (Цикл for · Учебник § 2, упр. 2.3)</span>
+        <span class="example-title">Вычисление суммы числового ряда S = 1 + 1/2² + 1/3² + … + 1/n²</span>
+      </div>
+      <p>Когда число слагаемых <code>n</code> известно заранее, удобно использовать цикл с параметром <code>for</code> и вещественный накопитель суммы <code>s</code>:</p>
+      <pre class="code-block"><code>program SeriesSum;
+var
+  n: integer;
+  s: real;
+begin
+  write('Введите натуральное n -> ');
+  readln(n);
+  s := 0;
+  for var k := 1 to n do
+    s := s + 1 / sqr(k);
+  writeln('Сумма ряда S = ', s:0:5);
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 3 (Цикл while + функция · Учебник § 2, упр. 2.5)</span>
+        <span class="example-title">Сокращение обыкновенной дроби a/b с помощью алгоритма Евклида (НОД)</span>
+      </div>
+      <p>Чтобы сократить дробь <code>a / b</code>, разделим числитель и знаменатель на их наибольший общий делитель <code>NOD(a, b)</code>, оформленный в виде функции с циклом <code>while</code>:</p>
+      <pre class="code-block"><code>program ReduceFraction;
+
+function NOD(x, y: integer): integer;
+begin
+  while (x &lt;&gt; 0) and (y &lt;&gt; 0) do
+    if x &gt; y then x := x mod y
+    else y := y mod x;
+  Result := x + y;
+end;
+
+var a, b, d: integer;
+begin
+  write('Введите числитель a и знаменатель b -> ');
+  readln(a, b);
+  d := NOD(abs(a), abs(b));
+  writeln('Несократимая дробь: ', a div d, '/', b div d);
+end.</code></pre>
+    </div>
+  </section>
+
+  <!-- 5. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">5. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Перевод алгоритма на PascalABC.NET (упр. 5, стр. 21)</span>
+      <p><strong>Перепишите алгоритм со школьного алгоритмического языка (или Python) на PascalABC.NET:</strong> В учебнике (упр. 5, стр. 21) приведён алгоритм нахождения суммы цифр натурального числа <code>x</code> на школьном алгоритмическом языке:</p>
+      <pre class="code-block"><code>алг Сумма_цифр
+нач цел x, s
+  ввод x; s := 0
+  нц пока x &gt; 0
+    s := s + mod(x, 10)
+    x := div(x, 10)
+  кц
+  вывод 'Сумма цифр = ', s
+кон</code></pre>
+      <p>Наберите программу в среде <strong>PascalABC.NET</strong>, проверьте её на числе <code>2026</code>, а затем <strong>измените программу</strong> так, чтобы она дополнительно находила <strong>количество цифр</strong> числа и его <strong>последнюю цифру</strong> (упр. 2.1 учебника).</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Ветвление if / case (упр. 2.2 учебника + методичка)</span>
+      <p><strong>Два отрезка на числовой прямой и день недели:</strong> Напишите программу, которая:</p>
+      <ol class="task-list">
+        <li>Запрашивает координаты концов двух отрезков на числовой прямой <code>[a; b]</code> и <code>[c; d]</code> и определяет, какой из отрезков короче (либо сообщает, что их длины равны). <em>Подсказка:</em> длина отрезка вычисляется через модуль <code>abs(b - a)</code>.</li>
+        <li>Запрашивает номер дня недели (<code>1..7</code>) и с помощью оператора выбора <code>case</code> выводит сообщение: <code>«Рабочий день»</code> (для 1–5), <code>«Суббота»</code> (6), <code>«Воскресенье»</code> (7) или <code>«Ошибка ввода»</code>.</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Цикл for + random (Практическая № 9 методички)</span>
+      <p><strong>Таблица квадратов и генератор случайных чисел:</strong> Составьте в PascalABC.NET программу, которая:</p>
+      <ul class="task-list">
+        <li>Выводит аккуратную таблицу квадратов и кубов целых чисел от <code>1</code> до <code>10</code> (используйте форматированный вывод <code>writeln(i:4, sqr(i):8, i*sqr(i):8)</code>).</li>
+        <li>Затем генерирует в цикле <code>for</code> <strong>10 случайных чисел</strong> в диапазоне от <code>1</code> до <code>10</code> (<code>random(1, 10)</code>), выводит их в одну строку через пробел и подсчитывает их среднее арифметическое.</li>
+      </ul>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Упражнение 2.4 учебника + GraphABC</span>
+      <p><strong>Число-палиндром и визуальная карточка в GraphABC:</strong> Натуральное число называется <strong>палиндромом</strong> («перевёртышем»), если оно одинаково читается слева направо и справа налево (например, <code>12321</code> или <code>4004</code>).</p>
+      <p>Напишите логическую функцию <code>IsPalindrome(n: integer): boolean</code>, которая переворачивает число с помощью цикла <code>while</code> (<code>rev := rev * 10 + n mod 10</code>) и сравнивает его с исходным. Подключите модуль <code>GraphABC</code> и выведите результат проверки крупным текстом в графическом окне на зелёной карточке (если палиндром) или оранжевой (если нет).</p>
+    </div>
+  </section>
+
+  <!-- 6. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">6. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Модификация Примера 1 + правильное окончание (Методичка № 8)</span>
+      <p>Изучите § 2 учебника (стр. 11–22) и карточки справочника № 1–6. Напишите программу, которая запрашивает целое число <code>n</code> (от <code>1</code> до <code>99</code>) и дописывает после него слово <strong>«рубль»</strong> в правильной грамматической форме: например, <code>21 рубль</code>, <code>24 рубля</code>, <code>12 рублей</code>, <code>45 рублей</code> (учтите особое правило для чисел <code>11..14</code>!).</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Олимпиадная задача из учебника (упр. 3*, стр. 21)</span>
+      <p><strong>Дед Мазай и заяц:</strong> Дед Мазай и заяц по очереди едят морковки из корзины, в которой изначально лежит <code>N</code> морковок (<code>N ≤ 1000</code>). За один ход разрешается съесть количество морковок, равное <strong>целой неотрицательной степени двойки</strong> (<code>1, 2, 4, 8, 16, …</code>). Проигрывает тот, кому не достанется ни одной морковки. Первым ходит заяц. Разработайте алгоритм и программу: кто выиграет при правильной игре для введённого <code>N</code> и сколько морковок нужно брать на первом ходу? <em>Подсказка:</em> рассмотрите остаток от деления <code>N mod 3</code>!</p>
+    </div>
+  </section>
+
+  <!-- 7. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">7. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Чем язык программирования высокого уровня отличается от машинного кода и языка Assembler?</li>
+      <li>В чём принципиальное различие между работой <strong>компилятора</strong> и <strong>интерпретатора</strong>?</li>
+      <li>Чем синтаксическая ошибка отличается от семантической (логической)? Какую из них компилятор не может обнаружить сам?</li>
+      <li>Чем <strong>функция</strong> отличается от <strong>процедуры</strong> в языке PascalABC.NET?</li>
+      <li>В каких случаях применяют цикл <code>for</code>, а в каких — циклы <code>while</code> и <code>repeat..until</code>?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D1%8F%D1%82%D0%BE%D1%80+%D0%B8+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BF%D1%80%D0%B5%D1%82%D0%B0%D1%82%D0%BE%D1%80+%D0%B2+%D1%87%D0%B5%D0%BC+%D1%80%D0%B0%D0%B7%D0%BD%D0%B8%D1%86%D0%B0" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Теория</span>
+        <strong>Компилятор и интерпретатор: в чём разница?</strong>
+        <span>Наглядное объяснение трансляции программ в машинный код</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=PascalABC.NET+%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%BD%D1%8B%D0%B9+%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80+%D1%86%D0%B8%D0%BA%D0%BB%D1%8B+for+while" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Практикум</span>
+        <strong>PascalABC.NET с нуля: ветвления if/case и циклы for/while</strong>
+        <span>Быстрое повторение синтаксиса и разбор типовых ошибок</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=PascalABC.NET+%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C+GraphABC+%D1%83%D1%80%D0%BE%D0%BA" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · GraphABC</span>
+        <strong>Графический модуль GraphABC в PascalABC.NET</strong>
+        <span>Координаты окна, перо, кисть, фигуры Circle и Rectangle</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p1/p1.html" class="nav-btn">← § 1. Алгоритм и его свойства</a>
+    <a href="../../../Pascal.html" class="nav-btn nav-btn--center">К списку тем</a>
+    <a href="../p3/p3.html" class="nav-btn">§ 3. Тип данных массив →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

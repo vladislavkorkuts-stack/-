@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 14. Кодирование графики, звука и видео — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 14. Кодирование графики, звука и видео</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 14. Кодирование графики, звука и видео</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Растр · Вектор · Фрактал · RGB (N = 2ⁱ)</span>
+      <span class="meta-item">Звук (V = k · R · N · t) · Видеокодеки</span>
+      <span class="meta-item">Стр. 99–108 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения, формулы и форматы файлов</a></li>
+      <li><a href="#examples">Примеры из книги (разбор расчётных задач 14.15–14.20)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Сравнить <strong>растровую, векторную и фрактальную</strong> компьютерную графику, изучить цветовую модель <strong>RGB</strong> и связь глубины цвета с палитрой (<code>N = 2ⁱ</code>), освоить параметры оцифровки звука (частоту дискретизации, разрядность/глубину кодирования, количество каналов) и принципы сжатия аудио- и видеоданных (контейнеры и кодеки), а также научиться решать расчётные задачи на объём графических, звуковых и видеофайлов.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">14.1. Растровая, векторная и фрактальная графика. Формула объёма изображения</h4>
+    <ul class="task-list">
+      <li><strong>Растровая графика</strong> — изображение строится из прямоугольной сетки точек (<strong>пикселей</strong>). Плюс: фотографическая точность полутонов; минус: большой объём файла и «ступенчатость» (пикселизация) при сильном увеличении. Форматы: <code>BMP</code> (без сжатия), <code>JPEG</code> (сжатие с потерями для фото), <code>PNG</code> и <code>GIF</code> (сжатие без потерь, прозрачность).</li>
+      <li><strong>Векторная графика</strong> — изображение хранится в виде математических описаний графических примитивов (линий, окружностей, кривых, заливок). Масштабируется <strong>без малейшей потери качества</strong>! Форматы: <code>SVG</code> (открытый текстовый XML-формат), <code>CDR</code>, <code>AI</code>, <code>WMF</code>.</li>
+      <li><strong>Фрактальная графика</strong> — самоподобные фигуры, строящиеся автоматически по математическим формулам и рекурсивным алгоритмам (треугольник Серпинского, множество Мандельброта; термин «фрактал» ввёл <strong>Бенуа Мандельброт</strong> в 1975 г.).</li>
+    </ul>
+
+    <div class="note">
+      <strong>Главные формулы кодирования растровой графики:</strong><br>
+      1) Связь количества цветов в палитре <code>N</code> и <strong>глубины цвета</strong> <code>i</code> (бит на 1 пиксель): <code>N = 2ⁱ</code>.<br>
+      2) В палитре <strong>True Color (RGB, 24 бита)</strong> на каждый из трёх базовых лучей (Red, Green, Blue) отводится по 8 бит (уровни <code>0..255</code>, в шестнадцатеричной записи от <code>#000000</code> — чёрный до <code>#FFFFFF</code> — белый), что даёт <code>2²⁴ = 16 777 216</code> оттенков!<br>
+      3) Информационный объём несжатого растрового изображения размером <code>W × H</code> пикселей: <code>V = W · H · i</code> (бит).
+    </div>
+
+    <h4 class="sub-h">14.2–14.3. Кодирование звука и видео</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Вид мультимедиа</th>
+            <th>Расчётная формула объёма (без сжатия)</th>
+            <th>Основные форматы и кодеки</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Цифровой звук</strong></td>
+            <td><code>V = k · R · N · t</code> (бит), где:<br>
+              • <code>k</code> — число каналов (<code>1</code> — моно, <code>2</code> — стерео, <code>4</code> — квадро);<br>
+              • <code>R</code> — частота дискретизации в <strong>Гц</strong> (например, <code>44,1 кГц = 44 100 Гц</code>);<br>
+              • <code>N</code> — разрядность (глубина кодирования звука в <strong>битах</strong>: 8, 16, 24);<br>
+              • <code>t</code> — длительность звучания в <strong>секундах</strong>.
+            </td>
+            <td><code>WAV</code> — без сжатия;<br><code>FLAC</code> — сжатие без потерь;<br><code>MP3</code>, <code>AAC</code>, <code>WMA</code> — психоакустическое сжатие с потерями (в 8–10 раз меньше WAV!).</td>
+          </tr>
+          <tr>
+            <td><strong>Цифровое видео</strong></td>
+            <td><code>V<sub>видео</sub> = W · H · i · fps · t + V<sub>звука</sub></code>,<br>где <code>fps</code> — частота смены кадров в секунду (24, 25, 30, 60 кадров/с). В реальности обязательно сжимается кодеками!</td>
+            <td><strong>Медиаконтейнеры:</strong> <code>MP4</code>, <code>AVI</code>, <code>MKV</code>, <code>MOV</code>.<br><strong>Видеокодеки:</strong> <code>MPEG-4</code>, <code>H.264 / AVC</code>, <code>H.265 / HEVC</code>, <code>AV1</code> (хранят ключевые кадры и только разницу между соседними кадрами!).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Иллюстрации, таблицы и схемы из учебника (стр. 99–105)</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/raster_vs_vector.jpg">
+        <img src="img/raster_vs_vector.jpg" alt="Сравнение растрового и векторного изображений (стр. 99)" class="js-lightbox">
+        <span>Учебник (стр. 99): растровое и векторное изображения</span>
+      </a>
+      <a class="showcase-item" href="img/color_depth_rgb.jpg">
+        <img src="img/color_depth_rgb.jpg" alt="Глубина цвета и шестнадцатеричные коды модели RGB (стр. 100)" class="js-lightbox">
+        <span>Учебник (стр. 100): таблица глубины цвета и модель RGB</span>
+      </a>
+      <a class="showcase-item" href="img/svg_fractal_sierpinski.jpg">
+        <img src="img/svg_fractal_sierpinski.jpg" alt="Код векторного рисунка SVG в Блокноте и треугольник Серпинского (стр. 102)" class="js-lightbox">
+        <span>Учебник (стр. 102): код SVG и фрактал Серпинского</span>
+      </a>
+      <a class="showcase-item" href="img/sound_sampling.jpg">
+        <img src="img/sound_sampling.jpg" alt="Дискретизация звуковой волны во времени и по уровню (стр. 103)" class="js-lightbox">
+        <span>Учебник (стр. 103): дискретизация и разрядность звука</span>
+      </a>
+      <a class="showcase-item" href="img/audio_formats.jpg">
+        <img src="img/audio_formats.jpg" alt="Таблица форматов звуковых файлов WAV, FLAC, MP3, WMA (стр. 104)" class="js-lightbox">
+        <span>Учебник (стр. 104): сравнение форматов WAV, FLAC, MP3, WMA</span>
+      </a>
+      <a class="showcase-item" href="img/video_containers_codecs.jpg">
+        <img src="img/video_containers_codecs.jpg" alt="Форматы видеоконтейнеров и стандарты MPEG (стр. 105)" class="js-lightbox">
+        <span>Учебник (стр. 105): видеоконтейнеры и стандарты сжатия</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор задач § 14.4)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 14.16 и 14.17 (стр. 106)</span>
+        <span class="example-title">Нахождение максимального числа цветов палитры и объёма сканирования</span>
+      </div>
+      <p><strong>Задача 1 (палитра):</strong> Для хранения несжатого растрового изображения размером <code>640 × 480</code> пикселей отвели не более <code>150 Кбайт</code> памяти. Какое максимальное количество цветов может быть в палитре?</p>
+      <pre class="code-block"><code>1) Переведём объём в биты через степени двойки:
+   V = 150 · 1024 · 8 бит = 1 228 800 бит.
+2) Число пикселей K = 640 · 480 = 307 200 пикселей.
+3) Глубина цвета i = V / K = 1 228 800 / 307 200 = 4 бита на пиксель.
+4) Максимальное число цветов N = 2⁴ = 16 цветов!</code></pre>
+      <p><strong>Задача 2 (сканер с разрешением dpi):</strong> При сканировании цветной фотографии размером <code>10 × 15 см</code> (напоминание из учебника: <code>1 дюйм = 2,54 см</code>; при оценочных задачах в учебнике <code>10 × 10 см ≈ 4 × 4 дюйма</code>) с разрешением <code>600 × 600 dpi</code> и глубиной цвета <code>24 бита</code> (3 байта) число точек вычисляется перемножением размеров в дюймах на число точек на дюйм!</p>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 14.18 и 14.20 (стр. 106)</span>
+        <span class="example-title">Расчёт объёма стереозаписи и несжатого видеопотока</span>
+      </div>
+      <p><strong>Задача (стереозвук):</strong> Определить объём (в Мбайтах) стереоаудиофайла (<code>k = 2</code>) длительностью <code>1 мин 4 с</code> (<code>t = 64 с</code>) при частоте дискретизации <code>32 кГц</code> (<code>R = 32 000 Гц</code>) и глубине кодирования <code>16 бит</code> (2 байта):</p>
+      <pre class="code-block"><code>V = k · R · N · t = 2 · 32 000 · 16 · 64 бит
+Переведём сразу в байты (разделив 16 бит на 8 -> 2 байта):
+V = 2 · 32 000 · 2 · 64 байт = 8 192 000 байт
+В Мбайтах: 8 192 000 / (1024 · 1024) ≈ 7,81 Мбайт.</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Эксперимент с векторным файлом SVG в Блокноте (по Примеру 14.8, стр. 102)</span>
+      <p><strong>Создаём и изменяем векторный рисунок прямо текстом!</strong> Откройте программу <code>Блокнот</code>, перепишите и дополните следующий код формата <code>SVG</code>, сохраните файл под именем <code>flag.svg</code> и откройте его в любом браузере:</p>
+      <pre class="code-block"><code>&lt;svg width="320" height="220" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;rect x="10" y="10" width="300" height="200" fill="#eef6ff" stroke="#1e88e5" stroke-width="4"/&gt;
+  &lt;circle cx="160" cy="110" r="60" fill="#ff3b30"/&gt;
+&lt;/svg&gt;</code></pre>
+      <p><strong>Модифицируйте файл:</strong> измените шестнадцатеричные RGB-коды цветов (например, сделайте жёлтое солнце <code>#FFD600</code> и зелёную лужайку внизу вторым тегом <code>&lt;rect&gt;</code>), увеличьте масштаб страницы в браузере до <code>400%</code> и убедитесь в отсутствии пикселизации!</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Расчётные задачи по графике (упр. 5–7, стр. 107)</span>
+      <p>Решите две задачи с подробной записью формул через степени двойки:</p>
+      <ol class="task-list">
+        <li>Во сколько раз уменьшится информационный объём несжатого растрового рисунка при преобразовании его из палитры <strong>True Color (16,7 млн цветов, 24 бита)</strong> в <strong>16-цветную палитру</strong> без изменения разрешения?</li>
+        <li>Камера видеонаблюдения делает снимок разрешением <code>1280 × 1024</code> пикселей. Под хранение одного кадра выделено не более <code>640 Кбайт</code> памяти (без сжатия). Какое <strong>максимальное количество цветов</strong> можно использовать в палитре изображения?</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Расчётные задачи по звуку и передаче файла (упр. 10–12, стр. 108)</span>
+      <p><strong>Музыкальный фрагмент:</strong> Четырёхканальная (<strong>квадро</strong>, <code>k = 4</code>) звукозапись длительностью <code>2 минуты 8 секунд</code> (<code>128 с</code>) оцифрована с частотой дискретизации <code>48 кГц</code> и <code>24-битным</code> разрешением без сжатия.</p>
+      <ul class="task-list">
+        <li>Найдите информационный объём полученного файла <code>WAV</code> в <strong>Мбайтах</strong> (округлите до десятых).</li>
+        <li>Сколько секунд будет передаваться этот файл по каналу связи со скоростью <code>6 144 000 бит/с</code>, если предварительно сжать его в формат <code>MP3</code>, уменьшив объём в <code>8</code> раз?</li>
+      </ul>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Фрактальная графика в PascalABC.NET + задача о видеопотоке</span>
+      <p><strong>Выбор из двух задач повышенного уровня:</strong></p>
+      <p><strong>Вариант А (мультимедиа, упр. 14*, стр. 108):</strong> Рассчитайте объём (в Гбайтах!) всего <strong>1 минуты</strong> несжатого видео Full HD (<code>1920 × 1080</code>, глубина цвета <code>24 бита</code>, частота <code>25 кадров/с</code>) со стереозвуком (<code>48 кГц, 16 бит</code>) и объясните, почему без видеокодеков <code>H.264/H.265</code> хранение и онлайн-просмотр фильмов были бы невозможны!</p>
+      <p><strong>Вариант Б (программирование в GraphABC):</strong> Постройте случайный «хаос-фрактал» <strong>треугольник Серпинского</strong> в <code>GraphABC</code> всего в 15 строк кода: задайте координаты 3 вершин треугольника, в цикле <code>for i := 1 to 30000 do</code> выбирайте случайную вершину <code>random(1, 3)</code>, смещайте текущую точку ровно на середину отрезка к выбранной вершине и ставьте пиксель <code>PutPixel(x, y, clDarkBlue)</code>!</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Цветовая модель RGB и объём изображения (упр. 2, 6, стр. 107)</span>
+      <p>Прочитайте § 14 учебника (стр. 99–108). 1) Определите, какие цвета задают шестнадцатеричные коды RGB: <code>#FF0000</code>, <code>#00FF00</code>, <code>#FFFF00</code>, <code>#00FFFF</code>, <code>#808080</code>. 2) Вычислите объём в Мбайтах несжатого растрового изображения размером <code>2048 × 1536</code> пикселей в палитре из <code>65 536</code> цветов.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Упражнение 11 (стр. 108 учебника) — повторная оцифровка звука</span>
+      <p>Музыкальный фрагмент был записан в формате <strong>стерео</strong>, оцифрован и сохранён без сжатия — размер файла составил <code>30 Мбайт</code>. Затем тот же фрагмент записали повторно в формате <strong>моно</strong> с частотой дискретизации в <code>2 раза меньше</code> и разрешением (глубиной кодирования) в <code>1,5 раза выше</code>, чем в первый раз. Найдите размер нового файла в Мбайтах!</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>В чём принципиальное отличие растровой, векторной и фрактальной графики?</li>
+      <li>Как связаны глубина цвета <code>i</code> и количество цветов <code>N</code> в палитре? Почему модель RGB называют аддитивной?</li>
+      <li>От каких четырёх параметров зависит информационный объём несжатого звукового файла?</li>
+      <li>Чем медиаконтейнер (например, <code>MP4</code> или <code>MKV</code>) отличается от видеокодека (<code>H.264</code>)?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9+%D0%B8+%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B9+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Разбор задач</span>
+        <strong>Решение задач на кодирование графики и звука (10 класс)</strong>
+        <span>Разбор всех формул N = 2ⁱ, V = W·H·i и V = k·R·N·t без калькулятора</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D0%B0%D0%BA+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82+%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D0%B5+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE+%D0%BA%D0%BE%D0%B4%D0%B5%D0%BA%D0%B8+%D0%B8+%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%D1%8B" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Мультимедиа</span>
+        <strong>Как работают видеокодеки, сжатие JPEG и MP3</strong>
+        <span>Почему видеофайл весит в 100 раз меньше «сырого» потока кадров</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p13/p13.html" class="nav-btn">← § 13. Кодирование текста</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p15/p15.html" class="nav-btn">§ 15. Измерение информации →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

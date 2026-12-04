@@ -19,7 +19,7 @@
 
 * { box-sizing: border-box; }
 
-html, body.u-body {
+html, body, body.u-body {
   margin: 0;
   padding: 0;
   background: var(--bg);
@@ -31,7 +31,7 @@ html, body.u-body {
 }
 
 /* прижимаем футер к низу */
-body.u-body {
+body, body.u-body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -144,12 +144,15 @@ h1, h2, h3, .header-title, .section-title {
 
 .lesson-card {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   min-height: 320px;
   border-radius: var(--radius);
   overflow: hidden;
   text-decoration: none;
   color: #fff;
+  background: #12263a;
   box-shadow: var(--shadow);
   border: 1px solid var(--line);
   transition: transform .25s ease, box-shadow .25s ease;
@@ -171,7 +174,7 @@ h1, h2, h3, .header-title, .section-title {
 .lesson-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 117, 188, .25) 0%, rgba(18, 38, 58, .85) 100%);
+  background: linear-gradient(180deg, rgba(18, 52, 88, .22) 0%, rgba(14, 34, 56, .84) 55%, rgba(10, 24, 42, .96) 100%);
 }
 
 .lesson-body {
@@ -728,4 +731,279 @@ body.lightbox-open { overflow: hidden; }
   .lightbox { padding: 12px; }
   .lightbox-close { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 22px; }
   .lightbox-img { max-width: 96vw; max-height: 84vh; }
+}
+
+/* ================= ДОПОЛНИТЕЛЬНЫЕ КОМПОНЕНТЫ УРОКОВ (10 КЛАСС) ================= */
+.chapter-block {
+  margin-bottom: 48px;
+}
+.chapter-block:last-child {
+  margin-bottom: 0;
+}
+.chapter-sub {
+  margin: -18px 0 24px;
+  color: var(--muted);
+  font-size: .98rem;
+}
+.lesson-card-title {
+  margin: 0 0 10px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+}
+
+/* Разновидности бейджей заданий */
+.task-item--extra {
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+}
+.task-num--extra {
+  background: #d9820b;
+}
+.task-item--hw {
+  border-left: 4px solid #0d8a72;
+}
+.task-num--hw {
+  background: #0d8a72;
+}
+.task-type-tag {
+  display: inline-block;
+  margin-left: 8px;
+  margin-bottom: 10px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #eef4fa;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+/* Примеры из учебника */
+.example-card {
+  background: #f7fbff;
+  border: 1px solid #cfe3f7;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 0 0 20px;
+}
+.example-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.example-badge {
+  display: inline-block;
+  background: var(--sky-2);
+  color: var(--brand-dark);
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 4px 11px;
+  border-radius: 50px;
+}
+.example-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.example-card .code-block:last-child,
+.example-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Таблицы в теории и заданиях */
+.info-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .93rem;
+  line-height: 1.55;
+}
+.info-table th,
+.info-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.info-table th {
+  background: var(--sky-1);
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+.info-table tr:last-child td {
+  border-bottom: none;
+}
+.info-table tr:nth-child(even) td {
+  background: #fafcff;
+}
+
+/* Крупная сетка для шпаргалок и скриншотов учебника */
+.cards-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 14px 0 22px;
+}
+.showcase-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  transition: .2s ease;
+}
+.showcase-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #b7d6f4;
+}
+.showcase-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f9fcff;
+}
+.showcase-item span {
+  font-weight: 600;
+  font-size: .86rem;
+  color: var(--brand-dark);
+  text-align: center;
+  line-height: 1.35;
+}
+.task-figure figcaption {
+  margin-top: 8px;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+/* Ссылки на видео и файлы */
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.task-action--secondary {
+  background: var(--sky-1);
+  color: var(--brand-dark);
+  border: 1px solid #c5dff8;
+}
+.task-action--secondary:hover {
+  background: var(--sky-2);
+  color: var(--ink);
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin: 14px 0 20px;
+}
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: .2s ease;
+}
+.video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--brand);
+}
+.video-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: .73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: #ffe8e8;
+  color: #b91c1c;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+.video-card strong {
+  font-size: .97rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.video-card span {
+  font-size: .84rem;
+  color: var(--muted);
+}
+.local-video {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  margin: 8px 0 18px;
+  display: block;
+}
+
+/* Нижняя навигация между параграфами */
+.lesson-nav {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  background: var(--sky-1);
+  color: var(--brand-dark);
+  border: 1px solid #cde2f7;
+  transition: .2s ease;
+}
+.nav-btn:hover {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.nav-btn--center {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.nav-btn--center:hover {
+  background: var(--brand-dark);
 }

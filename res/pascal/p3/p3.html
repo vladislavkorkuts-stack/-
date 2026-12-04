@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 3. Структурированный тип данных массив — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Глава 1 · Алгоритмы обработки массивов</h1>
+      </div>
+    </a>
+    <a href="../../../Pascal.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../Pascal.html">Введение и Алгоритмы (Pascal)</a>
+    <span>/</span>
+    <span class="current">§ 3. Структурированный тип данных массив</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 3. Структурированный тип данных массив</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 1 · 10 класс</span>
+      <span class="meta-item">array[1..n] of T</span>
+      <span class="meta-item">Ввод, генерация и вывод массивов</span>
+      <span class="meta-item">Стр. 22–30 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и шпаргалки по массивам</a></li>
+      <li><a href="#examples">Примеры из книги (разбор программ)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Познакомиться со структурированным типом данных <strong>массив</strong>, научиться объявлять одномерные и двумерные массивы в PascalABC.NET, различать <strong>индекс</strong> элемента и его <strong>значение</strong>, освоить четыре способа заполнения массива (ввод с клавиатуры, генератор случайных чисел <code>random</code>, вычисление по формуле, массив-константа) и различные способы вывода массива на экран и в окно <code>GraphABC</code>.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <div class="note">
+      <strong>Определение (учебник, § 3.1):</strong> <strong>Массив</strong> — это упорядоченный набор однотипных элементов, объединённых под одним общим именем. Положение каждого элемента однозначно определяется его номером — <strong>индексом</strong> (например, <code>a[1]</code>, <code>a[5]</code>, <code>t[i]</code>).
+    </div>
+
+    <p>В зависимости от числа индексов массивы делятся на <strong>одномерные (линейные)</strong> — например, список температур за 31 день декабря <code>t[1..31]</code> — и <strong>двумерные (прямоугольные таблицы / матрицы)</strong>, где положение элемента задаётся номером строки и номером столбца: <code>m[2, 3]</code> или <code>m[2][3]</code>.</p>
+
+    <h4 class="sub-h">3.2. Описание массивов в PascalABC.NET</h4>
+    <pre class="code-block"><code>const n = 20;
+var
+  a: array[1..n] of integer;     // одномерный массив из 20 целых чисел
+  t: array[-5..5] of real;       // индексы от -5 до 5 (всего 11 элементов!)
+  fam: array[1..30] of string;   // массив из 30 строк (фамилий)
+  matr: array[1..3, 1..4] of integer; // двумерный массив: 3 строки, 4 столбца</code></pre>
+
+    <div class="note">
+      <strong>Важное правило присваивания массивов целиком (Пример 3.9 учебника):</strong> Запись <code>b := a;</code> допустима <strong>только тогда, когда массивы описаны через один и тот же тип</strong> — либо в одной строке через запятую (<code>var a, b: array[1..10] of integer;</code>), либо через секцию <code>type mas = array[1..10] of integer;</code>. Если описать их в разных строках без общего имени типа, компилятор посчитает их разными типами!
+    </div>
+
+    <h4 class="sub-h">3.3. Четыре способа заполнения и способы вывода массива</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Способ</th>
+            <th>Шаблон кода на PascalABC.NET</th>
+            <th>Пояснение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Ввод с клавиатуры</strong></td>
+            <td><code>for var i := 1 to n do read(a[i]);</code><br><em>(для строк — обязательно <code>readln(s[i])</code>!)</em></td>
+            <td>Числа можно вводить через пробел или Enter; строки — каждую с новой строки.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Случайные числа</strong></td>
+            <td><code>for var i := 1 to n do a[i] := random(a0, b0);</code><br>или <code>random(b - a + 1) + a</code></td>
+            <td>В PascalABC.NET <code>random(10, 99)</code> даёт случайное целое число из отрезка <code>[10; 99]</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>3. По формуле</strong></td>
+            <td><code>for var i := 1 to n do a[i] := 2 * i - 1;</code></td>
+            <td>Значение элемента вычисляется по его индексу <code>i</code> или предыдущим элементам (числа Фибоначчи).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Массив-константа</strong></td>
+            <td><code>const d: array[1..5] of integer = (2, 3, 5, 7, 11);</code></td>
+            <td>Задаётся прямо в тексте программы до <code>begin</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Вывод на экран</strong></td>
+            <td>В строку: <code>for var i := 1 to n do write(a[i]:5);</code><br>В обратном порядке: <code>for var i := n downto 1 do write(a[i], ' ');</code><br>Командой PascalABC.NET: <code>println(a);</code></td>
+            <td>Не забывайте разделитель <code>' '</code> или ширину поля <code>:5</code>, иначе числа «склеятся»!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Шпаргалки и иллюстрации из учебника</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="../../cards/arrays/card_01.jpg">
+        <img src="../../cards/arrays/card_01.jpg" alt="1. Что такое массив?" class="js-lightbox">
+        <span>Справочник: 1. Что такое массив?</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_02.jpg">
+        <img src="../../cards/arrays/card_02.jpg" alt="2. Описание и индексы" class="js-lightbox">
+        <span>Справочник: 2. Описание и индексы</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_03.jpg">
+        <img src="../../cards/arrays/card_03.jpg" alt="3. Ввод и вывод массива" class="js-lightbox">
+        <span>Справочник: 3. Ввод, random и вывод</span>
+      </a>
+      <a class="showcase-item" href="../../cards/pabc/card_08.jpg">
+        <img src="../../cards/pabc/card_08.jpg" alt="8. Двумерные массивы и строки" class="js-lightbox">
+        <span>Двумерные массивы (2D) и строки</span>
+      </a>
+      <a class="showcase-item" href="img/arrays_1d_2d.jpg">
+        <img src="img/arrays_1d_2d.jpg" alt="Одномерные и двумерные массивы (стр. 23 учебника)" class="js-lightbox">
+        <span>Учебник (стр. 23): одномерный и двумерный массивы</span>
+      </a>
+      <a class="showcase-item" href="img/ex_3_23_24_graph.jpg">
+        <img src="img/ex_3_23_24_graph.jpg" alt="Пример 3.24: окружности по массивам координат (стр. 29)" class="js-lightbox">
+        <span>Учебник (стр. 29): Пример 3.24 с окружностями GraphABC</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор программ)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 3.21 (стр. 27)</span>
+        <span class="example-title">Генерация массива на отрезке [0; 100] и вывод чётных элементов</span>
+      </div>
+      <pre class="code-block"><code>program Primer3_21;
+var
+  a: array[1..100] of integer;
+  n: integer;
+begin
+  write('Введите количество элементов n -> ');
+  readln(n);
+  writeln('Исходный массив:');
+  for var i := 1 to n do
+  begin
+    a[i] := random(101); // случайное число от 0 до 100
+    write(a[i]:4);
+  end;
+  writeln;
+  writeln('Чётные элементы массива:');
+  for var i := 1 to n do
+    if a[i] mod 2 = 0 then
+      write(a[i]:4);
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 3.23 (стр. 28–29)</span>
+        <span class="example-title">Массив строк: фамилии с номерами от k1 до k2</span>
+      </div>
+      <p>Обратите внимание: при вводе строкового массива обязательно используется <code>readln(s[i])</code>, а перед циклом — <code>readln(n)</code>, чтобы символ перевода строки после числа <code>n</code> не попал в <code>s[1]</code>!</p>
+      <pre class="code-block"><code>program Primer3_23;
+var
+  s: array[1..50] of string;
+  n, k1, k2: integer;
+begin
+  write('Количество учащихся n = ');
+  readln(n);
+  writeln('Введите фамилии (каждую с новой строки):');
+  for var i := 1 to n do
+    readln(s[i]);
+  write('Введите номера k1 и k2 (k1 <= k2) -> ');
+  readln(k1, k2);
+  writeln('Список с ', k1, ' по ', k2, ':');
+  for var i := k1 to k2 do
+    writeln(i, '. ', s[i]);
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 3.24 (стр. 29)</span>
+        <span class="example-title">Три массива X, Y, R — рисование окружностей в GraphABC</span>
+      </div>
+      <pre class="code-block"><code>uses GraphABC;
+var
+  X, Y, R: array[1..100] of integer;
+  n: integer;
+begin
+  SetWindowSize(500, 420);
+  write('Введите количество окружностей n -> ');
+  readln(n);
+  for var i := 1 to n do
+  begin
+    X[i] := random(100, 350);
+    Y[i] := random(100, 320);
+    R[i] := random(10, 80);
+  end;
+  SetBrushStyle(bsClear); // прозрачная заливка, чтобы видеть контуры
+  for var i := 1 to n do
+    Circle(X[i], Y[i], R[i]);
+end.</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Переписать и модифицировать Пример 3.21 (упр. 5, стр. 30)</span>
+      <p><strong>Заполнение по диапазону и фильтр элементов:</strong> Перепишите в PascalABC.NET программу из <strong>Примера 3.21</strong> и внесите в неё три изменения:</p>
+      <ol class="task-list">
+        <li>Сформируйте массив из <code>n = 15</code> случайных целых чисел из отрезка <code>[-20; 50]</code>.</li>
+        <li>Выведите весь массив в прямом порядке, а на следующей строке — <strong>в обратном порядке</strong> (от <code>a[n]</code> до <code>a[1]</code>).</li>
+        <li>На третьей строке выведите сначала все элементы, стоящие на <strong>нечётных местах</strong> (индексы <code>1, 3, 5, …</code>), а на четвёртой — все <strong>двузначные положительные</strong> элементы массива (от <code>10</code> до <code>99</code>).</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Формирование массива по рекуррентной формуле (упр. 3, стр. 30)</span>
+      <p><strong>Числа Фибоначчи и степени двойки:</strong> Составьте программу, которая без ввода элементов с клавиатуры заполняет по формулам два целочисленных массива размера <code>n</code> (<code>n ≤ 25</code>):</p>
+      <ul class="task-list">
+        <li>Массив <code>F</code> первых <code>n</code> <strong>чисел Фибоначчи</strong>: <code>F[1] := 1; F[2] := 1;</code> а для всех <code>i ≥ 3</code> выполняется <code>F[i] := F[i - 1] + F[i - 2]</code>.</li>
+        <li>Массив <code>P</code> степеней двойки: <code>P[1] := 2</code>, а каждый следующий элемент вдвое больше предыдущего.</li>
+      </ul>
+      <p>Выведите оба массива аккуратной таблицей из трёх столбцов: <code>i</code>, <code>F[i]</code>, <code>P[i]</code>.</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Практическое задание по карточке + строковый массив</span>
+      <p>Выполните практическое задание на формирование и вывод массивов (см. также карточку практикума ниже): создайте массив <code>Gorod: array[1..7] of string</code> с названиями областных центров Беларуси и Минска, выведите только те города, номер которых кратен <code>2</code>, а также города, название которых начинается на букву <code>'Г'</code> или <code>'М'</code> (обращение к первому символу строки: <code>Gorod[i][1]</code>).</p>
+      <figure class="task-figure">
+        <img src="../3/img/prakt.png" alt="Карточка практического задания по массивам" class="js-lightbox">
+        <figcaption>Дополнительная карточка тренировочных вариантов по вводу и выводу массивов (нажмите для увеличения)</figcaption>
+      </figure>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Модификация Примера 3.24 в GraphABC (упр. 10, стр. 30)</span>
+      <p><strong>Разноцветные концентрические и случайные круги:</strong> Возьмите за основу <strong>Пример 3.24</strong> из учебника и добавьте четвёртый массив цветов <code>C: array[1..100] of Color</code> (заполняйте его через <code>RGB(random(256), random(256), random(256))</code>). Сделайте так, чтобы круги с <strong>чётными номерами</strong> рисовались закрашенными этим цветом, а круги с <strong>нечётными номерами</strong> — только толстым контуром (<code>SetPenWidth(3)</code>, <code>SetBrushStyle(bsClear)</code>), причём внутри центра каждого круга выводился его порядковый номер <code>TextOut(X[i], Y[i], IntToStr(i))</code>.</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Трассировка и поиск ошибок (упр. 1–2, стр. 30)</span>
+      <p>Изучите § 3 учебника (стр. 22–30). Определите количество элементов в каждом из массивов: <code>a: array[1..25] of real;</code>, <code>b: array[-10..10] of integer;</code>, <code>c: array[0..19] of char;</code>. Затем найдите и исправьте все ошибки в следующем фрагменте кода:</p>
+      <pre class="code-block"><code>var a: array[1..10] of integer;
+    b: array[1..10] of integer;
+begin
+  for var i := 1 to 11 do
+    a(i) = random(50);
+  b := a;
+  writeln(a);
+end.</code></pre>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Написание программы (упр. 7, стр. 30 учебника)</span>
+      <p>Сформируйте массив из <code>n = 20</code> случайных трёхзначных чисел (отрезка <code>[100; 999]</code>). Выведите массив на экран в одну строку, затем выведите все элементы, которые <strong>оканчиваются цифрой 5</strong>, а на отдельной строке — все элементы, у которых <strong>первая и последняя цифры совпадают</strong> (например, <code>373</code>, <code>808</code>).</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Что называется массивом? Чем <strong>значение элемента</strong> <code>a[i]</code> отличается от его <strong>индекса</strong> <code>i</code>?</li>
+      <li>Чем одномерный массив отличается от двумерного? Приведите примеры из реальной жизни.</li>
+      <li>В каком случае в языке Pascal допустимо присваивание массивов целиком (<code>b := a</code>)?</li>
+      <li>Назовите четыре способа задания значений элементов массива.</li>
+      <li>Что произойдёт во время работы программы, если обратиться к элементу с индексом за пределами объявленного диапазона?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D1%8B%D0%B5+%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D1%8B+PascalABC.NET+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Одномерные массивы в PascalABC.NET: объявление, ввод и вывод</strong>
+        <span>Подробный разбор § 3 для 10 класса с примерами в среде разработки</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%B7%D0%B0%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0+%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D0%BC%D0%B8+%D1%87%D0%B8%D1%81%D0%BB%D0%B0%D0%BC%D0%B8+PascalABC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Практика</span>
+        <strong>Генерация массивов через random и по формуле в PascalABC.NET</strong>
+        <span>Как быстро создавать тестовые массивы на любом отрезке [a; b]</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p2/p2.html" class="nav-btn">← § 2. Языки программирования</a>
+    <a href="../../../Pascal.html" class="nav-btn nav-btn--center">К списку тем</a>
+    <a href="../p4/p4.html" class="nav-btn">§ 4. Арифметика в массивах →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

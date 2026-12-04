@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 15. Различные подходы к измерению информации — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 15. Различные подходы к измерению информации</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 15. Различные подходы к измерению информации</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Содержательный (Хартли) · Алфавитный · Вероятностный (Шеннон)</span>
+      <span class="meta-item">Единицы информации и таблица log₂ N</span>
+      <span class="meta-item">Стр. 109–113 и 117 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения, три подхода и таблица логарифмов</a></li>
+      <li><a href="#examples">Примеры из книги (разбор задач 15.5–15.11)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и полезные видео</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить и научиться применять <strong>три подхода к измерению количества информации</strong> — <strong>содержательный</strong> (формула Ральфа Хартли <code>N = 2ⁱ</code> для равновероятных событий), <strong>алфавитный (объёмный)</strong> подход (<code>N = 2ⁱ</code>, <code>V = K · i</code>, кратные и двоичные единицы МЭК) и <strong>вероятностный</strong> подход (<code>1 / p = 2ⁱ</code> и формула Клода Шеннона для неравновероятных событий).</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <p>Американские учёные <strong>Ральф Хартли</strong> (1928 г.) и основоположник теории информации <strong>Клод Элвуд Шеннон</strong> (1948 г.) определили информацию как меру уменьшения неопределённости наших знаний о некотором событии.</p>
+
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Подход к измерению</th>
+            <th>Основная идея</th>
+            <th>Формулы расчёта</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Содержательный подход</strong><br><em>(равновероятные исходы)</em></td>
+            <td>Сообщение, уменьшающее неопределённость знаний ровно <strong>в 2 раза</strong> (выбор 1 из 2 равновероятных вариантов: орёл или решка), несёт <strong>1 бит</strong> информации.</td>
+            <td>Формула Хартли:<br><code>N = 2ⁱ</code> &nbsp;или&nbsp; <code>i = log₂ N</code>,<br>где <code>N</code> — число равновероятных событий.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Алфавитный (объёмный) подход</strong><br><em>(не зависит от смысла!)</em></td>
+            <td>Количество информации определяется только <strong>мощностью алфавита</strong> <code>N</code> (числом всех его знаков) и длиной сообщения <code>K</code> символов. Именно так считает объём компьютер!</td>
+            <td>Вес 1 символа: <code>2ⁱ ≥ N</code> (целое число бит при равномерном коде) или <code>i = log₂ N</code>;<br>Объём текста: <code>V = K · i</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Вероятностный подход</strong><br><em>(неравновероятные события)</em></td>
+            <td>Чем <strong>менее вероятно</strong> событие (чем меньшую вероятность <code>p</code> оно имело), тем <strong>больше информации</strong> несёт сообщение о том, что оно произошло!</td>
+            <td>Для одного события с вероятностью <code>p = K / N</code>:<br><code>1 / p = 2ⁱ</code> &nbsp;⇒&nbsp; <code>i = log₂(1 / p) = -log₂ p</code>.<br>Средняя информация (формула Шеннона*):<br><code>I = -(p₁ log₂ p₁ + … + p<sub>N</sub> log₂ p<sub>N</sub>)</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Кратные единицы измерения объёма данных (стр. 110):</strong> В информатике исторически сложились степени двойки: <code>1 байт = 8 бит</code>, <code>1 Кбайт = 2¹⁰ = 1024 байта</code>, <code>1 Мбайт = 2²⁰ байт</code>, <code>1 Гбайт = 2³⁰ байт</code>, <code>1 Тбайт = 2⁴⁰ байт</code> (далее Пбайт, Эбайт, Збайт, Йбайт). Чтобы не путать множитель <code>1024</code> с метрическим множителем <code>1000</code>, Международная электротехническая комиссия (МЭК) ввела строгие двоичные приставки: <strong>кибибайт (КиБ)</strong>, <strong>мебибайт (МиБ)</strong>, <strong>гибибайт (ГиБ)</strong>, <strong>тебибайт (ТиБ)</strong>.
+    </div>
+
+    <h4 class="sub-h">Портреты учёных, единицы МЭК и таблица двоичных логарифмов (стр. 109–117)</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/hartley_shannon.jpg">
+        <img src="img/hartley_shannon.jpg" alt="Клод Шеннон и Ральф Хартли (стр. 109)" class="js-lightbox">
+        <span>Учебник (стр. 109): Клод Шеннон и Ральф Хартли</span>
+      </a>
+      <a class="showcase-item" href="img/units_bytes_iec.jpg">
+        <img src="img/units_bytes_iec.jpg" alt="Единицы измерения информации и двоичные приставки МЭК (стр. 110)" class="js-lightbox">
+        <span>Учебник (стр. 110): Кбайт..Йбайт и Кибибайт..Эксбибайт</span>
+      </a>
+      <a class="showcase-item" href="img/probabilistic_examples.jpg">
+        <img src="img/probabilistic_examples.jpg" alt="Вероятностный подход и формула Шеннона (стр. 111)" class="js-lightbox">
+        <span>Учебник (стр. 111): примеры вероятностного подхода</span>
+      </a>
+      <a class="showcase-item" href="img/log2_table.jpg">
+        <img src="img/log2_table.jpg" alt="Таблица двоичных логарифмов для N от 1 до 64 (Приложение, стр. 117)" class="js-lightbox">
+        <span>Приложение (стр. 117): таблица двоичных логарифмов log₂ N</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор задач)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 15.2 и 15.7 (стр. 109, 112)</span>
+        <span class="example-title">Содержательный подход: выбор одного объекта из N равновероятных</span>
+      </div>
+      <p><strong>Пример 1:</strong> В барабане лототрона <code>32</code> одинаковых шара с номерами от 1 до 32. Сколько информации несёт сообщение «выпал шар № 17»? По формуле Хартли <code>32 = 2ⁱ</code>, откуда <code>i = 5 бит</code>.</p>
+      <p><strong>Пример 2 (обратная задача):</strong> Сообщение о том, что ваш друг живёт на 10-м этаже дома, несёт <code>4 бита</code> информации. Сколько всего этажей в доме (все этажи равновероятны)? Из <code>N = 2⁴</code> получаем <code>N = 16 этажей</code>!</p>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 15.8 (стр. 112)</span>
+        <span class="example-title">Алфавитный подход: племя Мульти и сравнение двух текстов</span>
+      </div>
+      <p>Сообщение, записанное буквами из <code>64-символьного</code> алфавита, содержит <code>120</code> символов. Какой объём информации (в байтах) оно несёт?</p>
+      <pre class="code-block"><code>1) Найдём вес одного символа алфавита: 64 = 2ⁱ  ==>  i = 6 бит.
+2) Полный объём сообщения: V = K · i = 120 · 6 = 720 бит.
+3) Переведём в байты: 720 : 8 = 90 байт!</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 15.5 и 15.9 (стр. 111–112)</span>
+        <span class="example-title">Вероятностный подход (использование таблицы двоичных логарифмов)</span>
+      </div>
+      <p>В коробке лежат <code>10</code> красных, <code>8</code> синих, <code>6</code> жёлтых и <code>16</code> зелёных карандашей (всего <code>N = 10 + 8 + 6 + 16 = 40</code> штук). Сколько информации несёт сообщение о том, что наугад вытащили <strong>красный</strong> карандаш, а сколько — что <strong>синий</strong>?</p>
+      <pre class="code-block"><code>1) Вероятность вытащить красный: p(кр) = 10 / 40 = 1 / 4.
+   Тогда 1 / p = 4 = 2²  ==>  i(кр) = 2 бита!
+2) Вероятность вытащить синий: p(син) = 8 / 40 = 1 / 5.
+   Тогда i(син) = log₂ 5 ≈ 2,32193 бита (по таблице двоичных логарифмов на стр. 117!).</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Содержательный подход и метод деления пополам (упр. 1–3, стр. 113)</span>
+      <p>Решите в тетради две задачи:</p>
+      <ol class="task-list">
+        <li>В зрительном зале кинотеатра <code>16</code> рядов по <code>32</code> кресла в каждом. Какое количество информации в битах несёт сообщение о том, что вам куплен билет в 7-й ряд на 15-е место? (Проверьте двумя способами: через общее число мест <code>16 · 32</code> и через сумму информации о номере ряда + информации о номере места!).</li>
+        <li>Какое минимальное число вопросов с ответами «Да» / «Нет» гарантированно позволит угадать задуманное целое число от <code>1</code> до <code>100</code>? Пользуясь таблицей <code>log₂ N</code> (стр. 117), найдите точное количество информации в сообщении об угаданном числе из 100.</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Алфавитный подход: два письма разных племён (упр. 5–6, стр. 113)</span>
+      <p><strong>Сравнение информационных объёмов:</strong> Письмо племени Пульти содержит <code>160</code> символов из <code>16-символьного</code> алфавита, а письмо племени Мульти содержит <code>120</code> символов из <code>32-символьного</code> алфавита. Сравните информационные объёмы двух писем (в битах и в байтах): какое письмо несёт больше информации и на сколько байт?</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Вероятностный подход с таблицей логарифмов (упр. 8–9, стр. 113)</span>
+      <p><strong>Корзина с шарами:</strong> В корзине лежат чёрные, белые и красные шары — всего <code>64</code> шара. Сообщение о том, что достали <strong>белый шар</strong>, несёт ровно <code>3 бита</code> информации, а чёрных шаров в корзине в 2 раза больше, чем белых.</p>
+      <ul class="task-list">
+        <li>Определите, сколько в корзине белых, чёрных и красных шаров!</li>
+        <li>Используя таблицу двоичных логарифмов (стр. 117, свойство <code>log₂(64 / k) = 6 - log₂ k</code>), вычислите с точностью до сотых долей бита количество информации в сообщении «достали красный шар».</li>
+      </ul>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Формула Клода Шеннона* (Пример 15.6* и упр. 10*, стр. 111–113)</span>
+      <p><strong>Среднее количество информации на одно испытание:</strong> На метеостанции в ноябре по многолетним наблюдениям половина дней (<code>p₁ = 1/2</code>) — пасмурные, четверть дней (<code>p₂ = 1/4</code>) — дождливые, одна восьмая (<code>p₃ = 1/8</code>) — солнечные и одна восьмая (<code>p₄ = 1/8</code>) — снежные.</p>
+      <p>Вычислите по <strong>формуле Шеннона</strong> среднее количество информации <code>I</code> в одном ежедневном прогнозе погоды и сравните его с максимальным значением по формуле Хартли для 4 равновероятных состояний (<code>2 бита</code>). Сделайте вывод: при каком распределении вероятностей информационная энтропия максимальна?</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Автомобильные номера и пароли (алфавитный подход)</span>
+      <p>Изучите § 15 учебника (стр. 109–113). Для регистрации пропусков используется 8-символьный пароль, каждый символ которого может быть одной из <code>26</code> заглавных латинских букв или одной из <code>10</code> цифр (всего 36 символов алфавита). Каждый символ кодируется одинаковым минимально возможным целым числом бит, а каждый пароль в целом — одинаковым минимально возможным целым числом <strong>байт</strong>. Сколько байт потребуется для хранения <code>50</code> таких паролей?</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Итоговое повторение Главы 2 (упр. 7 и 9, стр. 113)</span>
+      <p>1) Объясните, почему жёсткий диск с маркировкой производителя <code>1 ТБ</code> (<code>10¹² байт</code>) в окне ОС Windows отображается как диск ёмкостью около <code>931 ГБ</code> (точнее, <code>931 ГиБ</code>)? Покажите точный пересчёт <code>1 000 000 000 000 / 1024³</code>.<br>
+      2) Повторите ключевые формулы § 8–15 для итогового зачёта по Главе 2.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и полезные видео</h3>
+
+    <ol class="task-list">
+      <li>Что принимается за <code>1 бит</code> информации при содержательном подходе?</li>
+      <li>В каком случае формула Хартли <code>N = 2ⁱ</code> даёт точный результат, а когда необходимо переходить к вероятностному подходу?</li>
+      <li>В чём состоит главное отличие алфавитного подхода к измерению информации от содержательного?</li>
+      <li>В чём разница между килобайтом в метрическом смысле (<code>10³</code>) и кибибайтом МЭК (<code>2¹⁰ = 1024</code>)?</li>
+    </ol>
+
+    <h4 class="sub-h">Полезные видеоматериалы по теме</h4>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%81%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9+%D0%B0%D0%BB%D1%84%D0%B0%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9+%D0%B8+%D0%B2%D0%B5%D1%80%D0%BE%D1%8F%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%BD%D1%8B%D0%B9+%D0%BF%D0%BE%D0%B4%D1%85%D0%BE%D0%B4%D1%8B+%D0%BA+%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D1%8E+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Три подхода к измерению информации: Хартли, алфавитный и Шеннон</strong>
+        <span>Подробный разбор всех типов задач § 15 для 10 класса</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D0%B0+%D0%A8%D0%B5%D0%BD%D0%BD%D0%BE%D0%BD%D0%B0+%D0%B8+%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D0%B0+%D0%A5%D0%B0%D1%80%D1%82%D0%BB%D0%B8+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Разбор*</span>
+        <strong>Формула Шеннона для неравновероятных событий простыми словами</strong>
+        <span>Интуитивный смысл информационной энтропии и двоичного логарифма</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p14/p14.html" class="nav-btn">← § 14. Графика, звук и видео</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку всех тем Главы 2</a>
+    <a href="../../../Программисты.html" class="nav-btn">В раздел «10 класс» →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

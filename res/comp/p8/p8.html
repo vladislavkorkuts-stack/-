@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 8. Аппаратные средства компьютера — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Глава 2 · Компьютер и кодирование данных</h1>
+      </div>
+    </a>
+    <a href="../../../comp.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../comp.html">Компьютер и кодирование данных</a>
+    <span>/</span>
+    <span class="current">§ 8. Аппаратные средства компьютера</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 8. Аппаратные средства компьютера</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 2 · 10 класс</span>
+      <span class="meta-item">Архитектура фон Неймана</span>
+      <span class="meta-item">Системная плата · Процессор · Память</span>
+      <span class="meta-item">Стр. 59–68 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и схемы из учебника</a></li>
+      <li><a href="#examples">Примеры из книги (разбор устройства ПК)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и видеоразбор</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Изучить структурную схему компьютера, <strong>магистрально-модульный принцип</strong> и пять основополагающих принципов архитектуры <strong>Джона фон Неймана</strong> (1945 г.), разобраться в назначении узлов материнской платы, процессора (УУ, АЛУ, РОН, кэш L1–L3) и видов внутренней и внешней памяти (ОЗУ, ПЗУ/BIOS/CMOS, HDD, оптические диски, SSD/флеш-память), а также научиться определять аппаратные характеристики реального ПК в ОС Windows.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">8.1. Архитектура компьютера и принципы Джона фон Неймана</h4>
+    <p>Ещё в 1834 году английский математик <strong>Чарльз Бэббидж</strong> разработал проект аналитической машины, предвосхитившей основные блоки современного компьютера: склад (память), мельницу (арифметическое устройство), устройство управления и устройства ввода-вывода.</p>
+    <p>В основе современных персональных компьютеров лежит <strong>магистрально-модульный принцип</strong> (все модули обмениваются данными через общую системную магистраль — <strong>шину данных, шину адреса и шину управления</strong>) и пять принципов <strong>Джона фон Неймана</strong> (1945 г.):</p>
+    <ol class="task-list">
+      <li><strong>Принцип двоичного кодирования</strong> — все данные и команды кодируются двоичными цифрами <code>0</code> и <code>1</code>.</li>
+      <li><strong>Принцип программного управления</strong> — работа компьютера управляется программой, состоящей из набора команд.</li>
+      <li><strong>Принцип однородности памяти</strong> — программы и обрабатываемые данные хранятся в одной и той же памяти и внешне неразличимы.</li>
+      <li><strong>Принцип адресности памяти</strong> — основная память состоит из пронумерованных ячеек, и процессору в любой момент доступна любая ячейка по её адресу.</li>
+      <li><strong>Принцип условного перехода</strong> — команды выполняются последовательно, но при выполнении условия возможен переход к любому указанному адресу.</li>
+    </ol>
+
+    <h4 class="sub-h">8.2–8.3. Системная плата, процессор (ЦП) и иерархия памяти</h4>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Узел компьютера</th>
+            <th>Состав и ключевые характеристики</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Системная (материнская) плата</strong></td>
+            <td>Соединяет разъём процессора (Socket), слоты ОЗУ, чипсет (мосты), микросхему BIOS и энергонезависимую память настроек CMOS, слоты расширения PCI-Express, разъёмы SATA/M.2 и внешние порты.</td>
+          </tr>
+          <tr>
+            <td><strong>Центральный процессор (CPU)</strong></td>
+            <td>Содержит <strong>УУ</strong> (устройство управления), <strong>АЛУ</strong> (арифметико-логическое устройство) и <strong>РОН</strong> (регистры общего назначения). Характеристики: <strong>тактовая частота</strong> (ГГц), <strong>разрядность</strong> (32/64 бит), <strong>количество ядер</strong> и объём сверхоперативной <strong>кэш-памяти</strong> уровней L1, L2, L3.</td>
+          </tr>
+          <tr>
+            <td><strong>Внутренняя память</strong></td>
+            <td><strong>ОЗУ (RAM)</strong> — быстрая энергозависимая память для запущенных программ и данных (при выключении питания очищается).<br><strong>ПЗУ (ROM / BIOS)</strong> — энергонезависимая память начального загрузчика и тестирования оборудования.<br><strong>Кэш-память</strong> — сверхбыстрый буфер между ЦП и ОЗУ.</td>
+          </tr>
+          <tr>
+            <td><strong>Внешняя (долговременная) память</strong></td>
+            <td><strong>Магнитные жёсткие диски (HDD)</strong> — большая ёмкость, вращающиеся пластины.<br><strong>Твердотельные накопители (SSD) и Flash</strong> — микросхемы энергонезависимой памяти без движущихся частей (высокая скорость и ударопрочность).<br><strong>Оптические диски</strong> — CD, DVD, Blu-ray (чтение лазером).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub-h">Схемы и иллюстрации из учебника и Приложения к Главе 2</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="img/app_core_scheme.jpg">
+        <img src="img/app_core_scheme.jpg" alt="Структурная схема ядра компьютера (Приложение, стр. 114)" class="js-lightbox">
+        <span>Приложение (стр. 114): полная структурная схема ядра ПК</span>
+      </a>
+      <a class="showcase-item" href="img/magistral_babbage.jpg">
+        <img src="img/magistral_babbage.jpg" alt="Машина Бэббиджа и магистрально-модульный принцип (стр. 60)" class="js-lightbox">
+        <span>Учебник (стр. 60): магистрально-модульная схема и фон Нейман</span>
+      </a>
+      <a class="showcase-item" href="img/motherboard.jpg">
+        <img src="img/motherboard.jpg" alt="Устройство материнской платы с обозначениями 1–7 (стр. 61)" class="js-lightbox">
+        <span>Учебник (стр. 61): узлы материнской платы (1–7)</span>
+      </a>
+      <a class="showcase-item" href="img/cpu_structure.jpg">
+        <img src="img/cpu_structure.jpg" alt="Структурная схема процессора: УУ, АЛУ, РОН (стр. 62)" class="js-lightbox">
+        <span>Учебник (стр. 62): внутренняя схема процессора и шин</span>
+      </a>
+      <a class="showcase-item" href="img/memory_types.jpg">
+        <img src="img/memory_types.jpg" alt="Виды компьютерной памяти: ОЗУ, ПЗУ, BIOS (стр. 64)" class="js-lightbox">
+        <span>Учебник (стр. 64): классификация памяти, ОЗУ и ПЗУ BIOS</span>
+      </a>
+      <a class="showcase-item" href="img/win_system_lab.jpg">
+        <img src="img/win_system_lab.jpg" alt="Определение параметров ПК в ОС Windows (стр. 67)" class="js-lightbox">
+        <span>Учебник (стр. 67): исследование параметров ПК в Windows</span>
+      </a>
+    </div>
+
+    <div class="actions-row">
+      <a class="task-action" href="../10/sisblock.pdf" target="_blank">Открыть конспект «Устройство системного блока» (PDF)</a>
+      <a class="task-action task-action--secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSf25-9z7jJ86l8V_Y2mB009_v6q9H0I1fL5tA6rE2j4kL5z6A/viewform" target="_blank" rel="noopener">Тест для самопроверки</a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор устройства ПК)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 8.2 (стр. 61)</span>
+        <span class="example-title">Расшифровка элементов материнской платы (позиции 1–7 на схеме)</span>
+      </div>
+      <p>Откройте карточку <em>«Учебник (стр. 61): узлы материнской платы»</em> и сопоставьте элементы:</p>
+      <ul class="task-list">
+        <li><strong>1</strong> — разъём (сокет) центрального процессора; <strong>2</strong> — слоты оперативной памяти (DDR);</li>
+        <li><strong>3</strong> — слоты расширения PCI / PCI-Express для видеокарты и плат расширения;</li>
+        <li><strong>4</strong> — чипсет (микросхемы управления обменом данными) с радиатором;</li>
+        <li><strong>5</strong> — микросхема ПЗУ (BIOS/UEFI) и батарейка питания памяти CMOS;</li>
+        <li><strong>6</strong> — разъёмы подключения накопителей (SATA); <strong>7</strong> — панель внешних портов ввода-вывода.</li>
+      </ul>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Примеры 8.4 и 8.5 (стр. 62–63)</span>
+        <span class="example-title">Как взаимодействуют шина адреса, шина данных и кэш-память</span>
+      </div>
+      <p>По <strong>шине адреса</strong> процессор передаёт номер нужной ячейки ОЗУ (поток однонаправленный — от процессора к памяти). По <strong>шине управления</strong> передаётся сигнал «чтение» или «запись». По <strong>шине данных</strong> само содержимое ячейки передаётся в обе стороны. А трёхуровневый кэш (<strong>L1</strong> — самый быстрый внутри каждого ядра, <strong>L2</strong> — большего объёма, <strong>L3</strong> — общий для всех ядер до десятков Мбайт) устраняет простой быстрого процессора при ожидании более медленной оперативной памяти.</p>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Чтение спецификации ПК</span>
+        <span class="example-title">Как расшифровать прайс-лист компьютера</span>
+      </div>
+      <p>Запись в характеристиках: <code>Intel Core i5-12400 (6C/12T, 2.5–4.4 ГГц, 18 МБ L3) / RAM 16 ГБ DDR4 / SSD 512 ГБ NVMe + HDD 1 ТБ</code> означает: 6-ядерный 64-разрядный процессор с частотой до 4,4 млрд тактов в секунду и кэшем 3-го уровня 18 Мбайт, оперативная память 16 Гбайт, быстрый твердотельный накопитель 512 Гбайт под ОС и программы и жёсткий диск 1 Тбайт под архив файлов.</p>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Практическое исследование ПК (стр. 67–68 учебника)</span>
+      <p><strong>Паспорт рабочего компьютера в кабинете информатики:</strong> Пользуясь инструкцией на стр. 67–68 учебника (свойства «Этот компьютер», «Диспетчер устройств» и свойства локального диска <code>C:</code>), определите и заполните в тетради (или текстовом документе) таблицу характеристик вашего учебного ПК:</p>
+      <ul class="task-list">
+        <li>Модель и тактовая частота процессора, количество ядер;</li>
+        <li>Установленный объём оперативной памяти (ОЗУ) и разрядность ОС (32 или 64 бит);</li>
+        <li>Модель видеоадаптера и сетевого адаптера (через «Диспетчер устройств»);</li>
+        <li>Полная ёмкость, занятое и свободное место на системном диске <code>C:</code>.</li>
+      </ul>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Анализ и заполнение схемы по скриншоту</span>
+      <p><strong>Что произойдёт при сбое узлов ПК?</strong> Используя схему ядра компьютера (Приложение, стр. 114) и схему материнской платы (стр. 61), письменно объясните 3 практические ситуации:</p>
+      <ol class="task-list">
+        <li>Пользователь набирал реферат и не нажал «Сохранить», когда в доме отключилось электричество. В какой памяти находился текст и почему он исчез, а сама ОС Windows после включения осталась целой?</li>
+        <li>При каждом включении компьютера сбрасываются системная дата и время на <code>01.01</code>. Какой элемент на системной плате вышел из строя (разрядился)?</li>
+        <li>Чем с точки зрения физики хранения данных твердотельный накопитель <strong>SSD</strong> отличается от жёсткого диска <strong>HDD</strong>?</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Подбор конфигурации ПК под задачу</span>
+      <p><strong>Сборка двух компьютеров разного назначения:</strong> Составьте сравнительную таблицу ключевых требований (процессор, объём ОЗУ, тип и объём накопителя, видеоподсистема) для двух вариантов ПК: <strong>а) офисный ПК</strong> для работы с документами и браузером; <strong>б) рабочая станция для 3D-моделирования и видеомонтажа</strong>. Обоснуйте, на каком узле нельзя экономить во втором случае.</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Расчёт пропускной способности системной шины</span>
+      <p><strong>Инженерный расчёт:</strong> Разрядность шины памяти составляет <code>64 бита</code> (то есть за одну передачу параллельно передаётся 64 бита = 8 байт данных), а эффективная частота работы памяти равна <code>3200 МГц</code> (<code>3,2 · 10⁹</code> передач в секунду). Вычислите максимальную теоретическую пропускную способность одного канала памяти в <strong>Гбайт/с</strong> (считая <code>1 Гбайт = 10⁹ байт</code> в спецификациях шин или <code>2³⁰ байт</code> — укажите оба варианта!).</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Исследование домашнего ПК / смартфона</span>
+      <p>Прочитайте § 8 учебника (стр. 59–68). Составьте аналогичную «карточку характеристик» для своего домашнего компьютера или ноутбука (а если дома используете смартфон/планшет — откройте раздел «О телефоне» и выпишите модель его процессора SoC, объём ОЗУ и объём встроенной флеш-памяти, сравнив со школьным ПК).</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Принципы фон Неймана</span>
+      <p>Выпишите в тетрадь 5 принципов архитектуры Джона фон Неймана и своими словами объясните смысл <strong>принципа однородности памяти</strong>: какое преимущество даёт хранение команд программы и обрабатываемых чисел в одной и той же оперативной памяти?</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и видеоразбор</h3>
+
+    <ol class="task-list">
+      <li>В чём заключается магистрально-модульный принцип построения компьютера?</li>
+      <li>Перечислите три основные составные части центрального процессора и их функции.</li>
+      <li>Чем оперативная память (ОЗУ) отличается от постоянной памяти (ПЗУ) и от внешней памяти?</li>
+      <li>Для чего нужна кэш-память процессора и чем отличаются уровни L1, L2 и L3?</li>
+    </ol>
+
+    <h4 class="sub-h">Видеоурок «Как устроен и работает компьютер»</h4>
+    <video class="local-video" controls preload="metadata">
+      <source src="../10/vid.mp4" type="video/mp4">
+      Ваш браузер не поддерживает встроенное видео. <a href="../10/vid.mp4">Скачать видео (.mp4)</a>
+    </video>
+
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0+%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B+%D1%84%D0%BE%D0%BD+%D0%BD%D0%B5%D0%B9%D0%BC%D0%B0%D0%BD%D0%B0+10+%D0%BA%D0%BB%D0%B0%D1%81%D1%81" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Архитектура ПК и принципы Джона фон Неймана (10 класс)</strong>
+        <span>Наглядный разбор работы процессора, шин и памяти</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE+%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9+%D0%BF%D0%BB%D0%B0%D1%82%D1%8B+%D0%B4%D0%BB%D1%8F+%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8E%D1%89%D0%B8%D1%85" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Железо ПК</span>
+        <strong>Из чего состоит материнская плата и системный блок</strong>
+        <span>Разбор всех разъёмов, чипсета, ОЗУ, SSD M.2 и кулера ЦП</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../../pascal/p7/p7.html" class="nav-btn">← § 7. Преобразование массива</a>
+    <a href="../../../comp.html" class="nav-btn nav-btn--center">К списку тем Главы 2</a>
+    <a href="../p9/p9.html" class="nav-btn">§ 9. Внешние устройства и сети →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>

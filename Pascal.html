@@ -1,90 +1,224 @@
 <!DOCTYPE html>
 <html lang="ru" style="font-size: 16px;">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="utf-8">
-  <meta name="keywords" content="Гомельский государственный аграрно-экономический колледж, Задания по информатике для первого курса">
-  <meta name="description" content="Pascal — практические занятия по программированию, 10 класс.">
-  <title>Pascal — ИОР Информатика</title>
-  <link rel="stylesheet" href="nicepage.css" media="screen">
-  <link rel="stylesheet" href="Pascal.css" media="screen">
-  <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-  <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-  <meta name="theme-color" content="#12b886">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Введение и Алгоритмы обработки массивов (Pascal) — 10 класс</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Pascal.css" media="screen">
 </head>
 <body class="u-body">
 
-  <!-- КОМПАКТНАЯ ШАПКА -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="ИОР-Информатика.html" class="header-brand">
-        <img class="header-logo" src="images/1.png" alt="Логотип ГУО СШ №67">
-        <div class="header-titles">
-          <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
-          <h1 class="header-title">Pascal</h1>
-        </div>
-      </a>
-      <a href="Программисты.html" class="header-back">← К разделам</a>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="!Index/index.html" class="header-brand">
+      <img src="images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Алгоритмы и Pascal · 10 класс</h1>
+      </div>
+    </a>
+    <a href="Программисты.html" class="header-back">← К разделам</a>
+  </div>
+</header>
 
-  <!-- ОСНОВНОЙ БЛОК -->
-  <main class="main-wrap">
+<main class="main-wrap">
 
-    <h2 class="section-title">Раздел 1. Алгоритмы обработки массивов</h2>
+  <!-- ВВЕДЕНИЕ (§ 1–2) -->
+  <section class="chapter-block">
+    <h2 class="section-title">Введение. Алгоритмы и языки программирования</h2>
+    <p class="chapter-sub">Базовые понятия теории алгоритмов и полное повторение синтаксиса PascalABC.NET (§ 1–2 учебника 10 класса)</p>
 
-    <section class="lessons-grid">
-
-      <!-- Практическое занятие №2 -->
-      <a href="res/pascal/2/4.html" class="lesson-card" target="_blank">
-        <div class="lesson-bg" style="background-image: url('images/37417cdf5fca92424bfabc083a357bcee3bca8a34f9f72def8dc590db57d1e0d9a23559313a672e102b34318b0aa59aa3618ac804b4ac18766124d_1280.jpg');"></div>
+    <div class="lessons-grid">
+      <a href="res/pascal/p1/p1.html" class="lesson-card">
+        <div class="lesson-bg" style="background-image: url('images/895ccc05cf28558f641853222529d400b1c1c8949816f3a61f5d0a9defc9f5c6aa6475b5d0bc111e5bb526dde7b4e0ea329f18c72a50e445388baa_1280.jpg');"></div>
         <div class="lesson-overlay"></div>
         <div class="lesson-body">
-          <p class="lesson-desc">Алгоритм и его свойства. Среда программирования. Структура программы, загрузка и сохранение программы. Символьные и строковые величины.</p>
+          <span class="lesson-num">Параграф 1</span>
+          <h3 class="lesson-card-title">Алгоритм и его свойства</h3>
+          <p class="lesson-desc">Шесть свойств алгоритма, «Решето Эратосфена», машина Тьюринга и машина Поста, задачи об исполнителях.</p>
           <span class="lesson-arrow">Открыть →</span>
         </div>
       </a>
 
-      <!-- Практическое занятие №3 -->
-      <a href="res/pascal/3/3.html" class="lesson-card" target="_blank">
+      <a href="res/pascal/p2/p2.html" class="lesson-card">
+        <div class="lesson-bg" style="background-image: url('images/pg.jpg');"></div>
+        <div class="lesson-overlay"></div>
+        <div class="lesson-body">
+          <span class="lesson-num">Параграф 2</span>
+          <h3 class="lesson-card-title">Языки программирования. PascalABC.NET</h3>
+          <p class="lesson-desc">Компилятор и интерпретатор, парадигмы, типы данных, ветвления if/case, циклы for/while, функции и GraphABC.</p>
+          <span class="lesson-arrow">Открыть →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 1 (§ 3–7) -->
+  <section class="chapter-block">
+    <h2 class="section-title">Глава 1. Алгоритмы обработки массивов</h2>
+    <p class="chapter-sub">Одномерные массивы в PascalABC.NET: от описания и ввода до поиска, экстремумов, графики и преобразований (§ 3–7)</p>
+
+    <div class="lessons-grid">
+      <a href="res/pascal/p3/p3.html" class="lesson-card">
         <div class="lesson-bg" style="background-image: url('images/b105c1babd5a1eda7246bfab04c35f9f25dbec16d33362694af2deab06647beb1aeee0737bcb8f8838e5bcb505268660dcfd7707a4f81525398604_1280.jpg');"></div>
         <div class="lesson-overlay"></div>
         <div class="lesson-body">
-          <p class="lesson-desc">Выполнение практических заданий: структурированный тип данных — массив. Работа с одномерными числовыми массивами: описание, ввод и вывод элементов.</p>
+          <span class="lesson-num">Параграф 3</span>
+          <h3 class="lesson-card-title">Структурированный тип данных массив</h3>
+          <p class="lesson-desc">Описание одномерных и двумерных массивов, индексы, 4 способа заполнения, вывод на экран и окружности в GraphABC.</p>
           <span class="lesson-arrow">Открыть →</span>
         </div>
       </a>
 
-      <!-- Практическое занятие №4 -->
-      <a href="res/pascal/4/4.html" class="lesson-card" target="_blank">
+      <a href="res/pascal/p4/p4.html" class="lesson-card">
         <div class="lesson-bg" style="background-image: url('images/e4bc7e23479d15cf9ebcd668b4ad07749bc0b6b0a0f8c7b8004218c3f6a498c384c830cb3668f0fe18b1027430d20bc7d4526a48209b344093c315_1280.jpg');"></div>
         <div class="lesson-overlay"></div>
         <div class="lesson-body">
-          <p class="lesson-desc">Поиск элементов с заданными свойствами, выполнение арифметических действий над элементами массива. Защита от воздействия на информацию.</p>
+          <span class="lesson-num">Параграф 4</span>
+          <h3 class="lesson-card-title">Арифметические действия в массивах</h3>
+          <p class="lesson-desc">Сумма, произведение и среднее арифметическое элементов, парные массивы и круговая диаграмма Pie в GraphABC.</p>
           <span class="lesson-arrow">Открыть →</span>
         </div>
       </a>
 
-    </section>
+      <a href="res/pascal/p5/p5.html" class="lesson-card">
+        <div class="lesson-bg" style="background-image: url('images/37417cdf5fca92424bfabc083a357bcee3bca8a34f9f72def8dc590db57d1e0d9a23559313a672e102b34318b0aa59aa3618ac804b4ac18766124d_1280.jpg');"></div>
+        <div class="lesson-overlay"></div>
+        <div class="lesson-body">
+          <span class="lesson-num">Параграф 5</span>
+          <h3 class="lesson-card-title">Поиск элементов с заданными свойствами</h3>
+          <p class="lesson-desc">Линейный поиск с флагом, поиск индекса через while, ускоренный поиск с барьером, счётчик и точки в круге.</p>
+          <span class="lesson-arrow">Открыть →</span>
+        </div>
+      </a>
 
-  </main>
+      <a href="res/pascal/p6/p6.html" class="lesson-card">
+        <div class="lesson-bg" style="background-image: url('images/282fb31703a71d957de66c3100a571bfa82e28e0c0ab5ebac5695924c1a4d89f279ae1cf6311df381b53b61c51260def5f4798c1f16eb1d6968b83_12801.jpg');"></div>
+        <div class="lesson-overlay"></div>
+        <div class="lesson-body">
+          <span class="lesson-num">Параграф 6</span>
+          <h3 class="lesson-card-title">Максимальный и минимальный элементы</h3>
+          <p class="lesson-desc">Поиск значений и индексов экстремумов, самое короткое и длинное слово, построение гистограммы в GraphABC.</p>
+          <span class="lesson-arrow">Открыть →</span>
+        </div>
+      </a>
 
-  <!-- ПОДВАЛ -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-teacher">Преподаватель: Горчакова О.А.</p>
-      <div class="social-row">
-        <a href="https://t.me/ggaekinf" target="_blank" aria-label="Telegram"><img src="images/telegram2.png" alt="Telegram"></a>
-        <a href="http://ggaek.by/" target="_blank" aria-label="Сайт"><img src="images/web-site.png" alt="Сайт"></a>
-        <a href="https://vk.com/ggaek" target="_blank" aria-label="VK"><img src="images/vk.png" alt="VK"></a>
-        <a href="https://www.youtube.com/channel/UCNA-QnvmnJsInabmmoxA-BQ" target="_blank" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube"></a>
-        <a href="https://www.instagram.com/ggaek_gomel/" target="_blank" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram"></a>
-      </div>
+      <a href="res/pascal/p7/p7.html" class="lesson-card">
+        <div class="lesson-bg" style="background-image: url('images/f1b6cb87015674d5bd00f30d2c9dd482b02d8846347addad71c6d5840bf0bdc9387d4eff5b1479cacfce76c6ae9c1a529e2a8f751ac08028c9f102_1280.jpg');"></div>
+        <div class="lesson-overlay"></div>
+        <div class="lesson-body">
+          <span class="lesson-num">Параграф 7</span>
+          <h3 class="lesson-card-title">Преобразование элементов массива</h3>
+          <p class="lesson-desc">Изменение элементов по условию, обмен через буфер и swap, реверс, циклический сдвиг, удаление и вставка.</p>
+          <span class="lesson-arrow">Открыть →</span>
+        </div>
+      </a>
     </div>
-  </footer>
+  </section>
 
+  <!-- СПРАВОЧНИКИ В КАРТИНКАХ -->
+  <section class="chapter-block">
+    <h2 class="section-title">Карманные справочники по PascalABC.NET и массивам</h2>
+    <p class="chapter-sub">Нажмите на любую карточку-шпаргалку, чтобы открыть её в полном размере прямо на экране</p>
+
+    <div class="cards-showcase">
+      <a class="showcase-item" href="res/cards/pabc/card_00.jpg">
+        <img src="res/cards/pabc/card_00.jpg" alt="Обложка справочника PascalABC.NET" class="js-lightbox">
+        <span>Справочник PascalABC.NET</span>
+      </a>
+      <a class="showcase-item" href="res/cards/pabc/card_03.jpg">
+        <img src="res/cards/pabc/card_03.jpg" alt="Развилки if..then..else" class="js-lightbox">
+        <span>Условия if..then..else</span>
+      </a>
+      <a class="showcase-item" href="res/cards/pabc/card_05.jpg">
+        <img src="res/cards/pabc/card_05.jpg" alt="Циклы for и while" class="js-lightbox">
+        <span>Циклы for и while</span>
+      </a>
+      <a class="showcase-item" href="res/cards/pabc/card_11.jpg">
+        <img src="res/cards/pabc/card_11.jpg" alt="Математика div и mod" class="js-lightbox">
+        <span>div, mod и математика</span>
+      </a>
+      <a class="showcase-item" href="res/cards/pabc/card_12.jpg">
+        <img src="res/cards/pabc/card_12.jpg" alt="Графика GraphABC" class="js-lightbox">
+        <span>Модуль GraphABC</span>
+      </a>
+      <a class="showcase-item" href="res/cards/arrays/card_00.jpg">
+        <img src="res/cards/arrays/card_00.jpg" alt="Справочник Массивы 10 класс" class="js-lightbox">
+        <span>Справочник «Массивы» (10 кл.)</span>
+      </a>
+      <a class="showcase-item" href="res/cards/arrays/card_12.jpg">
+        <img src="res/cards/arrays/card_12.jpg" alt="Массивы и графика" class="js-lightbox">
+        <span>Массивы и графика</span>
+      </a>
+      <a class="showcase-item" href="res/cards/arrays/card_13.jpg">
+        <img src="res/cards/arrays/card_13.jpg" alt="Мини-чек-лист по массивам" class="js-lightbox">
+        <span>Итоговый мини-чек-лист</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="images/vk.png" alt="VK"></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="images/telegram2.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
 </body>
 </html>

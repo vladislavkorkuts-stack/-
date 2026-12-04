@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§ 4. Выполнение арифметических действий над элементами массива — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
+</head>
+<body class="u-body">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Глава 1 · Алгоритмы обработки массивов</h1>
+      </div>
+    </a>
+    <a href="../../../Pascal.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../Pascal.html">Введение и Алгоритмы (Pascal)</a>
+    <span>/</span>
+    <span class="current">§ 4. Арифметические действия над элементами массива</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">§ 4. Выполнение арифметических действий над элементами массива</h2>
+    <div class="task-meta">
+      <span class="meta-item">Глава 1 · 10 класс</span>
+      <span class="meta-item">Сумма · Произведение · Среднее</span>
+      <span class="meta-item">Круговая диаграмма Pie (GraphABC)</span>
+      <span class="meta-item">Стр. 31–36 учебника</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#goal">Цель занятия</a></li>
+      <li><a href="#theory">Теоретические сведения и шпаргалки</a></li>
+      <li><a href="#examples">Примеры из книги (разбор программ)</a></li>
+      <li><a href="#practice">Практическая работа на уроке (3 задания + 1 дополнительное)</a></li>
+      <li><a href="#homework">Домашнее задание (2 задания)</a></li>
+      <li><a href="#questions">Контрольные вопросы и видеоразбор</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. ЦЕЛЬ -->
+  <section id="goal" class="task-section">
+    <h3 class="section-h">1. Цель занятия</h3>
+    <p>Научиться вычислять <strong>сумму</strong>, <strong>произведение</strong> и <strong>среднее арифметическое</strong> элементов массива (как всех элементов, так и удовлетворяющих условию), освоить одновременную обработку двух связанных массивов (количество и цена, очки команд по периодам), использование массивов-констант и построение <strong>круговой диаграммы</strong> процедурой <code>Pie</code> в модуле <code>GraphABC</code>.</p>
+  </section>
+
+  <!-- 2. ТЕОРИЯ -->
+  <section id="theory" class="task-section">
+    <h3 class="section-h">2. Теоретические сведения</h3>
+
+    <h4 class="sub-h">4.1–4.2. Накопление суммы, произведения и среднего значения</h4>
+    <p>Над отдельным элементом массива <code>a[i]</code> допустимы те же арифметические операции, что и над обычной переменной базового типа (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, а для <code>integer</code> также <code>div</code> и <code>mod</code>).</p>
+    <ul class="task-list">
+      <li><strong>Сумма элементов:</strong> перед циклом обнуляем накопитель <code>S := 0;</code>, а в теле цикла прибавляем очередной элемент: <code>S := S + a[i];</code>.</li>
+      <li><strong>Произведение элементов:</strong> перед циклом присваиваем единицу <code>P := 1;</code>, а в теле цикла умножаем: <code>P := P * a[i];</code>.</li>
+      <li><strong>Среднее арифметическое:</strong> после цикла делим накопленную сумму на количество просуммированных элементов: <code>Sr := S / n;</code> (переменная <code>Sr</code> обязательно типа <code>real</code>!).</li>
+    </ul>
+
+    <div class="note">
+      <strong>Опасность переполнения!</strong> Произведение элементов очень быстро растёт: тип <code>integer</code> вмещает числа примерно до <code>2 · 10⁹</code>. Для произведения 10–20 чисел используйте <code>int64</code> или вещественный тип <code>real</code>! И никогда не ставьте <code>P := 0</code> перед циклом — иначе произведение навсегда останется нулём.
+    </div>
+
+    <h4 class="sub-h">4.3–4.4. Обработка двух массивов и круговая диаграмма Pie</h4>
+    <p>Часто один и тот же объект описывается парой массивов с общим индексом <code>i</code> — например, <code>Kol[i]</code> (количество товара <code>i</code>-го вида на складе) и <code>Cen[i]</code> (цена единицы товара). Тогда общая стоимость всех товаров находится в одном цикле: <code>Sum := Sum + Kol[i] * Cen[i];</code>.</p>
+    <p>Для наглядного представления долей элементов массива в общей сумме <code>S</code> строят <strong>круговую диаграмму</strong> в <code>GraphABC</code> с помощью процедуры <code>Pie(x, y, r, u0, u1)</code>, где градусная мера сектора <code>i</code>-го элемента равна <code>round(A[i] * 360 / S)</code>.</p>
+
+    <h4 class="sub-h">Шпаргалки и иллюстрации из учебника</h4>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="../../cards/arrays/card_04.jpg">
+        <img src="../../cards/arrays/card_04.jpg" alt="4. Арифметика в массивах" class="js-lightbox">
+        <span>Справочник: 4. Арифметика в массивах</span>
+      </a>
+      <a class="showcase-item" href="../../cards/arrays/card_05.jpg">
+        <img src="../../cards/arrays/card_05.jpg" alt="5. Когда массивов два (склад)" class="js-lightbox">
+        <span>Справочник: 5. Когда массивов два</span>
+      </a>
+      <a class="showcase-item" href="img/ex_4_4_5_sklad_prime.jpg">
+        <img src="img/ex_4_4_5_sklad_prime.jpg" alt="Примеры 4.4–4.5: склад и проверка простоты через массив-константу" class="js-lightbox">
+        <span>Учебник (стр. 33): Примеры 4.4 (склад) и 4.5* (простое число)</span>
+      </a>
+      <a class="showcase-item" href="img/ex_4_6_pie_code.jpg">
+        <img src="img/ex_4_6_pie_code.jpg" alt="Пример 4.6: круговая диаграмма в GraphABC (стр. 34)" class="js-lightbox">
+        <span>Учебник (стр. 34): Пример 4.6 — круговая диаграмма</span>
+      </a>
+      <a class="showcase-item" href="img/ex_4_6_pie_sectors.jpg">
+        <img src="img/ex_4_6_pie_sectors.jpg" alt="Расчёт углов секторов и массив цветовых констант (стр. 35)" class="js-lightbox">
+        <span>Учебник (стр. 35): углы секторов и палитра цветов</span>
+      </a>
+      <a class="showcase-item" href="../4/img/6.png">
+        <img src="../4/img/6.png" alt="Сумма положительных элементов массива" class="js-lightbox">
+        <span>Пример: сумма только положительных элементов</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ПРИМЕРЫ ИЗ КНИГИ -->
+  <section id="examples" class="task-section">
+    <h3 class="section-h">3. Примеры из книги (разбор программ)</h3>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 4.3 (стр. 32)</span>
+        <span class="example-title">Средний балл учащихся класса по результатам контрольной работы</span>
+      </div>
+      <pre class="code-block"><code>program Primer4_3;
+var
+  otm: array[1..35] of integer;
+  n, s: integer;
+  sr: real;
+begin
+  write('Количество учащихся в классе n = ');
+  readln(n);
+  s := 0;
+  writeln('Отметки учащихся:');
+  for var i := 1 to n do
+  begin
+    otm[i] := random(1, 10); // отметки по 10-балльной шкале
+    write(otm[i]:3);
+    s := s + otm[i];
+  end;
+  writeln;
+  sr := s / n;
+  writeln('Средний балл класса = ', sr:0:2);
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 4.4 (стр. 32–33)</span>
+        <span class="example-title">Два массива: суммарная стоимость всех товаров на складе</span>
+      </div>
+      <pre class="code-block"><code>program Primer4_4;
+var
+  Kol: array[1..50] of integer;
+  Cen: array[1..50] of real;
+  n: integer;
+  Sum: real;
+begin
+  write('Количество видов товара n = ');
+  readln(n);
+  Sum := 0;
+  for var i := 1 to n do
+  begin
+    write('Товар ', i, ': введите количество и цену -> ');
+    readln(Kol[i], Cen[i]);
+    Sum := Sum + Kol[i] * Cen[i];
+  end;
+  writeln('Общая стоимость товаров на складе: ', Sum:0:2, ' руб.');
+end.</code></pre>
+    </div>
+
+    <div class="example-card">
+      <div class="example-head">
+        <span class="example-badge">Пример 4.6 (стр. 34–35)</span>
+        <span class="example-title">Построение круговой диаграммы в GraphABC</span>
+      </div>
+      <pre class="code-block"><code>uses GraphABC;
+const
+  d_color: array[1..10] of Color = (clRed, clOrange, clYellow,
+    clLightGreen, clGreen, clTeal, clBlue, clDarkViolet, clMagenta, clPink);
+var
+  A: array[1..10] of integer;
+  n, s, u0, u1: integer;
+begin
+  SetWindowSize(480, 420);
+  write('Количество секторов n (до 10) = ');
+  readln(n);
+  s := 0;
+  writeln('Элементы массива:');
+  for var i := 1 to n do
+  begin
+    read(A[i]);
+    s := s + A[i];
+  end;
+  u0 := 0;
+  for var i := 1 to n do
+  begin
+    u1 := u0 + round(A[i] * 360 / s);
+    if i = n then u1 := 360; // чтобы замкнуть круг без зазора округления
+    SetBrushColor(d_color[i]);
+    Pie(240, 230, 120, u0, u1);
+    u0 := u1;
+  end;
+end.</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. ПРАКТИКА НА УРОКЕ -->
+  <section id="practice" class="task-section">
+    <h3 class="section-h">4. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Трассировка + модификация Примера 4.2 (упр. 1–2, стр. 35)</span>
+      <p><strong>1) Устно/в тетради:</strong> Для массива из 5 элементов <code>2, 5, 1, 3, 4</code> определите сумму <code>S</code>, произведение <code>P</code> и среднее арифметическое <code>Sr</code>.</p>
+      <p><strong>2) На компьютере:</strong> Напишите программу, которая генерирует массив из <code>12</code> случайных целых чисел на отрезке <code>[-30; 30]</code>, выводит его и вычисляет отдельно: <strong>сумму положительных элементов</strong> и <strong>произведение ненулевых элементов с чётными индексами</strong> (<code>a[2], a[4], …</code>).</p>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Два массива: спортивный матч</span>
+      <p><strong>Хоккейный матч «Динамо» — «Локомотив»:</strong> В двух целочисленных массивах <code>Dinamo[1..3]</code> и <code>Lokom[1..3]</code> хранятся количества заброшенных шайб каждой командой в 1-м, 2-м и 3-м периодах матча (вводятся с клавиатуры или генерируются <code>random(0, 5)</code>).</p>
+      <p>Составьте программу, которая выводит счёт каждого периода, подсчитывает итоговый счёт матча и выводит название победившей команды (либо сообщение <code>«Ничья — назначается овертайм!»</code>).</p>
+      <div class="task-gallery">
+        <a class="gallery-item" href="../4/img/1.png">
+          <img src="../4/img/1.png" alt="Образец вывода счёта матча" class="js-lightbox">
+          <span>Образец вывода матча</span>
+        </a>
+        <a class="gallery-item" href="../4/img/8.png">
+          <img src="../4/img/8.png" alt="Таблица расхода топлива моделей авто" class="js-lightbox">
+          <span>Пример таблицы расчётов</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Переписать и изменить Пример 4.6 (упр. 7, стр. 36)</span>
+      <p><strong>Круговая диаграмма расходов семьи или распределения времени дня:</strong> Наберите программу из <strong>Примера 4.6</strong> учебника и проверьте её на наборе <code>50, 80, 75, 90, 65</code> (сумма 360). Затем <strong>измените программу</strong> так, чтобы:</p>
+      <ul class="task-list">
+        <li>центр и радиус диаграммы автоматически подстраивались под размеры графического окна (используйте функции <code>WindowWidth div 2</code>, <code>WindowHeight div 2</code>);</li>
+        <li>сбоку от круга рисовалась <strong>легенда диаграммы</strong> (маленькие цветные квадратики <code>Rectangle</code> с подписями значений каждого элемента и его доли в процентах <code>A[i] * 100 / s</code>).</li>
+      </ul>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Раздел 4.3* учебника (Пример 4.5*, стр. 33)</span>
+      <p><strong>Проверка простоты числа с помощью массива-константы простых делителей:</strong> Дано натуральное число <code>x</code> (<code>2 ≤ x ≤ 1000</code>). Задайте в разделе <code>const</code> массив всех 11 простых чисел, не превосходящих <code>√1000 ≈ 31</code>: <code>p: array[1..11] of integer = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31);</code>. Проверьте, делится ли <code>x</code> хотя бы на одно число из массива <code>p</code> (меньшее самого <code>x</code>), и выведите не только ответ («Простое» / «Составное»), но и все найденные простые делители из этого списка!</p>
+    </div>
+  </section>
+
+  <!-- 5. ДОМАШНЕЕ ЗАДАНИЕ -->
+  <section id="homework" class="task-section">
+    <h3 class="section-h">5. Домашнее задание</h3>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 1</span>
+      <span class="task-type-tag">Модификация табличной задачи (по образцу Primer7_4)</span>
+      <p>Изучите § 4 учебника (стр. 31–36). В константном массиве <code>A: array[1..8] of real = (7.4, 7.0, 6.8, 5.9, 6.4, 9.1, 7.6, 8.2)</code> задан расход топлива (л на 100 км) восьми моделей автомобилей. После модернизации двигателя расход каждой модели снизился на <code>12%</code>. Напишите программу, которая формирует новый массив <code>B</code>, выводит сравнительную таблицу «Модель — Старый расход — Новый расход» и считает средний расход по автопарку до и после модернизации.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание 2</span>
+      <span class="task-type-tag">Упражнение 5 (стр. 36 учебника)</span>
+      <p>В массиве хранятся среднесуточные температуры воздуха за 14 дней марта (сгенерируйте вещественные или целые числа на отрезке <code>[-10; 15]</code>). Вычислите среднюю температуру за первую неделю (элементы <code>1..7</code>) и за вторую неделю (элементы <code>8..14</code>) и определите, какая из двух недель оказалась теплее и на сколько градусов.</p>
+    </div>
+  </section>
+
+  <!-- 6. ВОПРОСЫ И ВИДЕО -->
+  <section id="questions" class="task-section">
+    <h3 class="section-h">6. Контрольные вопросы и видеоразбор</h3>
+
+    <ol class="task-list">
+      <li>Почему перед циклом накопления суммы ставят <code>S := 0</code>, а перед накоплением произведения — <code>P := 1</code>?</li>
+      <li>Какой тип данных следует выбрать для переменной среднего арифметического, даже если сам массив состоит из целых чисел?</li>
+      <li>Почему при вычислении произведения большого числа элементов может возникнуть ошибка переполнения и как её избежать?</li>
+      <li>По какой формуле вычисляется угловая величина сектора в градусах при построении круговой диаграммы?</li>
+    </ol>
+
+    <h4 class="sub-h">Видеоразбор к уроку (локальное видео + YouTube)</h4>
+    <video class="local-video" controls preload="metadata">
+      <source src="../4/vid.mp4" type="video/mp4">
+      Ваш браузер не поддерживает встроенное видео. <a href="../4/vid.mp4">Скачать видеоурок (.mp4)</a>
+    </video>
+
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D1%81%D1%83%D0%BC%D0%BC%D0%B0+%D0%B8+%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2+%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0+PascalABC" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · Видеоурок</span>
+        <strong>Сумма, произведение и среднее арифметическое в массивах</strong>
+        <span>Разбор типовых задач § 4 информатики 10 класса</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/results?search_query=%D0%BA%D1%80%D1%83%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F+%D0%B4%D0%B8%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0+Pie+GraphABC+PascalABC.NET" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube · GraphABC</span>
+        <strong>Построение круговой диаграммы Pie в PascalABC.NET</strong>
+        <span>Пошаговое объяснение углов секторов и цветовых констант</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="../p3/p3.html" class="nav-btn">← § 3. Тип данных массив</a>
+    <a href="../../../Pascal.html" class="nav-btn nav-btn--center">К списку тем</a>
+    <a href="../p5/p5.html" class="nav-btn">§ 5. Поиск элементов в массиве →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="../../../!Index/images/vk.png" alt=""></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../!Index/images/telegram2.png" alt=""></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../!Index/images/instagram.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../!Index/images/youtube.png" alt=""></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) {
+        e.preventDefault();
+        const im = link.querySelector('img');
+        openBox(link.getAttribute('href'), im ? im.alt : '');
+        return;
+      }
+      const img = e.target.closest('.js-lightbox');
+      if (img) {
+        e.preventDefault();
+        openBox(img.src, img.alt);
+      }
+    });
+
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+    }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
+</body>
+</html>
