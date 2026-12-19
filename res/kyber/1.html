@@ -1,254 +1,175 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Language" content="ru">
-    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
-    <title>Задания 1 курс</title>
-    <link href="../res/tabl_tema.css" rel='stylesheet' type='text/css'>
-    <style>
-        /* описание таблицы  */
-        body {
-            background-color: #26AEE7;
-        }
-
-        table {
-            border-color: #a19c8d88;
-        }
-
-        th {
-            border-color: #6e2216;
-        }
-
-        td {
-            border-color: #6e2216;
-        }
-
-        /* Общие стили курса*/
-        body {
-            background-color: #494d4e;
-            font-size: 14pt;
-            font-family: "Verdana", "Times New Roman";
-            text-align: justify;
-        }
-
-        p {
-            margin-bottom: 1pt;
-            margin-top: 1pt;
-        }
-
-        table {
-            background:linear-gradient(to top, #c0c0c0, #ffffff);
-            width: 90%;
-            margin-bottom: 5pt;
-            margin-top: 18pt;
-            box-shadow: 0 0 10px rgba(255, 4, 4, 0.5); /* Параметры тени */
-            padding: 100px;
-
-            /* border-style: normal; */
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #fff #380d05 #380d05 #fff;
-            border-width: 0px 0px 0px 0px;
-
-            font-size: 14pt;
-        }
-
-        td {
-            padding: 12pt 12pt 0pt;
-        }
-
-        table table,
-        table div {
-            background-color: #EEC;
-            width: 80%;
-            margin: 22pt 10pt;
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #644;
-            border-width: 5px;
-        }
-
-        img {
-            margin: 6pt 0pt 0pt 24pt;
-        }
-
-        pre {
-            font-family: "Tahoma", "Arial Narrow", "Arial Unicode MS", "Arial";
-            margin-left: 72pt;
-        }
-
-        /* Особености оформления общей шапки и подвала страниц */
-        DIV.Shapka {
-            background-color: #EEE;
-            margin: 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        DIV.Podval {
-            background-color: #EEE;
-            margin: 22pt 0pt 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        table.Shapka {
-            background-color: #EEE;
-            width: 100%;
-            margin: 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        table.Podval {
-            background-color: #EEE;
-            width: 100%;
-            margin: 22pt 0pt 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        p.Zag {
-            font-size: 22pt;
-            font-weight: bold;
-            margin-bottom: 0pt;
-        }
-
-        /* --Конец описания: Особености оформления общей шапки и подвала страниц -- */
-
-        /* Заголовки */
-        table h1 {
-            font-size: 26pt;
-            font-weight: bold;
-            color: black;
-            text-align: center;
-        }
-
-        table h2 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #00C;
-        }
-
-        /* таблица без границ внутри текста */
-        table table {
-            border-style: none;
-            margin: 0pt;
-        }
-
-        /* Выделяем термены вроде Файл-Новый... */
-        .Term {
-            font-weight: bold;
-            font-family: "Arial";
-            font-size: 130%;
-            letter-spacing: -0.03ex;
-        }
-
-        /* абзацы с отступом */
-        p.Dop1 {
-            margin-left: 24pt;
-        }
-
-        /* абзацы с двойным отступом */
-        p.Dop2 {
-            margin-left: 48pt;
-        }
-
-        /* Программирование: */
-        /* Служебные слова */
-        .SlSlovo {
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #F00;
-        }
-
-        /* Комментарии */
-        .Comm {
-            color: #484;
-            font-style: italic;
-        }
-        a{
-            color: rgb(66, 14, 49) ;
-        }
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кибербезопасность и лицензирование ПО — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../Pascal.css">
 </head>
+<body class="u-body">
 
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../!Index/index.html" class="header-brand">
+      <img src="../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Компьютер и Интернет · 10 класс</h1>
+      </div>
+    </a>
+    <a href="../../internet.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
 
-<body>
-    <!-- Стандартная шапка страницы -->
-    <div class='Shapka'>
-        <p class='Zag'>Задания для 1 курса. Практическое занятие №9</p>
+<main class="main-wrap task-page">
 
+  <nav class="breadcrumbs">
+    <a href="../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../internet.html">Компьютер и Интернет</a>
+    <span>/</span>
+    <span class="current">Кибербезопасность и лицензирование ПО</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">Кибербезопасность, киберустойчивость и лицензирование программного обеспечения</h2>
+    <div class="task-meta">
+      <span class="meta-item">Схемы лицензирования ПО</span>
+      <span class="meta-item">Авторское право</span>
+      <span class="meta-item">Информационная безопасность РБ</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#theory">Схемы и виды лицензирования программного обеспечения</a></li>
+      <li><a href="#law">Законодательство Республики Беларусь и учебное видео</a></li>
+      <li><a href="#practice">Практическое задание и проверочный тест</a></li>
+    </ol>
+  </nav>
+
+  <section id="theory" class="task-section">
+    <h3 class="section-h">1. Схемы и виды лицензирования ПО</h3>
+    <p>Приобретение программного продукта означает приобретение <strong>лицензии (права на использование)</strong> на условиях лицензионного соглашения конечного пользователя (<strong>EULA</strong> — End User License Agreement).</p>
+
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr><th>Схема / вид лицензии</th><th>Особенности использования</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>OEM (Original Equipment Manufacturer)</strong></td><td>Предустановленное ПО, поставляемое вместе с новым компьютером или ноутбуком и привязанное к этому устройству.</td></tr>
+          <tr><td><strong>FPP (Full Package Product)</strong></td><td>Коробочная версия для розничных покупателей и малого офиса (правило «1 коробка — 1 ПК»).</td></tr>
+          <tr><td><strong>Volume Licensing</strong></td><td>Корпоративная именная лицензия для организаций на большое число рабочих мест со скидкой за объём.</td></tr>
+          <tr><td><strong>Subscription (Подписка)</strong></td><td>Регулярная (ежегодная/ежемесячная) оплата права пользования актуальной версией ПО, включая академические программы для школ и вузов.</td></tr>
+          <tr><td><strong>Свободное ПО / Open Source (GNU GPL, BSD)</strong></td><td>Распространяется с открытым исходным кодом и правом изучения и модификации (при GNU GPL производные продукты также наследуют лицензию GPL).</td></tr>
+          <tr><td><strong>Freeware / Adware</strong></td><td>Бесплатное ПО для использования (с закрытым кодом либо со встроенным рекламным блоком).</td></tr>
+          <tr><td><strong>Shareware / Trial / Demoware</strong></td><td>Условно-бесплатное ПО с ограничением по сроку действия (Trial), функциям или сохранению результата (Demoware) до покупки полной версии.</td></tr>
+        </tbody>
+      </table>
     </div>
 
+    <div class="task-gallery">
+      <a class="gallery-item" href="img/2.png"><img src="img/2.png" alt="Схемы поставок и лицензирования ПО" class="js-lightbox"><span>Схемы поставок и лицензирования ПО</span></a>
+      <a class="gallery-item" href="img/1.png"><img src="img/1.png" alt="Классификация лицензий ПО" class="js-lightbox"><span>Классификация программ по правовому статусу</span></a>
+    </div>
+  </section>
 
-    <table align="center">
-        <tr>
-            <td>
-                <h1>Кибербезопасность, киберустойчивость.</h1>
-                <ul>
-                <li>Приобретение программного продукта - это приобретение лицензии (права) на его использование. Для каждой используемой программы необходима лицензия. 100 Когда пользователь приобретает ПО, то, в отличие от других товаров, он не обладает неограниченными полномочиями по его дальнейшему владению, использованию и распоряжению.</li>
-                &nbsp;
-                <li> Схемы лицензирования программного обеспечения:
-                    </li>
-                    &nbsp;
-                    <li>&nbsp;&nbsp;&nbsp; 1. OEM. Предустановленное программное обеспечение. Original Equipment Manufacturer - наиболее дешевый вариант приобретения лицензии. Программное обеспечение должны быть куплено в составе компьютера или сервера и может быть использовано только совместно с ним.<br>
-                        &nbsp;&nbsp;&nbsp; 2. Full Package Product (FPP). Коробочные продукты, пакетное лицензирование. Применяется частными лицами или малым бизнесом (до 5 персональных компьютеров). Правило лицензирования: 1 компьютер - 1 коробка. Коробочные и ОЕМ-лицензии содержат «Лицензионное Соглашение Конечного Пользователя» (EULA - End User License Agreement), где фиксируются условия лицензии. Оно может поставляться в бумажном или в электронном виде с дистрибутивом программы. Устанавливая программу на устройство, пользователь автоматически соглашается с условиями EULA.<br>
-                        &nbsp;&nbsp;&nbsp; 3. Volume Licensing. Корпоративные лицензии. Для компаний, которым необходимо приобрести большое количество лицензий, допускается приобрести одну именную лицензию (документ, в котором содержится информация о заказе: покупатель, перечень программного обеспечения, ключи для инсталляции ПО). Компания может получить скидки за объем заказа, расширенную техническую поддержку и т.п.<br> <img src="img/2.png" alt=""> <br>
-                        &nbsp;&nbsp;&nbsp; 4. Subscription. Подписка. Оплачиваются ежегодные платежи, при этом каждый год можно менять количество лицензий на различные продукты. Преимуществом подписки являются низкие единовременные затраты. Почти у всех производителей программного обеспечения есть специальные цены для лицензирования государственных и образовательных учреждений. Целью таких акций является привлечение будущих клиентов из числа нынешних учащихся. Примером является программа университетской подписки Microsoft  Developer Network Academic Alliance (MSDN AA), в рамках которой предоставляется бесплатное ПО преподавателям и студентам. Программное обеспечение, полученное в рамках подписки MSDN Academic Alliance, может быть использовано только в некоммерческих - научно-исследовательских и учебных целях. Программное обеспечение может распространяться на условии открытого кода (OpenWare), или же без такого условия. При распространении ПО на условиях открытого кода правообладатель передает пользователю также исходные коды программы. Пользователю может предоставляться право модифицировать исходные тексты в целях их переработки и совершенствования. Последующее использование полученных в результате такой переработки программных продуктов различается в зависимости от вида лицензии.<br> <img src="img/1.png" alt="" width="50%" height="50%"> <br>
-                        &nbsp;&nbsp;&nbsp; Условие OpenWare не означает бесплатности ПО. Наиболее распространенные группы типовых лицензий на передачу программного обеспечения с открытым кодом: 1) GNU GPL (General Public License) все программные продукты, полученные в результате переработки или модернизации распространяемого на таких условиях программного кода, также могут распространяться далее только на условиях GNU GPL. 2) FreeBSD (лицензия университета Беркли) программные продукты, полученные в результате переработки предоставленного программного кода, могут распространяться на любых условиях, в том числе и на возмездной основе. Лицензии на распространение ПО, не содержащие условия об открытости исходных кодов, более разнообразны, однако практически во всех таких лицензиях содержится запрет на любую модификацию программного кода.<br> 
-                        &nbsp;&nbsp;&nbsp;Виды лицензирования можно также различать по условию возмездности:<br> 
-                        &nbsp;&nbsp;&nbsp; 1. Бесплатное программное обеспечение (FreeWare). Разновидности бесплатного ПО: Free (бесплатное использование и распространение с запретом на внесение изменений в код), Free GPL (с возможностью изменения кода), Adware (бесплатная программа с дополнительными компонентами, например, с рекламой).<br> 
-                        &nbsp;&nbsp;&nbsp; 2. Условно-бесплатное ПО: пользователь получает возможность бесплатно использовать программу в течение ограниченного времени (Trial) или предоставляется функционально ограниченная версия программы (Shareware). Еще один вариант Demoware – демоверсия (ПО не имеет функциональных и временных ограничений, но ограничения накладываются на результат, например, его нельзя сохранять; ограничения снимаются при оплате ПО). <br> 
-                        &nbsp;&nbsp;&nbsp; 3. Коммерческое ПО: пользователь должен оплатить программный продукт, причем ему предоставляется значительно больший объем гарантий и обязательств правообладателя, чем в лицензиях на бесплатные или условно-бесплатные программы.  <br> 
-                        &nbsp;&nbsp;&nbsp; Лицензионные права различаются для разных категорий продуктов<br> 
-                        &nbsp;&nbsp;&nbsp; 1. Персональные операционные системы, настольные приложения, игры, мультимедийные программы лицензируются по принципу одна лицензия на один компьютер. <br> 
-                        &nbsp;&nbsp;&nbsp; 2. Средства разработки лицензируются по принципу одна лицензия для одного физического лица. <br> 
-                        &nbsp;&nbsp;&nbsp; 3. Серверные продукты используют две схемы лицензирования: лицензирование сервер/клиент (серверная лицензия для установки на сервер плюс клиентские лицензии для устройств или пользователей, обращающихся к службам сервера) и лицензирование на процессор (процессорная лицензия для каждого процессора сервера). <br> 
-                        &nbsp;&nbsp;&nbsp; Схемы лицензирования ПО могут существенно различаться у разных производителей. С развитием компьютерного оборудования и программного обеспечения усложняются схемы лицензирования. Наиболее известные компании– разработчики программных средств управления лицензиями: Agilis Software, IBM, IntraWare, Macrovision, SafeNet и др. <br> 
-                        &nbsp;&nbsp;&nbsp; Примеры бесплатного программного обеспечения (FreeWare): аудиоплеер AIMP 3.60 Build 1479, функциональный офисный пакет для устройств на Android WPS Office 6.5.2, видеоредактор для создания и редактирования видеоклипов VSDC 2.3.1 и т.д. Примеры условно-бесплатного ПО: программа для создания PDFдокументов PDF Maker Pilot; программа для генерирования устойчивых к подбору паролей и их защищенного хранения на ПК Password Manager 3.81; программа для записи видео роликов с экрана компьютера LiteCam HD 5.0.0.5 и др.  <br> 
-                        &nbsp;&nbsp;&nbsp; Примеры коммерческого ПО: это практически все наиболее известные и используемые программные продукты - Антивирусное ПО Лаборатории Касперского, офисные пакеты Microsoft Office, операционные системы семейства Windows и т.д.  <br> 
-                        &nbsp;&nbsp;&nbsp; Как следует действовать в Интернете, чтобы избежать нарушения авторских прав?  <br> 
-                        &nbsp;&nbsp;&nbsp; 1. При скачивании контента выясните, разрешается ли его распространять бесплатно. Платный контент можно приобрести, в том числе, в официальных интернет-магазинах.   <br> 
-                        &nbsp;&nbsp;&nbsp; 2. При приобретении контента на дисках и других носителях проверяйте защищенность упаковки, наличие голограмм и информации о производителе и издателе.  <br> 
-                        &nbsp;&nbsp;&nbsp; 3. Прежде чем совершить покупку, узнайте по возможности больше информации об авторах и производителях продукта, об официальных распространителях продукции, о рекомендуемых ценах. Если вам предлагают продукт по цене значительной меньше установленной, то вероятнее всего вы имеете дело с мошенниками, незаконно продающими авторскую продукцию без ведома правообладателя. Не позволяйте вовлечь себя в противоправную деятельность. <br> 
-                        &nbsp;&nbsp;&nbsp; 4. Уважайте труд авторов и не поощряйте преступные действия.<br> 
-             
-                    </li>
-                    &nbsp;
-                    <li><span class="Term">Практическое задание:</span><br>
-                        &nbsp;&nbsp;Найдите в Интернете предложения о скачивании какого-либо программного продукта. Узнайте, разрешено ли бесплатное распространение этого продукта.<br>
-                        <a href="https://belzakon.net/%D0%97%D0%B0%D0%BA%D0%BE%D0%BD%D0%BE%D0%B4%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE/%D0%97%D0%B0%D0%BA%D0%BE%D0%BD_%D0%A0%D0%91/2010/337"><span class="Term" href>Изучить закон Закон Республики Беларусь от 19 июля 2010 г. N 170-З "О государственных секретах"</span></a>
-                    </li>
-                    &nbsp;
-                    <li>
-                        <a href="https://pravo.by/document/?guid=3871&p0=P219s0001" ><span class="Term" href>&nbsp;&nbsp;Изучить ПОСТАНОВЛЕНИЕ СОВЕТА БЕЗОПАСНОСТИ РЕСПУБЛИКИ БЕЛАРУСЬ<br>
-                            18 марта 2019 г. № 1<span class="Term"> О Концепции информационной безопасности Республики Беларусь</span></a>
-                    </li>
-                    &nbsp;
-                    <li>
-                        <a href="https://digital.report/zakonodatelstvo-belarusi-informatsionnaya-bezopasnost/" ><span class="Term" href>&nbsp;&nbsp;Обзор законодательства Республики Беларусь в сфере информационной безопасности</span></a>
-                    </li>
-                    &nbsp;
-                            <p>Ознакомтесь с видео роликом:</p><br>
-                        <video controls="controls" width="50%" height="50%">
-                        <source src="vid%20mp4.mp4" type='video/mp4; avc1.42E01E, mp4a.40.2"'>
-                        <source src="vid%20webm.webm" type='video/webm; codecs="vp8, vorbis"'>
-                        Тег video не поддерживается вашим браузером. 
-                        </video><br>
-                    &nbsp;
-                    <h3>Пройдите тест по вариантам:</h3>
+  <section id="law" class="task-section">
+    <h3 class="section-h">2. Правовые основы информационной безопасности и видеоролик</h3>
+    <p>Чтобы соблюдать авторские права и требования кибербезопасности, скачивайте программы только с официальных сайтов разработчиков, избегайте взломанных сборок («кряков» — главного источника троянов и шифровальщиков) и проверяйте тип лицензии перед установкой.</p>
 
+    <div class="video-grid">
+      <a class="video-card" href="https://pravo.by/document/?guid=3871&p0=P219s0001" target="_blank" rel="noopener">
+        <span class="video-tag">Pravo.by · Документ</span>
+        <strong>Концепция информационной безопасности Республики Беларусь</strong>
+        <span>Постановление Совета Безопасности Республики Беларусь от 18 марта 2019 г. № 1</span>
+      </a>
+      <a class="video-card" href="https://pravo.by/" target="_blank" rel="noopener">
+        <span class="video-tag">Pravo.by · Законодательство</span>
+        <strong>Национальный правовой Интернет-портал Республики Беларусь</strong>
+        <span>Нормативные акты РБ о защите информации, персональных данных и авторском праве</span>
+      </a>
+    </div>
 
-                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc8VbGFbGfgHikXnB06A2QtMd20CDuPjbwQeAvXmo5cj34jCg/viewform?embedded=true" width="600" height="520" frameborder="0" marginheight="0" marginwidth="0">Ответьте на вопросы теста: </iframe>
-                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd8TWNPzUh5KvQHV6LD4I_ZMc_BM81CKLsW0oN3ZZWqmb-5JA/viewform?embedded=true" width="600" height="520" frameborder="0" marginheight="0" marginwidth="0">Ответьте на вопросы теста: </iframe>
-                    
-                </ul>
+    <h4 class="sub-h">Учебный видеоролик по кибербезопасности</h4>
+    <video class="local-video" controls preload="metadata">
+      <source src="vid%20mp4.mp4" type="video/mp4">
+      Ваш браузер не поддерживает воспроизведение встроенного видео.
+    </video>
+  </section>
 
-            </td>
-        </tr>
-    </table>
+  <section id="practice" class="task-section">
+    <h3 class="section-h">3. Практическое задание и тестирование</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание · На уроке</span>
+      <span class="task-type-tag">Анализ лицензионных соглашений реального ПО</span>
+      <p>Выберите по одному программному продукту трёх категорий (офисный пакет, графический редактор, архиватор или антивирус). Найдите их официальные сайты и определите: правообладателя, тип лицензии (Commercial, Shareware/Trial, Freeware, GNU GPL), условия бесплатного использования в школе и дома.</p>
+    </div>
+
+    <div class="forms-grid">
+      <div class="form-embed">
+        <div class="form-embed-head">Проверочный тест · Вариант 1</div>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc8VbGFbGfgHikXnB06A2QtMd20CDuPjbwQeAvXmo5cj34jCg/viewform?embedded=true" title="Тест Кибербезопасность Вариант 1" loading="lazy">Загрузка…</iframe>
+      </div>
+      <div class="form-embed">
+        <div class="form-embed-head">Проверочный тест · Вариант 2</div>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd8TWNPzUh5KvQHV6LD4I_ZMc_BM81CKLsW0oN3ZZWqmb-5JA/viewform?embedded=true" title="Тест Кибербезопасность Вариант 2" loading="lazy">Загрузка…</iframe>
+      </div>
+    </div>
+  </section>
+
+  <nav class="lesson-nav">
+    <a href="../compINTER/15/15.html" class="nav-btn">← Сетевой этикет и защита информации</a>
+    <a href="../../internet.html" class="nav-btn nav-btn--center">Все темы раздела</a>
+    <a href="../../Программисты.html" class="nav-btn">К разделам 10 класса →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="VK"><img src="../../images/vk.png" alt="VK"></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../images/telegram2.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../images/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../images/youtube.png" alt="YouTube"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    function openBox(src, alt) {
+      boxImg.src = src; boxImg.alt = alt || '';
+      box.classList.add('is-open'); document.body.classList.add('lightbox-open');
+    }
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) { e.preventDefault(); const im = link.querySelector('img'); openBox(link.getAttribute('href'), im ? im.alt : ''); return; }
+      const img = e.target.closest('.js-lightbox');
+      if (img) { e.preventDefault(); openBox(img.src, img.alt); }
+    });
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>

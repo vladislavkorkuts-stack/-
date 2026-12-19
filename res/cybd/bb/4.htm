@@ -1,343 +1,200 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<meta http-equiv="Content-Language" content="ru">
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
-<title>Задания 1 курс</title>
-<link href="../res/tabl_tema.css" rel='stylesheet' type='text/css'>
-<style>
-/* описание таблицы  */
-         body {
-            background-color: #26AEE7;
-        }
-
-        table {
-            border-color: #a19c8d88;
-        }
-
-        th {
-            border-color: #6e2216;
-        }
-
-        td {
-            border-color: #6e2216;
-        }
-
-        /* Общие стили курса*/
-        body {
-            background-color: #494d4e;
-            font-size: 14pt;
-            font-family: "Verdana", "Times New Roman";
-            text-align: justify;
-        }
-
-        p {
-            margin-bottom: 1pt;
-            margin-top: 1pt;
-        }
-
-        table {
-            background:linear-gradient(to top, #c0c0c0, #ffffff);
-            width: 90%;
-            margin-bottom: 5pt;
-            margin-top: 18pt;
-            box-shadow: 0 0 10px rgba(255, 4, 4, 0.5); /* Параметры тени */
-            padding: 100px;
-
-            /* border-style: normal; */
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #fff #380d05 #380d05 #fff;
-            border-width: 0px 0px 0px 0px;
-
-            font-size: 14pt;
-        }
-
-        td {
-            padding: 12pt 12pt 0pt;
-        }
-
-        table table,
-        table div {
-            background-color: #EEC;
-            width: 80%;
-            margin: 22pt 10pt;
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #644;
-            border-width: 5px;
-        }
-
-        img {
-            margin: 4pt 0pt 0pt 20pt;
-        }
-
-        pre {
-            font-family: "Tahoma", "Arial Narrow", "Arial Unicode MS", "Arial";
-            margin-left: 72pt;
-        }
-
-        /* Особености оформления общей шапки и подвала страниц */
-        DIV.Shapka {
-            background-color: #EEE;
-            margin: 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        DIV.Podval {
-            background-color: #EEE;
-            margin: 22pt 0pt 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        table.Shapka {
-            background-color: #EEE;
-            width: 100%;
-            margin: 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        table.Podval {
-            background-color: #EEE;
-            width: 100%;
-            margin: 22pt 0pt 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        p.Zag {
-            font-size: 22pt;
-            font-weight: bold;
-            margin-bottom: 0pt;
-        }
-
-        /* --Конец описания: Особености оформления общей шапки и подвала страниц -- */
-
-        /* Заголовки */
-        table h1 {
-            font-size: 26pt;
-            font-weight: bold;
-            color: black;
-            text-align: center;
-        }
-
-        table h2 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #00C;
-        }
-
-        /* таблица без границ внутри текста */
-        table table {
-            border-style: none;
-            margin: 0pt;
-        }
-
-        /* Выделяем термены вроде Файл-Новый... */
-        .Term {
-            font-weight: bold;
-            font-family: "Arial";
-            font-size: 130%;
-            letter-spacing: -0.03ex;
-        }
-        
-
-        /* абзацы с отступом */
-        p.Dop1 {
-            margin-left: 24pt;
-        }
-
-        /* абзацы с двойным отступом */
-        p.Dop2 {
-            margin-left: 48pt;
-        }
-
-        /* Программирование: */
-        /* Служебные слова */
-        .SlSlovo {
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #F00;
-        }
-
-        /* Комментарии */
-        .Comm {
-            color: #484;
-            font-style: italic;
-        }
-        a{
-            color: rgb(66, 14, 49) ;
-        }
-        .lefting{
-            float:left;
-            margin: 7px 7px 7px 7px
-        }
-        .righting{
-            float:right;
-            margin: 7px 0 7px 7px
-        }
-        .zagol{
-            color: blue;
-        }
-
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Р—Р°РїСЂРѕСЃС‹ РЅР° РІС‹Р±РѕСЂРєСѓ Рё СЃРѕР·РґР°РЅРёРµ РѕС‚С‡С‘С‚РѕРІ вЂ” 10 РєР»Р°СЃСЃ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
 </head>
+<body class="u-body">
 
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Р›РѕРіРѕС‚РёРї Р“РЈРћ РЎРЁ в„–67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Р“РѕСЃСѓРґР°СЂСЃС‚РІРµРЅРЅРѕРµ СѓС‡СЂРµР¶РґРµРЅРёРµ РѕР±СЂР°Р·РѕРІР°РЅРёСЏ В«РЎСЂРµРґРЅСЏСЏ С€РєРѕР»Р° в„–67 Рі. Р“РѕРјРµР»СЏВ»</p>
+        <h1 class="header-title">РЎРЈР‘Р” Microsoft Access В· 10 РєР»Р°СЃСЃ</h1>
+      </div>
+    </a>
+    <a href="../../../CUBD.html" class="header-back">в†ђ Рљ СЃРїРёСЃРєСѓ С‚РµРј</a>
+  </div>
+</header>
 
-<body>
-<!-- Стандартная шапка страницы -->
-<div class='Shapka'>
-   <p class='Zag'>Задания для 1 курса</p>
+<main class="main-wrap task-page">
 
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Р“Р»Р°РІРЅР°СЏ</a>
+    <span>/</span>
+    <a href="../../../РџСЂРѕРіСЂР°РјРјРёСЃС‚С‹.html">10 РєР»Р°СЃСЃ</a>
+    <span>/</span>
+    <a href="../../../CUBD.html">РЎРЈР‘Р”</a>
+    <span>/</span>
+    <span class="current">Р—Р°РїСЂРѕСЃС‹ РЅР° РІС‹Р±РѕСЂРєСѓ Рё СЃРѕР·РґР°РЅРёРµ РѕС‚С‡С‘С‚РѕРІ</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">Р—Р°РїСЂРѕСЃС‹ РЅР° РІС‹Р±РѕСЂРєСѓ Рё СЃРѕР·РґР°РЅРёРµ РѕС‚С‡С‘С‚РѕРІ</h2>
+    <div class="task-meta">
+      <span class="meta-item">Р—Р°РїСЂРѕСЃС‹ СЃ СѓСЃР»РѕРІРёСЏРјРё</span>
+      <span class="meta-item">Р—Р°РїСЂРѕСЃС‹ СЃ РїР°СЂР°РјРµС‚СЂРѕРј</span>
+      <span class="meta-item">РЎРіСЂСѓРїРїРёСЂРѕРІР°РЅРЅС‹Рµ РѕС‚С‡С‘С‚С‹</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">РЎРѕРґРµСЂР¶Р°РЅРёРµ СѓСЂРѕРєР°</h3>
+    <ol>
+      <li><a href="#theory">РўРµРѕСЂРµС‚РёС‡РµСЃРєРёРµ СЃРІРµРґРµРЅРёСЏ: РІРёРґС‹ Р·Р°РїСЂРѕСЃРѕРІ Рё РѕС‚С‡С‘С‚РѕРІ</a></li>
+      <li><a href="#part1">Р§Р°СЃС‚СЊ 1. РџРѕРёСЃРє РґР°РЅРЅС‹С… СЃ РїРѕРјРѕС‰СЊСЋ Р·Р°РїСЂРѕСЃРѕРІ (Р±Р°Р·Р° DB_5)</a></li>
+      <li><a href="#part2">Р§Р°СЃС‚СЊ 2. Р—Р°РїСЂРѕСЃС‹ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё Рё РјРЅРѕРіРѕСѓСЂРѕРІРЅРµРІС‹Рµ РѕС‚С‡С‘С‚С‹ (Р±Р°Р·Р° DB_6)</a></li>
+      <li><a href="#video">РџРѕР»РµР·РЅС‹Рµ РІРёРґРµРѕСЃРїСЂР°РІРєРё</a></li>
+    </ol>
+  </nav>
+
+  <section id="theory" class="task-section">
+    <h3 class="section-h">1. РўРµРѕСЂРµС‚РёС‡РµСЃРєРёРµ СЃРІРµРґРµРЅРёСЏ</h3>
+    <p><strong>Р—Р°РїСЂРѕСЃ</strong> вЂ” РѕР±СЉРµРєС‚ РЎРЈР‘Р”, РїРѕР·РІРѕР»СЏСЋС‰РёР№ РѕС‚Р±РёСЂР°С‚СЊ РЅСѓР¶РЅС‹Рµ РїРѕР»СЏ Рё Р·Р°РїРёСЃРё РёР· РѕРґРЅРѕР№ РёР»Рё РЅРµСЃРєРѕР»СЊРєРёС… СЃРІСЏР·Р°РЅРЅС‹С… С‚Р°Р±Р»РёС† РїРѕ Р·Р°РґР°РЅРЅС‹Рј СѓСЃР»РѕРІРёСЏРј, РІС‹РїРѕР»РЅСЏС‚СЊ СЃРѕСЂС‚РёСЂРѕРІРєСѓ Рё РІС‹С‡РёСЃР»РµРЅРёСЏ.</p>
+    <ul class="task-list">
+      <li><strong>Р—Р°РїСЂРѕСЃ РЅР° РІС‹Р±РѕСЂРєСѓ</strong> вЂ” РѕС‚Р±РёСЂР°РµС‚ Р·Р°РїРёСЃРё, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёРµ Р»РѕРіРёС‡РµСЃРєРѕРјСѓ СѓСЃР»РѕРІРёСЋ РІ СЃС‚СЂРѕРєРµ <em>В«РЈСЃР»РѕРІРёРµ РѕС‚Р±РѕСЂР°В»</em> (РЅР°РїСЂРёРјРµСЂ, <code>&gt;=9</code>, <code>=1964</code>, <code>"11 Рђ"</code>).</li>
+      <li><strong>Р—Р°РїСЂРѕСЃ СЃ РїР°СЂР°РјРµС‚СЂРѕРј</strong> вЂ” РІ СЃС‚СЂРѕРєРµ СѓСЃР»РѕРІРёСЏ РѕС‚Р±РѕСЂР° РІ РєРІР°РґСЂР°С‚РЅС‹С… СЃРєРѕР±РєР°С… СѓРєР°Р·С‹РІР°РµС‚СЃСЏ С‚РµРєСЃС‚ РїСЂРёРіР»Р°С€РµРЅРёСЏ, РЅР°РїСЂРёРјРµСЂ <code>[Р’РІРµРґРёС‚Рµ РєР»Р°СЃСЃ:]</code> РёР»Рё <code>[Р’РІРµРґРёС‚Рµ РґР°С‚Сѓ СЌРєР·Р°РјРµРЅР°:]</code>. РџСЂРё Р·Р°РїСѓСЃРєРµ Р·Р°РїСЂРѕСЃР° РЎРЈР‘Р” СЃР°РјР° Р·Р°РїСЂРѕСЃРёС‚ Р·РЅР°С‡РµРЅРёРµ Сѓ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ.</li>
+      <li><strong>РџРµСЂРµРєСЂС‘СЃС‚РЅС‹Р№ Р·Р°РїСЂРѕСЃ</strong> вЂ” РІС‹РІРѕРґРёС‚ СЃРІРѕРґРЅСѓСЋ С‚Р°Р±Р»РёС†Сѓ РЅР° РїРµСЂРµСЃРµС‡РµРЅРёРё Р·Р°РіРѕР»РѕРІРєРѕРІ СЃС‚СЂРѕРє Рё СЃС‚РѕР»Р±С†РѕРІ (РЅР°РїСЂРёРјРµСЂ, СѓС‡РµРЅРёРєРё РїРѕ СЃС‚СЂРѕРєР°Рј, РїСЂРµРґРјРµС‚С‹ РїРѕ СЃС‚РѕР»Р±С†Р°Рј, РѕС‚РјРµС‚РєРё РІ СЏС‡РµР№РєР°С…).</li>
+      <li><strong>РћС‚С‡С‘С‚</strong> вЂ” РѕС‚С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРЅС‹Р№ РґРѕРєСѓРјРµРЅС‚ РґР»СЏ РїСЂРѕСЃРјРѕС‚СЂР° РЅР° СЌРєСЂР°РЅРµ, РїРµС‡Р°С‚Рё РёР»Рё СЌРєСЃРїРѕСЂС‚Р° СЂРµР·СѓР»СЊС‚Р°С‚РѕРІ С‚Р°Р±Р»РёС†С‹/Р·Р°РїСЂРѕСЃР° СЃ РІРѕР·РјРѕР¶РЅРѕСЃС‚СЊСЋ РіСЂСѓРїРїРёСЂРѕРІРєРё Рё РїРѕРґСЃС‡С‘С‚Р° РёС‚РѕРіРѕРІ.</li>
+    </ul>
+
+    <div class="actions-row">
+      <a class="task-action" href="Lb05/1/db_5.txt" download>РЎРєР°С‡Р°С‚СЊ РёСЃС…РѕРґРЅСѓСЋ Р±Р°Р·Сѓ DB_5.txt</a>
+      <a class="task-action task-action--secondary" href="Lb06/1/db_6_1.txt" download>РЎРєР°С‡Р°С‚СЊ Р±Р°Р·Сѓ DB_6 (db_6_1.txt)</a>
+    </div>
+  </section>
+
+  <section id="part1" class="task-section">
+    <h3 class="section-h">2. РџСЂР°РєС‚РёС‡РµСЃРєР°СЏ СЂР°Р±РѕС‚Р° В«РџРѕРёСЃРє РґР°РЅРЅС‹С… СЃ РїРѕРјРѕС‰СЊСЋ Р·Р°РїСЂРѕСЃРѕРІВ»</h3>
+    <p>РЎРєР°С‡Р°Р№С‚Рµ С„Р°Р№Р» <a href="Lb05/1/db_5.txt" download><code>db_5.txt</code></a>, РїРµСЂРµРёРјРµРЅСѓР№С‚Рµ РµРіРѕ РІ <code>DB_5.accdb</code> (РёР»Рё <code>.mdb</code>) Рё РѕС‚РєСЂРѕР№С‚Рµ РІ MS Access.</p>
+
+    <div class="task-item">
+      <span class="task-num">Р—Р°РґР°РЅРёРµ 1 В· РќР° СѓСЂРѕРєРµ</span>
+      <span class="task-type-tag">РџСЂРѕСЃС‚С‹Рµ Рё СѓСЃР»РѕРІРЅС‹Рµ Р·Р°РїСЂРѕСЃС‹ РЅР° РІС‹Р±РѕСЂРєСѓ</span>
+      <ol class="task-list">
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«РЎРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІВ»</strong>, РІС‹РІРѕРґСЏС‰РёР№ С„Р°РјРёР»РёРё, РёРјРµРЅР° Рё РѕС‚С‡РµСЃС‚РІР° РІСЃРµС… СѓС‡РµРЅРёРєРѕРІ РІ Р°Р»С„Р°РІРёС‚РЅРѕРј РїРѕСЂСЏРґРєРµ.</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«РЎРїРёСЃРѕРє РїСЂРµРґРјРµС‚РѕРІВ»</strong>, РІС‹РІРѕРґСЏС‰РёР№ РЅР°Р·РІР°РЅРёСЏ РїСЂРµРґРјРµС‚РѕРІ Рё С„Р°РјРёР»РёРё РІРµРґСѓС‰РёС… РёС… СѓС‡РёС‚РµР»РµР№.</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«РћС‚Р»РёС‡РЅРёРєРёВ»</strong>, РІС‹РІРѕРґСЏС‰РёР№ РЅР°Р·РІР°РЅРёСЏ РїСЂРµРґРјРµС‚РѕРІ, С„Р°РјРёР»РёРё СѓС‡РµРЅРёРєРѕРІ Рё РѕС‚РјРµС‚РєРё РґР»СЏ РїРѕР»СѓС‡РёРІС€РёС… <strong>9 РёР»Рё 10 Р±Р°Р»Р»РѕРІ</strong> (СѓСЃР»РѕРІРёРµ <code>9 Or 10</code> РёР»Рё <code>&gt;=9</code>).</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«РЎРІРµРґРµРЅРёСЏ РѕР± СЌРєР·Р°РјРµРЅР°С…В»</strong>, СЃРѕРґРµСЂР¶Р°С‰РёР№ СЃРїРёСЃРєРё СѓС‡РµРЅРёРєРѕРІ СЃ СѓРєР°Р·Р°РЅРёРµРј РїСЂРµРґРјРµС‚РѕРІ, РїРѕ РєРѕС‚РѕСЂС‹Рј РѕРЅРё СЃРґР°РІР°Р»Рё СЌРєР·Р°РјРµРЅС‹.</li>
+      </ol>
+      <div class="cards-showcase">
+        <a class="showcase-item" href="Lb05/1.gif"><img src="Lb05/1.gif" alt="РЎРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІ" class="js-lightbox"><span>РћР±СЂР°Р·РµС†: РЎРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІ</span></a>
+        <a class="showcase-item" href="Lb05/2.gif"><img src="Lb05/2.gif" alt="РЎРїРёСЃРѕРє РїСЂРµРґРјРµС‚РѕРІ" class="js-lightbox"><span>РћР±СЂР°Р·РµС†: РЎРїРёСЃРѕРє РїСЂРµРґРјРµС‚РѕРІ</span></a>
+        <a class="showcase-item" href="Lb05/3.gif"><img src="Lb05/3.gif" alt="РћС‚Р»РёС‡РЅРёРєРё" class="js-lightbox"><span>РћР±СЂР°Р·РµС†: РћС‚Р»РёС‡РЅРёРєРё</span></a>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Р—Р°РґР°РЅРёРµ 2 В· РќР° СѓСЂРѕРєРµ</span>
+      <span class="task-type-tag">РџРµСЂРµРєСЂС‘СЃС‚РЅС‹Р№ Р·Р°РїСЂРѕСЃ Рё РёС‚РѕРіРѕРІС‹Р№ РѕС‚С‡С‘С‚</span>
+      <ol class="task-list">
+        <li>РЎ РїРѕРјРѕС‰СЊСЋ <em>РњР°СЃС‚РµСЂР° Р·Р°РїСЂРѕСЃРѕРІ</em> СЃРѕР·РґР°Р№С‚Рµ <strong>РїРµСЂРµРєСЂС‘СЃС‚РЅС‹Р№ Р·Р°РїСЂРѕСЃ В«Р РµР·СѓР»СЊС‚Р°С‚С‹ СЌРєР·Р°РјРµРЅРѕРІВ»</strong> (РЅР°Р·РІР°РЅРёСЏ РїСЂРµРґРјРµС‚РѕРІ, С„Р°РјРёР»РёРё Рё РёРјРµРЅР° СѓС‡РµРЅРёРєРѕРІ, РєР»Р°СЃСЃ Рё РїРѕР»СѓС‡РµРЅРЅС‹Рµ РѕС‚РјРµС‚РєРё).</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ РїРµС‡Р°С‚РЅС‹Р№ <strong>РѕС‚С‡С‘С‚ В«Р РµР·СѓР»СЊС‚Р°С‚С‹ СЌРєР·Р°РјРµРЅРѕРІВ»</strong>, СЃРѕРґРµСЂР¶Р°С‰РёР№ РЅР°Р·РІР°РЅРёСЏ РїСЂРµРґРјРµС‚РѕРІ, Р¤РРћ СѓС‡РµРЅРёРєРѕРІ, РєР»Р°СЃСЃ Рё РїРѕР»СѓС‡РµРЅРЅС‹Рµ РѕС‚РјРµС‚РєРё.</li>
+      </ol>
+      <div class="task-gallery">
+        <a class="gallery-item" href="Lb05/5_b.jpg"><img src="Lb05/5_b.jpg" alt="РџРµСЂРµРєСЂС‘СЃС‚РЅС‹Р№ Р·Р°РїСЂРѕСЃ" class="js-lightbox"><span>РћР±СЂР°Р·РµС† РїРµСЂРµРєСЂС‘СЃС‚РЅРѕРіРѕ Р·Р°РїСЂРѕСЃР°</span></a>
+        <a class="gallery-item" href="Lb05/4.gif"><img src="Lb05/4.gif" alt="РћС‚С‡С‘С‚ Р РµР·СѓР»СЊС‚Р°С‚С‹ СЌРєР·Р°РјРµРЅРѕРІ" class="js-lightbox"><span>РћР±СЂР°Р·РµС† РѕС‚С‡С‘С‚Р° В«Р РµР·СѓР»СЊС‚Р°С‚С‹ СЌРєР·Р°РјРµРЅРѕРІВ»</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="part2" class="task-section">
+    <h3 class="section-h">3. Р—Р°РїСЂРѕСЃС‹ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё Рё РіСЂСѓРїРїРёСЂРѕРІРєР° РІ РѕС‚С‡С‘С‚Р°С…</h3>
+    <p>РЎРєР°С‡Р°Р№С‚Рµ С„Р°Р№Р» <a href="Lb06/1/db_6_1.txt" download><code>db_6_1.txt</code></a>, РїРµСЂРµРёРјРµРЅСѓР№С‚Рµ РµРіРѕ РІ <code>DB_6.accdb</code> Рё РІС‹РїРѕР»РЅРёС‚Рµ СЃР»РµРґСѓСЋС‰РёРµ Р·Р°РґР°РЅРёСЏ:</p>
+
+    <div class="task-item">
+      <span class="task-num">Р—Р°РґР°РЅРёРµ 3 В· РќР° СѓСЂРѕРєРµ</span>
+      <span class="task-type-tag">РЎРіСЂСѓРїРїРёСЂРѕРІР°РЅРЅС‹Рµ РѕС‚С‡С‘С‚С‹ Рё Р·Р°РїСЂРѕСЃС‹ СЃ РїР°СЂР°РјРµС‚СЂРѕРј</span>
+      <ol class="task-list">
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«Р РµР·СѓР»СЊС‚Р°С‚С‹ СЌРєР·Р°РјРµРЅРѕРІВ»</strong> РїРѕ РІСЃРµРј РєР»Р°СЃСЃР°Рј Рё РґРІР° РѕС‚С‡С‘С‚Р° РЅР° РµРіРѕ РѕСЃРЅРѕРІРµ: СЃРіСЂСѓРїРїРёСЂРѕРІР°РЅРЅС‹Р№ <em>РїРѕ РєР»Р°СЃСЃР°Рј</em> Рё СЃРіСЂСѓРїРїРёСЂРѕРІР°РЅРЅС‹Р№ <em>РїРѕ РїСЂРµРґРјРµС‚Р°Рј</em>.</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«Р­РєР·Р°РјРµРЅС‹, СЃРґР°РЅРЅС‹Рµ 7 РёСЋРЅСЏВ»</strong> (РєР»Р°СЃСЃ, С„Р°РјРёР»РёСЏ, РёРјСЏ, РїСЂРµРґРјРµС‚, РѕС‚РјРµС‚РєР°) Рё РѕС‚С‡С‘С‚ СЃ РіСЂСѓРїРїРёСЂРѕРІРєРѕР№ РїРѕ РїСЂРµРґРјРµС‚Р°Рј.</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«Р­РєР·Р°РјРµРЅС‹ СѓС‡РµРЅРёРєРѕРІ 11 Рђ РєР»Р°СЃСЃР°В»</strong> Рё РґРІР° РѕС‚С‡С‘С‚Р° (СЃ РіСЂСѓРїРїРёСЂРѕРІРєРѕР№ РїРѕ СѓС‡РµРЅРёРєР°Рј Рё РїРѕ РїСЂРµРґРјРµС‚Р°Рј).</li>
+        <li>РЎРѕР·РґР°Р№С‚Рµ <strong>Р·Р°РїСЂРѕСЃ СЃ РїР°СЂР°РјРµС‚СЂРѕРј В«Р­РєР·Р°РјРµРЅС‹ РІ СѓРєР°Р·Р°РЅРЅС‹Р№ РґРµРЅСЊВ»</strong>, Р·Р°РїСЂР°С€РёРІР°СЋС‰РёР№ РґР°С‚Сѓ СЃРґР°С‡Рё Рё РєР»Р°СЃСЃ, Р° С‚Р°РєР¶Рµ РѕС‚С‡С‘С‚ РїРѕ СЌС‚РѕРјСѓ Р·Р°РїСЂРѕСЃСѓ.</li>
+      </ol>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕРµ Р·Р°РґР°РЅРёРµ в…</span>
+      <span class="task-type-tag">РњРЅРѕРіРѕСѓСЂРѕРІРЅРµРІР°СЏ РіСЂСѓРїРїРёСЂРѕРІРєР° РІ РѕС‚С‡С‘С‚Рµ</span>
+      <p>РЎРѕР·РґР°Р№С‚Рµ Р·Р°РїСЂРѕСЃ <strong>В«РЎРїРёСЃРєРё СѓС‡РµРЅРёРєРѕРІВ»</strong> Рё РѕС„РѕСЂРјРёС‚Рµ РѕС‚С‡С‘С‚ РїРѕ РѕР±СЂР°Р·С†Сѓ РЅРёР¶Рµ, Р° С‚Р°РєР¶Рµ РїРѕСЃС‚СЂРѕР№С‚Рµ СЃРІРѕРґРЅС‹Р№ РѕС‚С‡С‘С‚ <strong>В«РЎРІРµРґРµРЅРёСЏ РѕР± СЌРєР·Р°РјРµРЅР°С…В»</strong> СЃ РґРІРѕР№РЅРѕР№ РіСЂСѓРїРїРёСЂРѕРІРєРѕР№ вЂ” РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ <em>РїРѕ РєР»Р°СЃСЃР°Рј</em> Рё <em>РїРѕ РїСЂРµРґРјРµС‚Р°Рј</em>:</p>
+      <div class="task-gallery">
+        <a class="gallery-item" href="Lb06/1.jpg"><img src="Lb06/1.jpg" alt="РћС‚С‡С‘С‚ РЎРїРёСЃРєРё СѓС‡РµРЅРёРєРѕРІ" class="js-lightbox"><span>РћР±СЂР°Р·РµС† РѕС‚С‡С‘С‚Р° В«РЎРїРёСЃРєРё СѓС‡РµРЅРёРєРѕРІВ»</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="task-section">
+    <h3 class="section-h">4. РџРѕР»РµР·РЅС‹Рµ РІРёРґРµРѕСЃРїСЂР°РІРєРё</h3>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/watch?v=ihHhkajTEBk&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube В· РџР»РµР№Р»РёСЃС‚</span>
+        <strong>Р Р°Р±РѕС‚Р° СЃ Р·Р°РїСЂРѕСЃР°РјРё РІ РЎРЈР‘Р” Microsoft Access</strong>
+        <span>РџРѕС€Р°РіРѕРІРѕРµ РєРѕРЅСЃС‚СЂСѓРёСЂРѕРІР°РЅРёРµ Р·Р°РїСЂРѕСЃРѕРІ РЅР° РІС‹Р±РѕСЂРєСѓ Рё СѓСЃР»РѕРІРёР№ РѕС‚Р±РѕСЂР°</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/watch?v=_1QPcgX3bGA&index=4&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube В· Р’РёРґРµРѕСЃРїСЂР°РІРєР°</span>
+        <strong>РЎРѕР·РґР°РЅРёРµ Р·Р°РїСЂРѕСЃР° СЃ РїР°СЂР°РјРµС‚СЂРѕРј РІ MS Access</strong>
+        <span>РљР°Рє Р·Р°РґР°РІР°С‚СЊ РґРёР°Р»РѕРіРѕРІС‹Рµ РїР°СЂР°РјРµС‚СЂС‹ РІ РєРІР°РґСЂР°С‚РЅС‹С… СЃРєРѕР±РєР°С…</span>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/watch?v=s60t66RZN9g&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f&index=3" target="_blank" rel="noopener">
+        <span class="video-tag">YouTube В· Р’РёРґРµРѕСЃРїСЂР°РІРєР°</span>
+        <strong>РљРѕРЅСЃС‚СЂСѓРёСЂРѕРІР°РЅРёРµ Рё РіСЂСѓРїРїРёСЂРѕРІРєР° РѕС‚С‡С‘С‚РѕРІ</strong>
+        <span>РћС„РѕСЂРјР»РµРЅРёРµ С€Р°РїРєРё, РіСЂСѓРїРїРёСЂРѕРІРєРё, СЃРѕСЂС‚РёСЂРѕРІРєРё Рё РёС‚РѕРіРѕРІ РІ РѕС‚С‡С‘С‚Р°С…</span>
+      </a>
+    </div>
+  </section>
+
+  <nav class="lesson-nav">
+    <a href="3.htm" class="nav-btn">в†ђ РЎРѕР·РґР°РЅРёРµ Рё Р·Р°РїРѕР»РЅРµРЅРёРµ С„РѕСЂРј</a>
+    <a href="../../../CUBD.html" class="nav-btn nav-btn--center">Р’СЃРµ С‚РµРјС‹ СЂР°Р·РґРµР»Р°</a>
+    <a href="5.htm" class="nav-btn">РР»Р»СЋСЃС‚СЂР°С†РёРё Рё СЌРєСЃРїРѕСЂС‚ РІ Excel в†’</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">Р“РЈРћ В«РЎСЂРµРґРЅСЏСЏ С€РєРѕР»Р° в„–67 Рі. Р“РѕРјРµР»СЏВ» В· РРЅС„РѕСЂРјР°С‚РёРєР°, 10 РєР»Р°СЃСЃ</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="VK"><img src="../../../images/vk.png" alt="VK"></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../images/telegram2.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../images/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../images/youtube.png" alt="YouTube"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Р—Р°РєСЂС‹С‚СЊ">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
 </div>
-
-<table align="center"><tr><td>
-<h1>Запросы и отчеты</h1>
-<h2>Практическая работа "Поиск данных с помощью запросов"</h2>
-<ul>
-<li>
-В разделе <span class='Term'>На проверку/СУБД</span> откройте
-<!--
-базу <span class='Term'>11Ф_NN_DB_3.mdb</span>  (
--->
-<a href='Lb05/1' target="_blank"><span class='Term'>эту папку</span></a> и скопируйте базу данных <span class='Term'>DB_5.txt</span> в папку <span class='Term'>C:\Temp</span>.
- Переименуйте файл в <span class='Term'>11Ф_NN_DB_5.accdb</span>. Работу выполняйте в этом файле. 
-</li>
-
-<li>Создайте запрос "Список учеников" содержащий фамилии, имена и отчества всех учеников в алфавитном порядке.
-	<br><img src="Lb05/1.gif" width="250px">
-</li>
-
-<li>Создайте запрос "Список предметов" содержащий названия предметов и фамилии учителей
-	<br><img src="Lb05/2.gif" width="250px">
-</li>
-
-<li>Создайте запрос "Отличники" содержащий названия предметов, фамилии учеников и отметки для получивших 9 или 10 баллов.
-	<br><img src="Lb05/3.gif" width="250px">
-</li>
-
-<li>Создайте запрос "Сведения об экзаменах" содержащий списки учеников с указанием предметов, по которым они сдавали экзамены.
-	<!--<br><img src="Lb05/3.gif" width="250px">
-	-->
-</li>
-
-<li>Создайте с помощью мастера запросов <b>перекрёстный запрос</b> "Результаты экзаменов" содержащий названия предметов, фамилии имена учеников, класс и полученные отметки.
-	<br><img src="Lb05/5_b.jpg" height="150px">
-</li>
-<li>Создайте отчет "Результаты экзаменов" содержащий названия предметов, фамилии имена и отчества учеников, класс и полученные отметки.
-	<br><img src="Lb05/4.gif" width="300px">
-</li>
-
-
-
-<li>
-Не забудьте скопировать базу к себе в папку <span class='Term'>Z:\На проверку\СУБД</span>.
-</li>
-<P>&nbsp;</P>
-</td></tr></table>
-
-
-<table align="center"><tr><td>
-
-<a href="https://www.youtube.com/watch?v=ihHhkajTEBk&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f" target='blank'>Справка</a>
-<P>&nbsp;</P>
-</td></tr></table>
-
-<table align="center"><tr><td>
-<P>Справились? Отлично! Тогда продолжайте заниматься самообразованием <a href='Lb05_C.php' ><span class='Term'>
-далее</span></a>.
-
-<ol>
-
-<li>Откройте <a href='Lb06/1' target="_blank"><span class='Term'>эту папку</span></a> и скопируйте базу данных <span class='Term'>DB_6.txt</span>
-Сохраните базу с именем <span class='Term'>11Ф_NN_DB_6.accdb</span>. Это вариант базы "Экзамены".<br>Обратите внимание на расширение имени - accdb !
-<br></li>
-
-
-<li>Изучите структуру таблиц 
-</li><br>
-
-<li>Создайте запрос "Результаты экзаменов", содержащий результаты всех экзаменов всех учеников по всем классам. Укажите, по каким предметам сдавались экзамены. 
-</li><br>
-<ul>
-<li>Создайте отчет "Результаты экзаменов", сгруппированный по классам. 
-</li>
-<li>Создайте отчет "Результаты экзаменов по предметам", сгруппированный по предметам. 
-</li><br></ul><br>
-
-<li>Создайте запрос "Экзамены, сданные  7 июня", содержащий результаты всех экзаменов, сданных 7 июня. Результаты должны содержать класс, фамилию, имя ученика, предмет, по которому сдавался экзамен и результат этого экзамена.
-</li><br>
-
-<ul>
-<li>Создайте отчет "Экзамены, сданные  7 июня", сгруппированный по предметам.
-</li><br></ul><br>
-
-
-<li>Создайте запрос "Экзамены, сданные  учениками 11 А класса". Запрос должен содержать фамилию, имя ученика, предмет и оценку за экзамен по этому предмету. 
-</li><br>
-
-<ul>
-<li>Создайте отчет "Экзамены, сданные  учениками 11 А класса", сгруппированный по ученикам. 
-</li>
-<li>Создайте отчет "Экзамены, сданные  учениками 11 А класса по предметам", сгруппированный по предметам. 
-</li><br></ul><br>
-
-
-<li>Создайте запрос с параметром  "Экзамены в указанный день", содержащий результаты всех экзаменов, сданных во вводимый день указанным классом. Результаты должны содержать фамилию, имя, предмет, по которому сдавался экзамен. В шапке отчета указывается дата и класс.
-</li><br>
-<ul>
-<li>Создайте отчет с параметром  "Экзамены в указанный день", сгруппированный по ученикам.
-</li>
-<li>Создайте отчет с параметром  "Экзамены в указанный день по предметам", сгруппированный по предметам.
-</li><br>
-</li><br></ul><br>
-
-
-
-<li>Создайте запрос "Списки учеников" , отчёт по которому выглядит следующим образом:
-<br><img src="Lb06/1.jpg" width="250px">
-<br>(Отчёт в подтверждение выполнения задания желателен.)
-
-</li><br>
-
-
-
-
-
-<li>Создайте запрос "Сведения об экзаменах" содержащий списки учеников с указанием предметов, по которым они сдавали экзамены.
-</li><br>
-
-
-
-<ul><li>Создайте отчет с  "Сведения об экзаменах", сгруппированный по ученикам.
-
-</li>
-<li>Создайте отчет с  "Сведения об экзаменах", сгруппированный по предметам.
-</li>
-<li>Создайте отчет с  "Сведения об экзаменах", сгруппированный по классам и по предметам.
-</li><br>
-</ul>
-</ol>
-<P>&nbsp;</P>
-</td></tr></table>
-
-
-
-<table align="center"><tr><td>
-<P>&nbsp;</P><P>
-<a href='https://www.youtube.com/watch?v=s60t66RZN9g&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f&index=3' target='blank'> Подробная справка по созданию отчётов</a>. <br>
-
-<a href='https://www.youtube.com/watch?v=_1QPcgX3bGA&index=4&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f' target='blank'> Подробная справка по созданию запроса с параметром</a>.
-
-</p>
-<P>&nbsp;</P>
-</td></tr></table>
-
-<?php include "../Bloc_res/podval.php"; ?>
-
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    function openBox(src, alt) {
+      boxImg.src = src; boxImg.alt = alt || '';
+      box.classList.add('is-open'); document.body.classList.add('lightbox-open');
+    }
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) { e.preventDefault(); const im = link.querySelector('img'); openBox(link.getAttribute('href'), im ? im.alt : ''); return; }
+      const img = e.target.closest('.js-lightbox');
+      if (img) { e.preventDefault(); openBox(img.src, img.alt); }
+    });
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>

@@ -1,291 +1,216 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<meta http-equiv="Content-Language" content="ru">
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
-<title>������� 1 ����</title>
-<link href="../res/tabl_tema.css" rel='stylesheet' type='text/css'>
-<style>
-/* �������� �������  */
-            body {
-            background-color: #26AEE7;
-        }
-
-        table {
-            border-color: #a19c8d88;
-        }
-
-        th {
-            border-color: #6e2216;
-        }
-
-        td {
-            border-color: #6e2216;
-        }
-
-        /* ����� ����� �����*/
-        body {
-            background-color: #494d4e;
-            font-size: 14pt;
-            font-family: "Verdana", "Times New Roman";
-            text-align: justify;
-        }
-
-        p {
-            margin-bottom: 1pt;
-            margin-top: 1pt;
-        }
-
-        table {
-            background:linear-gradient(to top, #c0c0c0, #ffffff);
-            width: 90%;
-            margin-bottom: 5pt;
-            margin-top: 18pt;
-            box-shadow: 0 0 10px rgba(255, 4, 4, 0.5); /* ��������� ���� */
-            padding: 100px;
-
-            /* border-style: normal; */
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #fff #380d05 #380d05 #fff;
-            border-width: 0px 0px 0px 0px;
-
-            font-size: 14pt;
-        }
-
-        td {
-            padding: 12pt 12pt 0pt;
-        }
-
-        table table,
-        table div {
-            background-color: #EEC;
-            width: 80%;
-            margin: 22pt 10pt;
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #644;
-            border-width: 5px;
-        }
-
-        img {
-            margin: 4pt 0pt 0pt 20pt;
-        }
-
-        pre {
-            font-family: "Tahoma", "Arial Narrow", "Arial Unicode MS", "Arial";
-            margin-left: 72pt;
-        }
-
-        /* ���������� ���������� ����� ����� � ������� ������� */
-        DIV.Shapka {
-            background-color: #EEE;
-            margin: 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        DIV.Podval {
-            background-color: #EEE;
-            margin: 22pt 0pt 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        table.Shapka {
-            background-color: #EEE;
-            width: 100%;
-            margin: 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        table.Podval {
-            background-color: #EEE;
-            width: 100%;
-            margin: 22pt 0pt 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        p.Zag {
-            font-size: 22pt;
-            font-weight: bold;
-            margin-bottom: 0pt;
-        }
-
-        /* --����� ��������: ���������� ���������� ����� ����� � ������� ������� -- */
-
-        /* ��������� */
-        table h1 {
-            font-size: 26pt;
-            font-weight: bold;
-            color: black;
-            text-align: center;
-        }
-
-        table h2 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #00C;
-        }
-
-        /* ������� ��� ������ ������ ������ */
-        table table {
-            border-style: none;
-            margin: 0pt;
-        }
-
-        /* �������� ������� ����� ����-�����... */
-        .Term {
-            font-weight: bold;
-            font-family: "Arial";
-            font-size: 130%;
-            letter-spacing: -0.03ex;
-        }
-        
-
-        /* ������ � �������� */
-        p.Dop1 {
-            margin-left: 24pt;
-        }
-
-        /* ������ � ������� �������� */
-        p.Dop2 {
-            margin-left: 48pt;
-        }
-
-        /* ����������������: */
-        /* ��������� ����� */
-        .SlSlovo {
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #F00;
-        }
-
-        /* ����������� */
-        .Comm {
-            color: #484;
-            font-style: italic;
-        }
-        a{
-            color: rgb(66, 14, 49) ;
-        }
-        .lefting{
-            float:left;
-            margin: 7px 7px 7px 7px
-        }
-        .righting{
-            float:right;
-            margin: 7px 0 7px 7px
-        }
-        .zagol{
-            color: blue;
-        }
-
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Понятие базы данных и СУБД. Создание таблиц — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
 </head>
+<body class="u-body">
 
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">СУБД Microsoft Access · 10 класс</h1>
+      </div>
+    </a>
+    <a href="../../../CUBD.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
 
-<body>
-<!-- ����������� ����� �������� -->
-<div class='Shapka'>
-   <p class='Zag'>������� ��� 1 �����</p>
+<main class="main-wrap task-page">
 
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../CUBD.html">СУБД</a>
+    <span>/</span>
+    <span class="current">Понятие базы данных и СУБД. Создание таблиц</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">Понятие базы данных и СУБД. Создание таблиц базы данных</h2>
+    <div class="task-meta">
+      <span class="meta-item">СУБД Access</span>
+      <span class="meta-item">Поля и записи</span>
+      <span class="meta-item">Таблицы и формы</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#theory">Теоретические сведения и презентации</a></li>
+      <li><a href="#practice1">Работа с готовой базой данных «Библиотека»</a></li>
+      <li><a href="#practice2">Создание таблицы «Книги» и пользовательских форм</a></li>
+      <li><a href="#video">Видеоразбор и справочные иллюстрации</a></li>
+    </ol>
+  </nav>
+
+  <section id="theory" class="task-section">
+    <h3 class="section-h">1. Теоретические сведения</h3>
+    <p><strong>База данных (БД)</strong> — это организованная совокупность структурированных данных об объектах некоторой предметной области, предназначенная для длительного хранения и быстрой обработки на компьютере.</p>
+    <p>Наибольшее распространение получили <strong>реляционные (табличные) базы данных</strong>, в которых данные хранятся в виде взаимосвязанных двумерных таблиц:</p>
+    <ul class="task-list">
+      <li><strong>Запись (строка таблицы)</strong> — полный набор сведений об одном конкретном объекте предметной области (например, об одной книге или одном читателе).</li>
+      <li><strong>Поле (столбец таблицы)</strong> — отдельная характеристика (атрибут) объекта, имеющая уникальное имя и строго заданный <strong>тип данных</strong> (<em>Счётчик, Текстовый, Числовой, Дата и время, Денежный, Логический, Объект OLE</em>).</li>
+      <li><strong>Ключевое поле (первичный ключ)</strong> — поле (или комбинация полей), значения которого однозначно определяют каждую запись в таблице и не могут повторяться.</li>
+      <li><strong>СУБД (система управления базами данных)</strong> — комплекс программных средств для создания структуры базы данных, наполнения, редактирования, поиска информации и формирования отчётов. Основные объекты СУБД MS Access: <strong>Таблицы, Запросы, Формы, Отчёты</strong>.</li>
+    </ul>
+
+    <div class="actions-row">
+      <a class="task-action" href="1.pps" download>Скачать презентацию 1 (.pps)</a>
+      <a class="task-action task-action--secondary" href="2.ppt" download>Скачать презентацию 2 (.ppt)</a>
+      <a class="task-action task-action--secondary" href="Lb01/Lb01/db_1.mdb" download>Исходная база db_1.mdb</a>
+    </div>
+  </section>
+
+  <section id="practice1" class="task-section">
+    <h3 class="section-h">2. Практическая работа «Использование базы данных»</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Ввод записей через готовые формы и экспорт отчётов</span>
+      <ol class="task-list">
+        <li>Проверьте наличие рабочей папки <code>На проверку/СУБД</code> в личном профиле.</li>
+        <li>Скачайте учебную базу данных <a href="Lb01/Lb01/db_1.mdb" download><code>db_1.mdb</code></a> в рабочую папку и сохраните её в формате MS Access с именем <code>DB_1.accdb</code>.</li>
+        <li>Используя форму <strong>Клиенты</strong>, добавьте в базу двух читателей библиотеки — себя и соседа по парте.</li>
+        <li>Используя форму <strong>ВыдачаКниг</strong>, внесите сведения о выдаче книг (не менее <strong>15 записей</strong> на разные даты): три книги оформите на себя и две — на соседа по парте. Пометьте часть книг как возвращённые.</li>
+        <li>Просмотрите готовые отчёты об истории выдачи книг и о книгах, находящихся «на руках». С помощью команды экспорта сохраните оба отчёта в книгу Excel <code>Report_1.xls</code> (листы <em>«История выдачи книг»</em> и <em>«Выданные книги»</em>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="practice2" class="task-section">
+    <h3 class="section-h">3. Практическая работа «Создание таблицы базы данных»</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Конструирование таблицы «Книги»</span>
+      <p>Создайте новую базу данных <code>DB_2.accdb</code>. В режиме <strong>Конструктор</strong> опишите структуру таблицы <strong>«Книги»</strong> и внесите в неё не менее <strong>10 записей</strong>:</p>
+      <div class="info-table-wrap">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Имя поля</th>
+              <th>Тип данных</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Код книги</strong></td><td>Счётчик</td><td>Ключевое поле (первичный ключ)</td></tr>
+            <tr><td><strong>Инвентарный номер</strong></td><td>Числовой</td><td>Уникальный номер экземпляра</td></tr>
+            <tr><td><strong>Автор</strong></td><td>Текстовый (Короткий текст)</td><td>Фамилия и инициалы автора</td></tr>
+            <tr><td><strong>Название</strong></td><td>Текстовый (Короткий текст)</td><td>Заглавие книги</td></tr>
+            <tr><td><strong>Издательство</strong></td><td>Текстовый (Короткий текст)</td><td>Название издательства</td></tr>
+            <tr><td><strong>Год издания</strong></td><td>Числовой</td><td>Целое четырёхзначное число</td></tr>
+            <tr><td><strong>Стоимость</strong></td><td>Денежный</td><td>Цена экземпляра</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Создание двух пользовательских форм</span>
+      <p>На основе таблицы <strong>«Книги»</strong> с помощью <em>Мастера форм</em> и режима <em>Макет / Конструктор</em> создайте <strong>две формы</strong> (в один столбец и ленточную) по образцам ниже (нажмите на изображение для увеличения):</p>
+      <div class="task-gallery">
+        <a class="gallery-item" href="Lb02/pic1.jpg">
+          <img src="Lb02/pic1.jpg" alt="Образец формы 1" class="js-lightbox">
+          <span>Образец формы в один столбец</span>
+        </a>
+        <a class="gallery-item" href="Lb02/pic2.jpg">
+          <img src="Lb02/pic2.jpg" alt="Образец формы 2" class="js-lightbox">
+          <span>Образец табличной / ленточной формы</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Условие на значение поля</span>
+      <p>В режиме <strong>Конструктор таблиц</strong> для поля <code>Год издания</code> задайте свойство <strong>Условие на значение</strong> так, чтобы в базу нельзя было ввести год меньше <code>1900</code>, и укажите понятный текст в свойстве <em>Сообщение об ошибке</em>. Проверьте работу ограничения через форму.</p>
+    </div>
+
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание</span>
+      <span class="task-type-tag">Проектирование структуры таблицы</span>
+      <p>Спроектируйте в тетради структуру реляционной таблицы <strong>«Медиатека»</strong> (не менее 7 полей разных типов данных: счётчик, текстовый, числовой, дата/время, логический). Укажите ключевое поле и приведите пример 4 заполненных записей.</p>
+    </div>
+  </section>
+
+  <section id="video" class="task-section">
+    <h3 class="section-h">4. Справочные страницы и обучающее видео</h3>
+    <p>Пошаговые иллюстрации по созданию первой таблицы и форм (нажмите на любую миниатюру для просмотра в полном размере):</p>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="Lb02/0.jpg"><img src="Lb02/0.jpg" alt="Справка 1" class="js-lightbox"><span>Страница 1</span></a>
+      <a class="showcase-item" href="Lb02/1.jpg"><img src="Lb02/1.jpg" alt="Справка 2" class="js-lightbox"><span>Страница 2</span></a>
+      <a class="showcase-item" href="Lb02/2.jpg"><img src="Lb02/2.jpg" alt="Справка 3" class="js-lightbox"><span>Страница 3</span></a>
+      <a class="showcase-item" href="Lb02/3.jpg"><img src="Lb02/3.jpg" alt="Справка 4" class="js-lightbox"><span>Страница 4</span></a>
+      <a class="showcase-item" href="Lb02/4.jpg"><img src="Lb02/4.jpg" alt="Справка 5" class="js-lightbox"><span>Страница 5</span></a>
+      <a class="showcase-item" href="Lb02/5.jpg"><img src="Lb02/5.jpg" alt="Справка 6" class="js-lightbox"><span>Страница 6</span></a>
+      <a class="showcase-item" href="Lb02/6.jpg"><img src="Lb02/6.jpg" alt="Справка 7" class="js-lightbox"><span>Страница 7</span></a>
+    </div>
+
+    <h4 class="sub-h">Видеоурок по созданию таблиц и форм в MS Access</h4>
+    <video class="local-video" controls preload="metadata">
+      <source src="vid.mp4" type="video/mp4">
+      Ваш браузер не поддерживает воспроизведение встроенного видео.
+    </video>
+  </section>
+
+  <nav class="lesson-nav">
+    <a href="../../../CUBD.html" class="nav-btn">← К списку тем СУБД</a>
+    <a href="../../../CUBD.html" class="nav-btn nav-btn--center">Все темы раздела</a>
+    <a href="2.htm" class="nav-btn">Связывание таблиц →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="VK"><img src="../../../images/vk.png" alt="VK"></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../images/telegram2.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../images/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../images/youtube.png" alt="YouTube"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
 </div>
-
-
-<table align="center"><tr><td>
-<h1>������� ���� ������ � ����</h1>
-
-<h2>������������ ������ "������������� ���� ������"</h2>
-<ul>
-<li>����������� ����������� <br>
-    <a href="1.pps"><b>����������� 1</b></a><br>
-    <a href="2.ppt"><b>����������� 2</b></a><br>
-</li>
-&nbsp;
-<li>��������� ������� ����� <span class='Term'>�� ��������/����</span> � ������ �������.
-</li>
-
-<li>�������� <a href='Lb01/Lb01' target="_blank"><span class='Term'>��� �����</span></a> � ���������� ���� ������ <span class='Term'>db_1.txt</span> � ����� <span class='Term'>�� ��������/����</span>.
-<br>���� ��������� � ������ <span class='Term'>11�_NN_DB_1.accdb</span>. <br>�������� �������� �� ���������� ����� - accdb ! <br><br> 
-</li>
-
-<li> ��������� ����� <span class='Term'>�������</span>, �������� � ���� ���� ������������� ���������� &mdash; ���� � ������ �� �����.
-</li>
-
-<li> ��������� ����� <span class='Term'>����������</span>, ������� � ���� �������� � ������ ���� � ������� ������ ����� ���� (�� ����� 15 ������� �� ������ �����). ��� ����� ������� ���� � ��� &mdash; ������.
-</li>
-
-<li> �������� ��������� �� ��� ��� ������������.<br><br>
-</li>
-
-<li> ����������� ������ �� ������� ������ ���� � � ������, ����������� "�� �����". 
-</li>
-
-<li> ��������� ������� �������, ��������� ������ � ����� <span class='Term'>11�_NN_Report_1.xls</span> (���� "������� ������ ����" � ���� "�������� �����"). 
-</li>
-
-<li>������ ����� ��������� � ����� <span class='Term'>�� ��������/����</span>.
-</li>
-</ul>
-<h1>�������� ������� ���� ������</h1>
-
-<h2>������������ ������ "�������� ���� ������"</h2>
-<ul>
-<li>
-� ������� <span class='Term'>�� ��������/����</span> �������� ���� <span class='Term'>11�_NN_DB_2.accdb</span>.
-</li>
-
-
-<li>���� ������ ��������� ������� <span class='Term'>&nbsp;"�����"&nbsp;</span> � ��� ����� ��� ������ � ���. ������� �������� ������ � ��������: &sect;10. 
-</li>
-
-<table>
-<th><td colspan="2" class="Term">������� "�����"</td></th>
- <tr class="Term"><td>��� ����</td><td>��� ������</td></tr>
- <tr><td>��� �����</td><td>�������</td></tr>
- <tr><td>����������� �����</td><td>��������</td></tr>
- <tr><td>�����</td><td>���������</td></tr>
- <tr><td>��������</td><td>���������</td></tr>
- <tr><td>������������</td><td>���������</td></tr>
- <tr><td>��� �������</td><td>��������</td></tr>
- <tr><td>���������</td><td>��������</td></tr>
-</table>
-
-
-<li>��� ���, ��� ����� �������:<br>
-	<a href='Lb02/0.jpg' target="new"><img src="Lb02/0.jpg" width="70"></a>
-	<a href='Lb02/1.jpg' target="new"><img src="Lb02/1.jpg" width="70"></a>
-	<a href='Lb02/2.jpg' target="new"><img src="Lb02/2.jpg" width="70"></a>
-	<a href='Lb02/3.jpg' target="new"><img src="Lb02/3.jpg" width="70"></a>
-	<a href='Lb02/4.jpg' target="new"><img src="Lb02/4.jpg" width="70"></a>
-	<a href='Lb02/5.jpg' target="new"><img src="Lb02/5.jpg" width="70"></a>
-	<a href='Lb02/6.jpg' target="new"><img src="Lb02/6.jpg" width="70"></a>
-
-</li>
-
-<li>���������� ������� � ������� �� ����� 10. ������� ���������� ��. � &sect;10 � ����������� � ����� ���������.
-</li>
-
-<li>�������� 2 ����� ��� ������ � ��������:<br>
-	<img src="Lb02/pic1.jpg">
-	<img src="Lb02/pic2.jpg">
-</li>
-<p><b>����������� �����:<b></p><br>
-<video controls="controls" width="50%" height="50%">
-                    <source src="vid.mp4" type='video/mp4; avc1.42E01E, mp4a.40.2"'>
-                    ��� video �� �������������� ����� ���������. 
-                    </video><br>
-
-
-<P>&nbsp;</P>
-</td></tr></table>
-
-
-<?php include "../Bloc_res/podval.php"; ?>
-
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    function openBox(src, alt) {
+      boxImg.src = src; boxImg.alt = alt || '';
+      box.classList.add('is-open'); document.body.classList.add('lightbox-open');
+    }
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) { e.preventDefault(); const im = link.querySelector('img'); openBox(link.getAttribute('href'), im ? im.alt : ''); return; }
+      const img = e.target.closest('.js-lightbox');
+      if (img) { e.preventDefault(); openBox(img.src, img.alt); }
+    });
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>

@@ -1,227 +1,168 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<meta http-equiv="Content-Language" content="ru">
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
-<title>������� 1 ����</title>
-<link href="../res/tabl_tema.css" rel='stylesheet' type='text/css'>
-<style>
-     /* �������� �������  */
-        body {
-            background-color: #26AEE7;
-        }
-
-        table {
-            border-color: #a19c8d88;
-        }
-
-        th {
-            border-color: #6e2216;
-        }
-
-        td {
-            border-color: #6e2216;
-        }
-
-        /* ����� ����� �����*/
-        body {
-            background-color: #494d4e;
-            font-size: 14pt;
-            font-family: "Verdana", "Times New Roman";
-            text-align: justify;
-        }
-
-        p {
-            margin-bottom: 1pt;
-            margin-top: 1pt;
-        }
-
-        table {
-            background:linear-gradient(to top, #c0c0c0, #ffffff);
-            width: 90%;
-            margin-bottom: 5pt;
-            margin-top: 18pt;
-            box-shadow: 0 0 10px rgba(255, 4, 4, 0.5); /* ��������� ���� */
-            padding: 100px;
-
-            /* border-style: normal; */
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #fff #380d05 #380d05 #fff;
-            border-width: 0px 0px 0px 0px;
-
-            font-size: 14pt;
-        }
-
-        td {
-            padding: 12pt 12pt 0pt;
-        }
-
-        table table,
-        table div {
-            background-color: #EEC;
-            width: 80%;
-            margin: 22pt 10pt;
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #644;
-            border-width: 5px;
-        }
-
-        img {
-            margin: 6pt 0pt 0pt 24pt;
-        }
-
-        pre {
-            font-family: "Tahoma", "Arial Narrow", "Arial Unicode MS", "Arial";
-            margin-left: 72pt;
-        }
-
-        /* ���������� ���������� ����� ����� � ������� ������� */
-        DIV.Shapka {
-            background-color: #EEE;
-            margin: 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        DIV.Podval {
-            background-color: #EEE;
-            margin: 22pt 0pt 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        table.Shapka {
-            background-color: #EEE;
-            width: 100%;
-            margin: 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        table.Podval {
-            background-color: #EEE;
-            width: 100%;
-            margin: 22pt 0pt 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        p.Zag {
-            font-size: 22pt;
-            font-weight: bold;
-            margin-bottom: 0pt;
-        }
-
-        /* --����� ��������: ���������� ���������� ����� ����� � ������� ������� -- */
-
-        /* ��������� */
-        table h1 {
-            font-size: 26pt;
-            font-weight: bold;
-            color: black;
-            text-align: center;
-        }
-
-        table h2 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #00C;
-        }
-
-        /* ������� ��� ������ ������ ������ */
-        table table {
-            border-style: none;
-            margin: 0pt;
-        }
-
-        /* �������� ������� ����� ����-�����... */
-        .Term {
-            font-weight: bold;
-            font-family: "Arial";
-            font-size: 130%;
-            letter-spacing: -0.03ex;
-        }
-
-        /* ������ � �������� */
-        p.Dop1 {
-            margin-left: 24pt;
-        }
-
-        /* ������ � ������� �������� */
-        p.Dop2 {
-            margin-left: 48pt;
-        }
-
-        /* ����������������: */
-        /* ��������� ����� */
-        .SlSlovo {
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #F00;
-        }
-
-        /* ����������� */
-        .Comm {
-            color: #484;
-            font-style: italic;
-        }
-        a{
-            color: rgb(66, 14, 49) ;
-        }
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание и заполнение форм в СУБД Access — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
 </head>
+<body class="u-body">
 
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">СУБД Microsoft Access · 10 класс</h1>
+      </div>
+    </a>
+    <a href="../../../CUBD.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
 
-<body>
-<!-- ����������� ����� �������� -->
-<div class='Shapka'>
-   <p class='Zag'>������� ��� 1 �����</p>
+<main class="main-wrap task-page">
 
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../CUBD.html">СУБД</a>
+    <span>/</span>
+    <span class="current">Создание и заполнение форм</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">Создание и заполнение базы данных с помощью форм</h2>
+    <div class="task-meta">
+      <span class="meta-item">Формы MS Access</span>
+      <span class="meta-item">Сортировка данных</span>
+      <span class="meta-item">Выпадающие списки</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#theory">Назначение форм и сортировка данных в СУБД</a></li>
+      <li><a href="#practice">Практическая работа «База данных Книги и Издательства»</a></li>
+      <li><a href="#help">Справочные материалы и видео</a></li>
+    </ol>
+  </nav>
+
+  <section id="theory" class="task-section">
+    <h3 class="section-h">1. Назначение форм и сортировка записей</h3>
+    <p><strong>Форма</strong> — это объект СУБД, обеспечивающий удобный пользовательский интерфейс для ввода, просмотра и редактирования записей таблиц. В отличие от сырой таблицы, форма позволяет:</p>
+    <ul class="task-list">
+      <li>разместить поля в наглядном порядке, добавить заголовки, подписи и кнопки навигации;</li>
+      <li>заменить числовые коды внешних ключей на удобные <strong>выпадающие списки (поля со списком)</strong>, исключающие ошибки ввода;</li>
+      <li>выполнять быструю <strong>сортировку записей</strong> (по возрастанию <em>А→Я</em> или по убыванию <em>Я→А</em>) и фильтрацию по выбранному значению.</li>
+    </ul>
+  </section>
+
+  <section id="practice" class="task-section">
+    <h3 class="section-h">2. Практическая работа</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Проектирование четырёх связанных таблиц</span>
+      <p>В рабочей папке создайте новую базу данных <code>DB_3_2.accdb</code>, содержащую <strong>4 связанные таблицы</strong> (<em>Города, Издательства, Авторы, Книги</em>) строго по следующей схеме связей:</p>
+      <div class="task-gallery">
+        <a class="gallery-item" href="Lb04/6_0_B.jpg">
+          <img src="Lb04/6_0_B.jpg" alt="Схема данных четырёх таблиц" class="js-lightbox">
+          <span>Схема данных базы (Города → Издательства → Книги ← Авторы)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Конструирование форм с выпадающими списками</span>
+      <p>Создайте формы для каждой из четырёх таблиц базы данных. В форме <strong>Книги</strong> настройте <strong>два поля с выпадающими списками</strong> (выбор автора и выбор издательства), а в форме <strong>Издательства</strong> — выпадающий список выбора города:</p>
+      <div class="task-gallery">
+        <a class="gallery-item" href="Lb04/5_B.jpg">
+          <img src="Lb04/5_B.jpg" alt="Пример формы Книги с двумя выпадающими списками" class="js-lightbox">
+          <span>Пример оформления формы «Книги» с двумя выпадающими списками</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 3 · На уроке</span>
+      <span class="task-type-tag">Наполнение и сортировка базы данных</span>
+      <p>Используя созданные формы, заполните базу реалистичными сведениями с соблюдением объёма:</p>
+      <ul class="task-list">
+        <li>количество городов — <strong>не менее 2</strong>;</li>
+        <li>количество издательств — <strong>не менее 3</strong>;</li>
+        <li>количество авторов — <strong>не менее 4</strong>;</li>
+        <li>количество книг — <strong>каждый автор издал не менее двух книг</strong> (всего не менее 8 книг).</li>
+      </ul>
+      <p>Отсортируйте записи в таблице <strong>Книги</strong> по алфавиту названий, а затем по убыванию года издания.</p>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Подчинённая форма</span>
+      <p>Создайте составную форму <strong>«Авторы и их книги»</strong> (главная форма по таблице <em>Авторы</em> + встроенная подчинённая табличная форма по таблице <em>Книги</em>), чтобы при переходе между авторами автоматически отображался список всех книг выбранного автора.</p>
+    </div>
+  </section>
+
+  <section id="help" class="task-section">
+    <h3 class="section-h">3. Справочные материалы и видео</h3>
+    <div class="actions-row">
+      <a class="task-action" href="Lb03/Lb03_B_1.htm">Краткая справка по созданию поля со списком</a>
+      <a class="task-action task-action--secondary" href="https://www.youtube.com/watch?v=ihHhkajTEBk&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f&index=1" target="_blank" rel="noopener">Видеоразбор на YouTube ↗</a>
+    </div>
+  </section>
+
+  <nav class="lesson-nav">
+    <a href="2.htm" class="nav-btn">← Связывание таблиц</a>
+    <a href="../../../CUBD.html" class="nav-btn nav-btn--center">Все темы раздела</a>
+    <a href="4.htm" class="nav-btn">Запросы и отчёты →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="VK"><img src="../../../images/vk.png" alt="VK"></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../images/telegram2.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../images/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../images/youtube.png" alt="YouTube"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
 </div>
-
-<table align="center"><tr><td>
-<h1>�������� � ���������� �����</h1>
-<!--
-<h2>������������ ������ "�������� � ���������� ���� ������ c ������� �����"</h2>
--->
-<ul>
-<li>
-� ������� <span class='Term'>�� ��������/����</span> �������� ���� <span class='Term'>11�_NN_DB_3_2.accdb</span>.
-</li>
-<br>
-<li>���� ������ ��������� 4 �������. ����� ����� ������ ���� �����:<br>
-	<img src="Lb04/6_0_B.jpg" width='60%' >
-</li>
-<br>
-
-<li>�������� ����� ��� ������ �� ������ ������ ���� ������. ������ ����� � ������� <span class='Term'>�����</span> (�������� �������� �� ������� ���� ����� � ����������� ��������): <br>
-<img src="Lb04/5_B.jpg"  > <a href='Lb03/Lb03_B_1.htm' target='blank'>������� ������� �� �������� � ����� ���� �� �������</a>
-<a href='https://www.youtube.com/watch?v=ihHhkajTEBk&list=PLLKRrygaZSBqST7U4byRHu6DkcHGLQr4f&index=1' target='blank'>��������� ������� �� �������� � ����� ���� �� �������</a>
-
-</li>
-<br>
-
-C������� ������� �� ��� ����������: 
-
-<ol type='i'><li> ���������� ������� -  �� ����� 2;</li> 
-<li>���������� ����������� - �� ����� 3;</li> 
-<li>���������� ������� - �� ����� 4;</li> 
-<li>���������� ���� - ������ ����� ����� �� ����� ���� ����.</li> </ol>
-
-</li>
-
-
-</td>
-</tr>
-</table>
-<P>&nbsp;</P>
-</td></tr></table>
-
-
-<?php include "../Bloc_res/podval.php"; ?>
-
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    function openBox(src, alt) {
+      boxImg.src = src; boxImg.alt = alt || '';
+      box.classList.add('is-open'); document.body.classList.add('lightbox-open');
+    }
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) { e.preventDefault(); const im = link.querySelector('img'); openBox(link.getAttribute('href'), im ? im.alt : ''); return; }
+      const img = e.target.closest('.js-lightbox');
+      if (img) { e.preventDefault(); openBox(img.src, img.alt); }
+    });
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>

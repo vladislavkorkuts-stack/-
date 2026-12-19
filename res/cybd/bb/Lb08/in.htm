@@ -1,10 +1,71 @@
-<html>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<title>���� �� ���� 11 �����</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Образец отчёта с гистограммами — СУБД и Excel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../Pascal.css">
 </head>
-<body>
+<body class="u-body">
 
-<img src='p_10.jpg'><br>
-���������:<br>
-<img src='p_11.jpg'>
-</body></html>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../../!Index/index.html" class="header-brand">
+      <img src="../../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">СУБД Access + Excel · Образец</h1>
+      </div>
+    </a>
+    <a href="../5.htm" class="header-back">← Назад к теме</a>
+  </div>
+</header>
+
+<main class="main-wrap task-page">
+  <div class="task-head">
+    <h2 class="task-title">Образец итогового документа с гистограммами</h2>
+  </div>
+  <section class="task-section">
+    <div class="task-gallery">
+      <a class="gallery-item" href="p_10.jpg"><img src="p_10.jpg" alt="Общий вид отчёта" class="js-lightbox"><span>Общий вид документа с диаграммами</span></a>
+      <a class="gallery-item" href="p_11.jpg"><img src="p_11.jpg" alt="Крупный план гистограммы" class="js-lightbox"><span>Фрагмент гистограммы результатов экзаменов</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    function openBox(src, alt) {
+      boxImg.src = src; boxImg.alt = alt || '';
+      box.classList.add('is-open'); document.body.classList.add('lightbox-open');
+    }
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) { e.preventDefault(); const im = link.querySelector('img'); openBox(link.getAttribute('href'), im ? im.alt : ''); return; }
+      const img = e.target.closest('.js-lightbox');
+      if (img) { e.preventDefault(); openBox(img.src, img.alt); }
+    });
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>

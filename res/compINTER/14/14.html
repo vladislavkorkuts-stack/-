@@ -1,243 +1,157 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Language" content="ru">
-    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
-    <title>Задания 1 курс</title>
-    <link href="../res/tabl_tema.css" rel='stylesheet' type='text/css'>
-    <style>
-        /* описание таблицы  */
-        body {
-            background-color: #26AEE7;
-        }
-
-        table {
-            border-color: #a19c8d88;
-        }
-
-        th {
-            border-color: #6e2216;
-        }
-
-        td {
-            border-color: #6e2216;
-        }
-
-        /* Общие стили курса*/
-        body {
-            background-color: #494d4e;
-            font-size: 14pt;
-            font-family: "Verdana", "Times New Roman";
-            text-align: justify;
-        }
-
-        p {
-            margin-bottom: 1pt;
-            margin-top: 1pt;
-        }
-
-        table {
-            background:linear-gradient(to top, #c0c0c0, #ffffff);
-            width: 90%;
-            margin-bottom: 5pt;
-            margin-top: 18pt;
-            box-shadow: 0 0 10px rgba(255, 4, 4, 0.5); /* Параметры тени */
-            padding: 100px;
-
-            /* border-style: normal; */
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #fff #380d05 #380d05 #fff;
-            border-width: 0px 0px 0px 0px;
-
-            font-size: 14pt;
-        }
-
-        td {
-            padding: 12pt 12pt 0pt;
-        }
-
-        table table,
-        table div {
-            background-color: #EEC;
-            width: 80%;
-            margin: 22pt 10pt;
-            border-collapse: collapse;
-            border-style: solid;
-            border-color: #644;
-            border-width: 5px;
-        }
-
-        img {
-            margin: 6pt 0pt 0pt 24pt;
-        }
-
-        pre {
-            font-family: "Tahoma", "Arial Narrow", "Arial Unicode MS", "Arial";
-            margin-left: 72pt;
-        }
-
-        /* Особености оформления общей шапки и подвала страниц */
-        DIV.Shapka {
-            background-color: #EEE;
-            margin: 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        DIV.Podval {
-            background-color: #EEE;
-            margin: 22pt 0pt 0pt;
-            padding: 2pt 7pt 5pt;
-            border-style: none;
-        }
-
-        table.Shapka {
-            background-color: #EEE;
-            width: 100%;
-            margin: 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        table.Podval {
-            background-color: #EEE;
-            width: 100%;
-            margin: 22pt 0pt 0pt;
-            padding: 0pt;
-            border-collapse: collapse;
-            border-style: none;
-        }
-
-        p.Zag {
-            font-size: 22pt;
-            font-weight: bold;
-            margin-bottom: 0pt;
-        }
-
-        /* --Конец описания: Особености оформления общей шапки и подвала страниц -- */
-
-        /* Заголовки */
-        table h1 {
-            font-size: 26pt;
-            font-weight: bold;
-            color: black;
-            text-align: center;
-        }
-
-        table h2 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #00C;
-        }
-
-        /* таблица без границ внутри текста */
-        table table {
-            border-style: none;
-            margin: 0pt;
-        }
-
-        /* Выделяем термены вроде Файл-Новый... */
-        .Term {
-            font-weight: bold;
-            font-family: "Arial";
-            font-size: 130%;
-            letter-spacing: -0.03ex;
-        }
-
-        /* абзацы с отступом */
-        p.Dop1 {
-            margin-left: 24pt;
-        }
-
-        /* абзацы с двойным отступом */
-        p.Dop2 {
-            margin-left: 48pt;
-        }
-
-        /* Программирование: */
-        /* Служебные слова */
-        .SlSlovo {
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #F00;
-        }
-
-        /* Комментарии */
-        .Comm {
-            color: #484;
-            font-style: italic;
-        }
-        a{
-            color: rgb(66, 14, 49) ;
-        }
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сервисы Интернета и локальная сеть — 10 класс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../Pascal.css">
 </head>
+<body class="u-body">
 
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../!Index/index.html" class="header-brand">
+      <img src="../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">Компьютер и Интернет · 10 класс</h1>
+      </div>
+    </a>
+    <a href="../../../internet.html" class="header-back">← К списку тем</a>
+  </div>
+</header>
 
-<body>
-    <!-- Стандартная шапка страницы -->
-    <div class='Shapka'>
-        <p class='Zag'>Задания для 1 курса. Практическое занятие №14</p>
+<main class="main-wrap task-page">
 
+  <nav class="breadcrumbs">
+    <a href="../../../!Index/index.html">Главная</a>
+    <span>/</span>
+    <a href="../../../Программисты.html">10 класс</a>
+    <span>/</span>
+    <a href="../../../internet.html">Компьютер и Интернет</a>
+    <span>/</span>
+    <span class="current">Сервисы Интернета и локальная сеть</span>
+  </nav>
+
+  <div class="task-head">
+    <h2 class="task-title">Сервисы Интернета. Аппаратное обеспечение сетей, проводная и беспроводная связь</h2>
+    <div class="task-meta">
+      <span class="meta-item">Локальные и глобальные сети</span>
+      <span class="meta-item">Протоколы TCP/IP и DHCP</span>
+      <span class="meta-item">Сетевое окружение</span>
+    </div>
+  </div>
+
+  <nav class="task-toc">
+    <h3 class="toc-title">Содержание урока</h3>
+    <ol>
+      <li><a href="#theory">Теоретические сведения: архитектура сетей и стек TCP/IP</a></li>
+      <li><a href="#video">Видеоматериал к уроку</a></li>
+      <li><a href="#practice">Практическая работа: диагностика и настройка локальной сети</a></li>
+      <li><a href="#homework">Домашнее задание и контрольные вопросы</a></li>
+    </ol>
+  </nav>
+
+  <section id="theory" class="task-section">
+    <h3 class="section-h">1. Теоретические сведения</h3>
+    <div class="note">
+      <strong>Компьютерная сеть</strong> — совокупность объединённых каналами связи аппаратных и программных средств, предназначенных для обмена данными и совместного использования информационных и технических ресурсов.
     </div>
 
+    <ul class="task-list">
+      <li><strong>Сервер</strong> — высокопроизводительный компьютер, предоставляющий пользователям сети информационные услуги, общие базы данных, сетевые папки и доступ к внешним ресурсам.</li>
+      <li><strong>Рабочая станция (клиент)</strong> — персональный компьютер пользователя, запрашивающий и использующий ресурсы сервера.</li>
+      <li><strong>Локальная сеть (LAN)</strong> — объединяет компьютеры в пределах одного кабинета, здания или школы (проводная витая пара <em>Ethernet</em> или беспроводная сеть <em>Wi-Fi</em>).</li>
+      <li><strong>Корпоративная сеть</strong> — объединяет территориально удалённые локальные сети филиалов одной организации.</li>
+      <li><strong>Глобальная сеть (WAN / Интернет)</strong> — всемирное объединение сетей и хост-компьютеров на базе единого стека протоколов <strong>TCP/IP</strong> с маршрутизацией пакетов в обход повреждённых участков.</li>
+    </ul>
 
-    <table align="center">
-        <tr>
-            <td>
-                <h1>Сервисы Интернета</h1><br>
-                <a href="teor.docx"><span class="Term">Прочитайте теоритические сведенья.</span></a><br>
-                <p>&nbsp;</p>
-                <p><b>Просмотрите видео:</b></p><br>
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/3td1vB8s5tA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+    <h4 class="sub-h">Способы назначения IP-адреса в локальной сети</h4>
+    <p>Каждому узлу сети необходим уникальный <strong>IP-адрес</strong> и <strong>маска подсети</strong>:</p>
+    <ul class="task-list">
+      <li><strong>Динамически (автоматически)</strong> — с помощью протокола <code>DHCP</code> (Dynamic Host Configuration Protocol).</li>
+      <li><strong>Статически (вручную)</strong> — администратор указывает в свойствах протокола <code>TCP/IPv4</code> локальный («серый») адрес, например из диапазона <code>192.168.0.1 – 192.168.255.254</code> с маской <code>255.255.255.0</code>. Совпадение IP-адресов двух компьютеров вызывает конфликт адресов.</li>
+    </ul>
 
-                    <p>&nbsp;</p>
-                    <li><span class="Term">Задание 1</span><br></li>
-                    <b>Настройка локальной сети А. Проверка работоспособности сетевой карты.</b><br>
-                    &nbsp;&nbsp;С помощью диспетчера устройств проверим, правильно ли установлена сетевая плата.<br>
-                    &nbsp;&nbsp;Чтобы открыть диспетчер устройств: - В меню <b>Пуск</b> выберите команду <b>Панель управления</b>. - Нажмите кнопку <b>Диспетчер устройств</b>. Около пункта не должно быть никаких желтых вопросительных и восклицательных знаков. Если они все-таки есть, то необходимо переустановить драйвер сетевой карты, либо устранить аппаратный конфликт<br>
-                    <b>Установка сетевых протоколов и служб.</b><br>
-                    &nbsp;&nbsp;&nbsp;После установки в компьютер сетевого адаптера система Windows создает для него подключение в папке <b>«Сетевые подключения»</b>. Для сетевого адаптера <b>Ethernet</b> создается подключение по локальной сети. Для беспроводного сетевого адаптера создается беспроводное сетевое подключение.<br> 
-                       &nbsp;&nbsp;&nbsp;В папке <b>«Сетевые подключения»</b> содержатся все сетевые подключения. Сетевое подключение представляет собой набор данных, необходимых для подключения компьютера к Интернету, сети или другому компьютеру. <br>
-                       &nbsp;&nbsp;&nbsp;Чтобы открыть компонент <b>«Сетевые подключения»</b>, нажмите кнопку <b>Пуск</b>, выберите пункт <b>Панель управления</b>, а затем дважды щелкните значок <b>Сетевые подключения</b>. <br>
-                       &nbsp;&nbsp;&nbsp;Настройка устройства, которое используется подключением, и всех связанных с ним клиентов, служб и протоколов выполняется с помощью команды <b>Свойства</b>. Windows, по умолчанию, устанавливает необходимые для работы в сети протоколы и службы. В свойствах сетевого подключения можно настроить, установить или удалить эти компоненты.<br>
-                       &nbsp;&nbsp;&nbsp;В Настройка IP-адреса. Этот адрес может быть присвоен 2-мя способами:<br> 
-                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- автоматически, используя протокол DHCP (Dynamic Host Configuration Protocol), являющийся составной частью протокола TCP/IP, т.е. IP-адрес динамический; -вручную. При использовании DHCP<br> 
-                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- протокола автоматического присвоения IP-адресов, компьютерам в сети могут быть присвоены адреса с различными идентификаторами сети.<br>
-                       &nbsp;&nbsp;&nbsp;Другими словами, компьютеры как бы принадлежат разным сетям и не будут отображаться в окне Сетевое окружение, тогда нужно присвоить IP-адреса вручную. Заходим в <b>Панель управления - Сетевые подключения</b>, щелкаем правой кнопкой мыши по подключение по локальной сети и выбираем свойства.<br>
-                       &nbsp;&nbsp;&nbsp;Из списка выбираем протокол Интернета (TCP/IP) (- это для ОС Windows XP, а для ОС Windows Vista - протокол Интернета версии 4 (TCP/IPv4) ) - и щелкаем по кнопке свойства. <br>
-                       &nbsp;&nbsp;&nbsp;В появившемся окне <b>Свойства</b>: Протокол Интернет (TCP/IP) установим переключатель в положение <i>Использовать следующий IP-адрес</i> (по умолчанию переключатель находиться в положении Получить IP-адрес автоматически). Теперь стали доступными поля IP-адрес и Маска подсети. IP-адрес может быть любым, но для этих целей рекомендуются специальные адреса, которые используются только в локальных сетях и не применяются в сети Интернет. Такие адреса называют локальными или серыми. Необходимость использовать такие адреса возникла из-за того, что когда разрабатывался протокол IP не предусматривалось столь широкого его распространение, и постепенно адресов стало не хватать. Это, например, IP-адреса -от 192.168.0.0 до 192.168.255.255.<br>
-                       &nbsp;&nbsp;&nbsp;Очевидно, что каждому компьютеру в сети должны быть присвоены разные IP-адреса иначе может возникнуть конфликт адресов. <br>
-                       <b>Идентификация компьютера. </b><br>
-                       &nbsp;&nbsp;&nbsp;Если не выполнена правильная идентификацию компьютера во время установки ОС, необходимо это сделать сейчас. Для этого нажмем правую кнопку мыши на значке <b>Мой Компьютер</b>, и в появившемся контекстном меню выберите пункт <b>Свойства</b>. Откроется окошко <b>Свойства системы</b>. В этой книжечке нас интересует страничка <b>Имя компьютера</b>, а на ней кнопочка <b>Изменить</b>. Устанавливаем имя компьютера и имя рабочей группы.<br>
-                       <b>Работа в локальной сети</b>
-                       &nbsp;&nbsp;&nbsp;В приложении <b>«Сетевое окружение»</b> можно работать с доступными дисками других машин в локальной сети так же, как с дисками собственного компьютера в приложении <b>«Мой компьютер»</b>. Доступными могут быть локальные диски винчестера и дисководы. Таким значком в <b>«Моем компьютере»</b> помечаются общедоступные диски и папки машины. Недоступные диски и папки других компьютеров в файл-менеджерах просто не видны. <br>
-                       &nbsp;&nbsp;&nbsp;Чтобы предоставить папку для пользования в локальной сети, выберем нужный каталог, правой кнопкой мыши откроем контекстное меню, выберем <b>Свойства</b>, затем <b>Доступ</b>, а там нажмем <b>Общий доступ</b>.<br>
-                       &nbsp;
-                       <li><span class="Term">Задание 2: Ответить на вопросы теста:</span></li>
-    
-                       <li><span class="Term">Задание 3:</span><b> Используя меню Windows сетевое окружение собрать свои работы в личную папку в папке № группы</b><br>
-                        &nbsp;&nbsp;&nbsp;1. В папке № группы создать Личную папку (ФАМИЛИЯ ИМЯ);<br>
-                        &nbsp;&nbsp;&nbsp;2. Открыть сетевое окружение на <b>Рабочем столе</b>;<br>
-                        &nbsp;&nbsp;&nbsp;3. Отобразить компьютеры рабочей группы;<br>
-                        &nbsp;&nbsp;&nbsp;4. Просмотреть папку № группы на всех компьютерах учащихся и перенести свои файлы в личную папку;<br> 
-                        &nbsp;&nbsp;&nbsp;5. Сделать скриншот личной папки и использовать его в отчете, <b>Сохранить</b> файл отчета в Личной папке.
-                        
-                        </li>
-                       
-                    
+    <div class="actions-row">
+      <a class="task-action" href="teor.docx" download>Скачать полный теоретический конспект (.docx)</a>
+    </div>
+  </section>
 
-                
-                
-                
-                
-                
-                </ul>
-                        
-            </td>
-        </tr>
-    </table>
+  <section id="video" class="task-section">
+    <h3 class="section-h">2. Видеоматериал к уроку</h3>
+    <div class="iframe-box">
+      <iframe src="https://www.youtube.com/embed/3td1vB8s5tA" title="Сервисы Интернета и компьютерные сети" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section id="practice" class="task-section">
+    <h3 class="section-h">3. Практическая работа на уроке</h3>
+
+    <div class="task-item">
+      <span class="task-num">Задание 1 · На уроке</span>
+      <span class="task-type-tag">Проверка сетевого адаптера и параметров TCP/IPv4</span>
+      <ol class="task-list">
+        <li><strong>Проверка сетевой платы:</strong> Откройте <em>Диспетчер устройств</em> (<code>Панель управления → Диспетчер устройств → Сетевые адаптеры</code>) и убедитесь, что проводной (Ethernet) и/или беспроводной (Wi-Fi) адаптер работает исправно (без значков конфликта драйвера). Запишите модель установленного сетевого адаптера в отчёт.</li>
+        <li><strong>Изучение сетевых подключений и протокола TCP/IPv4:</strong> Откройте <code>Панель управления → Сеть и Интернет → Сетевые подключения</code>, откройте <strong>Свойства</strong> подключения по локальной сети и найдите компонент <strong>IP версии 4 (TCP/IPv4)</strong>. Определите, как назначен IP-адрес на вашем рабочем месте (автоматически по DHCP или вручную). <em>Не сохраняйте изменения рабочих настроек школьной сети без указания учителя!</em></li>
+        <li><strong>Идентификация компьютера:</strong> Откройте окно <em>Свойства системы</em> и определите <strong>Имя компьютера</strong> и <strong>Рабочую группу</strong> учебного класса.</li>
+      </ol>
+    </div>
+
+    <div class="task-item">
+      <span class="task-num">Задание 2 · На уроке</span>
+      <span class="task-type-tag">Работа с сетевым окружением и общими папками</span>
+      <ol class="task-list">
+        <li>В общей папке класса создайте <strong>Личную папку</strong> (<code>Фамилия Имя</code>).</li>
+        <li>Откройте раздел <strong>Сеть (Сетевое окружение)</strong> в Проводнике Windows и просмотрите доступные компьютеры рабочей группы.</li>
+        <li>Соберите свои ранее выполненные учебные файлы в личную папку, сделайте скриншот её содержимого и оформите краткий отчёт о параметрах локальной сети в личной папке.</li>
+      </ol>
+    </div>
+
+    <div class="task-item task-item--extra">
+      <span class="task-num task-num--extra">Дополнительное задание ★</span>
+      <span class="task-type-tag">Диагностика сети из командной строки</span>
+      <p>Откройте командную строку (<code>cmd</code>), выполните команду <code>ipconfig /all</code> и определите: физический (MAC) адрес сетевой карты, текущий IPv4-адрес, маску подсети, основной шлюз и адрес DNS-сервера.</p>
+    </div>
+  </section>
+
+  <section id="homework" class="task-section">
+    <h3 class="section-h">4. Домашнее задание и вопросы</h3>
+    <div class="task-item task-item--hw">
+      <span class="task-num task-num--hw">Домашнее задание</span>
+      <span class="task-type-tag">Схема домашней сети</span>
+      <p>Зарисуйте схему подключения устройств к Интернету у вас дома (маршрутизатор/модем, проводные и Wi-Fi устройства) и укажите, какой протокол раздаёт локальные IP-адреса смартфонам и ноутбукам в вашей домашней сети.</p>
+    </div>
+
+    <ol class="task-list">
+      <li>Чем отличается сервер от рабочей станции (клиента)?</li>
+      <li>Для чего нужен протокол DHCP и какие IP-адреса называют локальными («серыми»)?</li>
+      <li>Почему пакетная передача данных в сети Интернет устойчива к выходу из строя отдельных узлов связи?</li>
+    </ol>
+  </section>
+
+  <nav class="lesson-nav">
+    <a href="../13/13.html" class="nav-btn">← Электронные коммуникации</a>
+    <a href="../../../internet.html" class="nav-btn nav-btn--center">Все темы раздела</a>
+    <a href="../15/15.html" class="nav-btn">Сетевой этикет и защита информации →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+    <div class="social-row">
+      <a href="https://vk.com/school67gomel" target="_blank" rel="noopener" aria-label="VK"><img src="../../../images/vk.png" alt="VK"></a>
+      <a href="https://t.me/school67_gomel" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../../images/telegram2.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com/school67_gomel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../../images/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/channel/UC7843s7133391s1h23s23sQ" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../../images/youtube.png" alt="YouTube"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

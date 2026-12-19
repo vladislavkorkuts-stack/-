@@ -1,50 +1,88 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<meta http-equiv="Content-Language" content="ru">
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
-
-<title>11 �����: ���� ������_3_B</title>
-<Link href="..\..\Bloc_res\gen.css" rel=stylesheet type=text/css>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Справка: Создание поля со списком в форме MS Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../Pascal.css">
 </head>
+<body class="u-body">
 
-<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../../../!Index/index.html" class="header-brand">
+      <img src="../../../../images/1.png" alt="Логотип ГУО СШ №67" class="header-logo">
+      <div class="header-titles">
+        <p class="header-school">Государственное учреждение образования «Средняя школа №67 г. Гомеля»</p>
+        <h1 class="header-title">СУБД Access · Справочник</h1>
+      </div>
+    </a>
+    <a href="../2.htm" class="header-back">← Назад к теме</a>
+  </div>
+</header>
 
-<table align="center"><tr><td>
+<main class="main-wrap task-page">
+  <div class="task-head">
+    <h2 class="task-title">Краткая справка по созданию в форме поля с выпадающим списком</h2>
+  </div>
 
-<h2>������������ ������ "���������� ������ ���� ������"</h2>
-<h3>������� ������� �� �������� ����� � ����������� ��������</h2>
-<ul>
-<li>	�������� ����� <span class='Term'>��������</span>:<br>
-		<img src="3_1.JPG" >
-</li>	
-<br><li>��������� � ����� <span class='Term'>����� </span>
-</li>
-<br><li>�������� ���� � �������� ����������� ����: <br>
-		<img src="3_2.JPG" >
-</li>
-<br><li>�������� ����� ����������� ���� <span class='Term'>C�������</span> ���� � ��������� �������� ������: <br>
-		<img src="3_6.JPG" ><img src="3_3.JPG" >
-</li>
-<br><li>����� ��������� ����������� ������ � ����:<br>
-		<img src="3_4.JPG" >
-</li>
+  <section class="task-section">
+    <ol class="task-list">
+      <li>Создайте форму <strong>Экзамен</strong> и перейдите в режим <strong>Макет</strong> или <strong>Конструктор</strong>.</li>
+      <li>Выделите поле внешнего ключа, откройте контекстное меню → <strong>Преобразовать элемент в → Поле со списком</strong>.</li>
+      <li>Откройте окно <strong>Свойства</strong> поля и настройте вкладки <strong>Данные</strong> (источник строк из главной таблицы) и <strong>Макет</strong> (число присоединенных столбцов = <code>2</code>, ширина столбцов = <code>0см; 4см</code>, чтобы скрыть числовой код и показывать фамилию или название предмета).</li>
+    </ol>
 
-<br><li>���������� �������� ���� �� ������� ��� ���������:<br>
-		<img src="3_7.JPG" ><img src="3_8.JPG" >
-</li>
+    <div class="cards-showcase">
+      <a class="showcase-item" href="3_1.JPG"><img src="3_1.JPG" alt="Шаг 1" class="js-lightbox"><span>Шаг 1. Исходная форма</span></a>
+      <a class="showcase-item" href="3_2.JPG"><img src="3_2.JPG" alt="Шаг 2" class="js-lightbox"><span>Шаг 2. Преобразование в поле со списком</span></a>
+      <a class="showcase-item" href="3_6.JPG"><img src="3_6.JPG" alt="Шаг 3" class="js-lightbox"><span>Шаг 3. Свойства поля</span></a>
+      <a class="showcase-item" href="3_3.JPG"><img src="3_3.JPG" alt="Шаг 4" class="js-lightbox"><span>Шаг 4. Настройка источника строк</span></a>
+      <a class="showcase-item" href="3_4.JPG"><img src="3_4.JPG" alt="Шаг 5" class="js-lightbox"><span>Шаг 5. Ширина столбцов</span></a>
+      <a class="showcase-item" href="3_7.JPG"><img src="3_7.JPG" alt="Шаг 6" class="js-lightbox"><span>Шаг 6. Поле со списком для предметов</span></a>
+      <a class="showcase-item" href="3_8.JPG"><img src="3_8.JPG" alt="Шаг 7" class="js-lightbox"><span>Шаг 7. Готовая форма</span></a>
+    </div>
+  </section>
 
-<li>��������� � ����� <span class='Term'>�����</span> � ������� ������ � ����.
-</li>
-</td>
-</tr>
-</table>
-<P>&nbsp;</P>
+  <nav class="lesson-nav">
+    <a href="../2.htm" class="nav-btn">← К теме «Связывание таблиц»</a>
+    <a href="../3.htm" class="nav-btn">К теме «Создание форм» →</a>
+  </nav>
+</main>
 
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-teacher">ГУО «Средняя школа №67 г. Гомеля» · Информатика, 10 класс</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    function openBox(src, alt) {
+      boxImg.src = src; boxImg.alt = alt || '';
+      box.classList.add('is-open'); document.body.classList.add('lightbox-open');
+    }
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a.showcase-item, a.gallery-item');
+      if (link) { e.preventDefault(); const im = link.querySelector('img'); openBox(link.getAttribute('href'), im ? im.alt : ''); return; }
+      const img = e.target.closest('.js-lightbox');
+      if (img) { e.preventDefault(); openBox(img.src, img.alt); }
+    });
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
 </body>
-
 </html>
-
-
-
-
