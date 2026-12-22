@@ -262,7 +262,7 @@ h1, h2, h3, .header-title, .class-name, .instr-title {
   text-align: center;
 }
 .footer-teacher {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: .95rem;
   color: var(--ink);
   font-weight: 500;

@@ -195,6 +195,11 @@ h1, h2, h3, .header-title, .card-title, .instr-title {
   font-weight: 700;
   color: var(--ink);
 }
+.instr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
 .instr-link {
   display: flex;
   align-items: center;
@@ -236,7 +241,7 @@ h1, h2, h3, .header-title, .card-title, .instr-title {
   text-align: center;
 }
 .footer-teacher {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: .95rem;
   color: var(--ink);
   font-weight: 500;
